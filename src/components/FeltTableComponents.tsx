@@ -121,7 +121,7 @@ export function PocketWatchTimer({
       <svg viewBox="0 0 96 102" className="w-full h-full drop-shadow-md" aria-hidden="true">
         {/* Top bail ring & fluted crown stem */}
         <circle cx="48" cy="8.5" r="5.5" fill="none" stroke={isUrgent ? '#C94444' : '#D5B372'} strokeWidth="2.8" />
-        <rect x="42" y="12.5" width="12" height="6" rx="2" fill={isUrgent ? '#B33636' : '#C7A66A'} stroke="#6F5123" strokeWidth="1" />
+        <rect x="42" y="12.5" width="12" height="6" rx="2" fill={isUrgent ? '#B33636' : '#D5AF65'} stroke="#6F5123" strokeWidth="1" />
         {/* Outer brushed-brass bezel */}
         <circle
           cx="48"
@@ -153,7 +153,7 @@ export function PocketWatchTimer({
           cy="56"
           r="31.5"
           fill="none"
-          stroke={isUrgent ? '#A62D2D' : '#1D6B4C'}
+          stroke={isUrgent ? '#A62D2D' : '#2B3B5C'}
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={2 * Math.PI * 31.5}
@@ -198,8 +198,8 @@ export function PocketWatchTimer({
         <span
           className={`font-mono-num text-[10px] sm:text-[12px] font-extrabold leading-none px-1.5 py-[2px] rounded-full bg-[#F9F3E5]/95 shadow-sm border ${
             isUrgent
-              ? 'text-[#8C2424] border-[#C94444]/40'
-              : 'text-[#1C1712] border-[#9B763A]/25'
+              ? 'text-[#B52B35] border-[#C94444]/40'
+              : 'text-[#101318] border-[#9B763A]/25'
           }`}
         >
           {label}
@@ -243,27 +243,27 @@ function PortraitGraphic({
     <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
       <defs>
         <radialGradient id={`seat-g-${avatarId}`} cx="50%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#1D6B4C" stopOpacity="0.65" />
-          <stop offset="100%" stopColor="#0B100E" />
+          <stop offset="0%" stopColor="#2B3B5C" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#090B10" />
         </radialGradient>
       </defs>
       <rect width="64" height="64" fill={`url(#seat-g-${avatarId})`} />
       {avatarId === 'lady' ? (
         <>
-          <circle cx="32" cy="24" r="10" fill="#C7A66A" fillOpacity="0.88" />
-          <path d="M14 58 C14 40, 50 40, 50 58" fill="#C7A66A" fillOpacity="0.72" />
+          <circle cx="32" cy="24" r="10" fill="#D5AF65" fillOpacity="0.88" />
+          <path d="M14 58 C14 40, 50 40, 50 58" fill="#D5AF65" fillOpacity="0.72" />
         </>
       ) : avatarId === 'detective' ? (
         <>
-          <path d="M16 22 L48 22 L41 13 L23 13 Z" fill="#C7A66A" />
-          <rect x="12" y="21" width="40" height="3" rx="1.5" fill="#E2C58D" />
-          <circle cx="32" cy="31" r="8" fill="#E9E0CE" fillOpacity="0.85" />
-          <path d="M14 59 L22 42 L42 42 L50 59 Z" fill="#C7A66A" fillOpacity="0.7" />
+          <path d="M16 22 L48 22 L41 13 L23 13 Z" fill="#D5AF65" />
+          <rect x="12" y="21" width="40" height="3" rx="1.5" fill="#E6C785" />
+          <circle cx="32" cy="31" r="8" fill="#F3F4F6" fillOpacity="0.85" />
+          <path d="M14 59 L22 42 L42 42 L50 59 Z" fill="#D5AF65" fillOpacity="0.7" />
         </>
       ) : (
         <>
-          <circle cx="32" cy="24" r="9.5" fill="#E2C58D" fillOpacity="0.85" />
-          <path d="M14 59 C16 40, 48 40, 50 59 Z" fill="#C7A66A" fillOpacity="0.75" />
+          <circle cx="32" cy="24" r="9.5" fill="#E6C785" fillOpacity="0.85" />
+          <path d="M14 59 C16 40, 48 40, 50 59 Z" fill="#D5AF65" fillOpacity="0.75" />
         </>
       )}
     </svg>
@@ -311,7 +311,7 @@ export function PolaroidSeatCard({
     : player.isSpeaking && player.isAlive
       ? 'polaroid-card-speaking'
       : selectable
-        ? 'polaroid-card-interactive polaroid-card-selectable cursor-pointer hover:ring-1 hover:ring-[#E2C58D]'
+        ? 'polaroid-card-interactive polaroid-card-selectable cursor-pointer hover:ring-1 hover:ring-[#E6C785]'
         : '';
 
   const cardInner = (
@@ -320,9 +320,9 @@ export function PolaroidSeatCard({
       style={tiltStyle}
       className={`polaroid-card animate-seat-enter relative ${dense ? 'seat-size-dense' : 'seat-size'} bg-[#F1E7D2] p-[3px] sm:p-1 pb-[2px] rounded-[3px] shrink-0 ${stateClasses} ${
         !player.isAlive ? 'polaroid-card-dead' : ''
-      } ${isSelf && player.isAlive && !selected ? 'ring-1 ring-[#E2C58D]/75' : ''}`}
+      } ${isSelf && player.isAlive && !selected ? 'ring-1 ring-[#E6C785]/75' : ''}`}
     >
-      <div className="relative w-full aspect-square bg-[#121A16] overflow-hidden rounded-[1px]">
+      <div className="relative w-full aspect-square bg-[#101827] overflow-hidden rounded-[1px]">
         <div className={`w-full h-full transition-all duration-300 ${!player.isAlive ? 'grayscale brightness-50' : ''}`}>
           <PortraitGraphic
             avatarId={player.avatarId}
@@ -335,19 +335,19 @@ export function PolaroidSeatCard({
         {!player.isAlive && (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-0.5">
             <svg viewBox="0 0 64 64" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <line x1="6" y1="6" x2="58" y2="58" stroke="#1C1712" strokeWidth="4.5" strokeOpacity="0.88" className="animate-draw-x" />
-              <line x1="58" y1="6" x2="6" y2="58" stroke="#1C1712" strokeWidth="4.5" strokeOpacity="0.88" className="animate-draw-x" style={{ animationDelay: '110ms' }} />
+              <line x1="6" y1="6" x2="58" y2="58" stroke="#101318" strokeWidth="4.5" strokeOpacity="0.88" className="animate-draw-x" />
+              <line x1="58" y1="6" x2="6" y2="58" stroke="#101318" strokeWidth="4.5" strokeOpacity="0.88" className="animate-draw-x" style={{ animationDelay: '110ms' }} />
             </svg>
             <span
               style={{ '--stamp-rot': '-3deg' } as CSSProperties}
-              className="animate-stamp-slam relative z-10 px-1 py-0.5 bg-[#EFE5CF] border border-[#1C1712]/35 text-[7px] sm:text-[8px] font-bold text-[#8C2424] shadow-sm leading-none whitespace-nowrap"
+              className="animate-stamp-slam relative z-10 px-1 py-0.5 bg-[#F3F4F6] border border-[#101318]/35 text-[7px] sm:text-[8px] font-bold text-[#B52B35] shadow-sm leading-none whitespace-nowrap"
             >
               {deadStamp}
             </span>
             {player.revealedRole && (
               <span
                 style={{ animationDelay: '160ms' }}
-                className="animate-seat-flip relative z-10 mt-0.5 px-1 py-0.5 bg-[#EFE5CF] text-[7px] sm:text-[8px] font-semibold text-[#1C1712] rotate-2 shadow-sm truncate max-w-full leading-none"
+                className="animate-seat-flip relative z-10 mt-0.5 px-1 py-0.5 bg-[#F3F4F6] text-[7px] sm:text-[8px] font-semibold text-[#101318] rotate-2 shadow-sm truncate max-w-full leading-none"
               >
                 {getRoleName(player.revealedRole)}
               </span>
@@ -357,8 +357,8 @@ export function PolaroidSeatCard({
 
         {/* Alive revealed role (only self or fellow mafia) */}
         {player.isAlive && player.revealedRole && (
-          <div className="animate-seat-flip absolute bottom-0.5 inset-x-0.5 bg-[#0B100E]/92 border border-[#C7A66A]/60 rounded px-0.5 py-[1px] text-center">
-            <span className="block text-[7px] sm:text-[8px] font-semibold text-[#E2C58D] truncate leading-tight">
+          <div className="animate-seat-flip absolute bottom-0.5 inset-x-0.5 bg-[#090B10]/92 border border-[#D5AF65]/60 rounded px-0.5 py-[1px] text-center">
+            <span className="block text-[7px] sm:text-[8px] font-semibold text-[#E6C785] truncate leading-tight">
               {getRoleName(player.revealedRole)}
             </span>
           </div>
@@ -368,7 +368,7 @@ export function PolaroidSeatCard({
         {player.isAlive && player.verifiedClean && !player.revealedRole && (
           <div
             title="Komissar tekshiruvida toza chiqqan"
-            className="animate-vote-pop brass-glint-idle absolute bottom-0.5 inset-x-0.5 bg-[#1D6B4C] border border-[#2EA878] rounded px-0.5 py-[1px] flex items-center justify-center gap-0.5 shadow"
+            className="animate-vote-pop brass-glint-idle absolute bottom-0.5 inset-x-0.5 bg-[#2B3B5C] border border-[#2EA878] rounded px-0.5 py-[1px] flex items-center justify-center gap-0.5 shadow"
           >
             <Check className="w-2 h-2 text-[#D5FCEB] shrink-0" />
             <span className="text-[7px] sm:text-[8px] font-bold text-[#E9FBF2] truncate leading-tight">
@@ -381,7 +381,7 @@ export function PolaroidSeatCard({
         {showVotes && player.isAlive && player.voteCount > 0 && (
           <div
             key={`vote-${player.voteCount}`}
-            className="animate-vote-pop absolute top-0.5 right-0.5 px-1 py-[1px] rounded bg-[#8C2424] text-[#E9E0CE] text-[8px] font-mono-num font-bold flex items-center gap-0.5 shadow"
+            className="animate-vote-pop absolute top-0.5 right-0.5 px-1 py-[1px] rounded bg-[#B52B35] text-[#F3F4F6] text-[8px] font-mono-num font-bold flex items-center gap-0.5 shadow"
           >
             <Flame className="w-2 h-2" />
             {player.voteCount}
@@ -392,7 +392,7 @@ export function PolaroidSeatCard({
         {showVotes && player.isAlive && player.hasVotedDay && !selected && (
           <div
             title="Ovoz berdi"
-            className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#1D6B4C] text-[#E9E0CE] flex items-center justify-center shadow"
+            className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#2B3B5C] text-[#F3F4F6] flex items-center justify-center shadow"
           >
             <Vote className="w-2 h-2" />
           </div>
@@ -402,7 +402,7 @@ export function PolaroidSeatCard({
         {player.isSpeaking && player.isAlive ? (
           <div
             title="Gapirmoqda"
-            className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#1D6B4C] text-[#E2C58D] flex items-center justify-center shadow ring-1 ring-[#E2C58D]/80"
+            className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#2B3B5C] text-[#E6C785] flex items-center justify-center shadow ring-1 ring-[#E6C785]/80"
           >
             <span aria-hidden="true" className="animate-voice-ring absolute inset-0 rounded-full border border-[#2EA878]" />
             <Mic className="w-2 h-2 relative z-10" />
@@ -410,7 +410,7 @@ export function PolaroidSeatCard({
         ) : player.isMicOn && player.isAlive && !selected ? (
           <div
             title="Mikrofon yoniq"
-            className="absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#121A16]/90 border border-[#2EA878]/70 text-[#2EA878] flex items-center justify-center shadow"
+            className="absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#101827]/90 border border-[#2EA878]/70 text-[#2EA878] flex items-center justify-center shadow"
           >
             <Mic className="w-2 h-2" />
           </div>
@@ -418,7 +418,7 @@ export function PolaroidSeatCard({
 
         {/* Selection indicator */}
         {selected && (
-          <div className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#E2C58D] text-[#0B100E] flex items-center justify-center shadow">
+          <div className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#E6C785] text-[#090B10] flex items-center justify-center shadow">
             <CheckCircle2 className="w-2.5 h-2.5" />
           </div>
         )}
@@ -427,7 +427,7 @@ export function PolaroidSeatCard({
         {showLobbyStatus && (player.isReady || player.hasVotedStart) && (
           <div
             title={player.hasVotedStart ? 'Boshlashga ovoz berdi' : 'Tayyor'}
-            className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#1D6B4C] text-[#E9E0CE] flex items-center justify-center shadow"
+            className="animate-vote-pop absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-[#2B3B5C] text-[#F3F4F6] flex items-center justify-center shadow"
           >
             <Check className="w-2 h-2" />
           </div>
@@ -437,7 +437,7 @@ export function PolaroidSeatCard({
         {player.isHost && !(showVotes && player.isAlive && player.voteCount > 0) && (
           <div
             title="Xona egasi"
-            className="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#E2C58D] text-[#0B100E] flex items-center justify-center shadow"
+            className="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#E6C785] text-[#090B10] flex items-center justify-center shadow"
           >
             <Crown className="w-2 h-2" />
           </div>
@@ -445,7 +445,7 @@ export function PolaroidSeatCard({
       </div>
 
       <div className="pt-[2px] px-0.5 text-center">
-        <p className={`font-display text-[9px] sm:text-[11px] font-bold italic truncate leading-tight ${player.isVip ? 'text-[#92400E]' : 'text-[#1C1712]'}`}>
+        <p className={`font-display text-[9px] sm:text-[11px] font-bold italic truncate leading-tight ${player.isVip ? 'text-[#92400E]' : 'text-[#101318]'}`}>
           {player.isVip && <span aria-hidden="true" className="mr-0.5">👑</span>}
           {isSelf ? 'Sen' : player.username.replace(/^\[Bot\]\s*/, '')}
         </p>
@@ -460,7 +460,7 @@ export function PolaroidSeatCard({
           type="button"
           onClick={onClick}
           aria-label={`${player.username.replace(/^\[Bot\]\s*/, '')} ni tanlash`}
-          className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C58D] rounded bg-transparent border-0 p-0 shrink-0"
+          className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C785] rounded bg-transparent border-0 p-0 shrink-0"
         >
           {cardInner}
         </button>
@@ -488,7 +488,7 @@ export function PolaroidSeatCard({
         type="button"
         onClick={onInspectProfile}
         aria-label={`${player.username.replace(/^\[Bot\]\s*/, '')} profili`}
-        className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C58D] rounded bg-transparent border-0 p-0 shrink-0 cursor-pointer"
+        className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C785] rounded bg-transparent border-0 p-0 shrink-0 cursor-pointer"
       >
         {cardInner}
       </button>
@@ -512,7 +512,7 @@ export function EmptySeatOutline({
         '--card-tilt': `${tiltDeg}deg`,
         animationDelay: `${Math.min((seatNumber - 1) * 35, 360)}ms`,
       } as CSSProperties}
-      className={`polaroid-card animate-seat-enter ${dense ? 'seat-size-dense' : 'seat-size'} aspect-[1/1.16] rounded-[4px] border border-dashed border-[#C7A66A]/22 bg-[#0B100E]/38 flex flex-col items-center justify-center text-center select-none shrink-0 shadow-none`}
+      className={`polaroid-card animate-seat-enter ${dense ? 'seat-size-dense' : 'seat-size'} aspect-[1/1.16] rounded-[4px] border border-dashed border-[#D5AF65]/22 bg-[#090B10]/38 flex flex-col items-center justify-center text-center select-none shrink-0 shadow-none`}
     >
       <span className="text-[9px] font-mono-num text-[#B8C0B4]/90">#{seatNumber}</span>
     </div>
@@ -563,10 +563,10 @@ export function FeltPerimeterBoard({
         }`}
       />
       {/* Corner antique brass rivets */}
-      <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 w-1.5 h-1.5 rounded-full bg-[#E2C58D]/40" />
-      <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#E2C58D]/40" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 w-1.5 h-1.5 rounded-full bg-[#E2C58D]/40" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 w-1.5 h-1.5 rounded-full bg-[#E2C58D]/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 w-1.5 h-1.5 rounded-full bg-[#E6C785]/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#E6C785]/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 w-1.5 h-1.5 rounded-full bg-[#E6C785]/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 w-1.5 h-1.5 rounded-full bg-[#E6C785]/40" />
       {/* Top-left Antique Brass Plaque + optional compact actions */}
       <div className="flex items-start justify-between gap-2 z-10 shrink-0 mb-1 sm:mb-1.5">
         <div className="brass-plaque inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] leading-tight min-w-0">

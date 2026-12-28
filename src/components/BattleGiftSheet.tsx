@@ -51,33 +51,33 @@ export function BattleGiftSheet({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-md noir-leather-panel rounded-t-md sm:rounded-md p-5 pb-[calc(1.25rem+var(--app-safe-bottom,0px))] space-y-4 text-[#E5DAC3]"
+        className="w-full sm:max-w-md noir-leather-panel rounded-t-md sm:rounded-md p-5 pb-[calc(1.25rem+var(--app-safe-bottom,0px))] space-y-4 text-[#D9DCE2]"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#C49E5C]/25 pb-3.5">
+        <div className="flex items-start justify-between gap-3 border-b border-[#D5AF65]/25 pb-3.5">
           <div className="flex items-center gap-3 min-w-0">
             {gift.image ? (
               <img
                 src={gift.image}
                 alt={gift.name}
                 referrerPolicy="no-referrer"
-                className="w-14 h-14 object-contain bg-[#0A0E14] p-1.5 border border-[#C49E5C]/30 shrink-0"
+                className="w-14 h-14 object-contain bg-[#0A0E14] p-1.5 border border-[#D5AF65]/30 shrink-0"
               />
             ) : (
-              <span className="w-14 h-14 bg-[#0A0E14] border border-[#C49E5C]/30 flex items-center justify-center shrink-0 text-3xl leading-none">
+              <span className="w-14 h-14 bg-[#0A0E14] border border-[#D5AF65]/30 flex items-center justify-center shrink-0 text-3xl leading-none">
                 {gift.icon || '🎁'}
               </span>
             )}
             <div className="min-w-0">
-              <p className="text-[11px] text-[#C49E5C] font-medium">
+              <p className="text-[11px] text-[#D5AF65] font-medium">
                 {categoryLabel} · {effectText}
               </p>
               <h3
                 id="battle-gift-sheet-title"
-                className="font-display text-2xl font-bold text-[#F0E6D2] truncate leading-tight"
+                className="font-display text-2xl font-bold text-[#F3F4F6] truncate leading-tight"
               >
                 {gift.icon} {gift.name}
               </h3>
-              <p className="text-xs text-[#A89B86] line-clamp-2 mt-0.5">{gift.description}</p>
+              <p className="text-xs text-[#9299A6] line-clamp-2 mt-0.5">{gift.description}</p>
             </div>
           </div>
 
@@ -86,32 +86,32 @@ export function BattleGiftSheet({
             disabled={sending}
             onClick={onClose}
             aria-label="Yopish"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center border border-[#C49E5C]/25 text-[#B8AA96] hover:text-[#F0E6D2] hover:border-[#C49E5C]/55 transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center border border-[#D5AF65]/25 text-[#B8AA96] hover:text-[#F3F4F6] hover:border-[#D5AF65]/55 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="divide-y divide-[#C49E5C]/15 text-xs">
+        <div className="divide-y divide-[#D5AF65]/15 text-xs">
           <div className="py-2 flex items-center justify-between gap-2">
-            <span className="text-[#A89B86]">Kimga yuboriladi</span>
-            <span className="font-semibold text-[#F0E6D2] truncate">
+            <span className="text-[#9299A6]">Kimga yuboriladi</span>
+            <span className="font-semibold text-[#F3F4F6] truncate">
               {targetPlayer.displayName}{' '}
-              <span className="text-[#A89B86] font-normal">@{targetPlayer.username}</span>
+              <span className="text-[#9299A6] font-normal">@{targetPlayer.username}</span>
             </span>
           </div>
           <div className="py-2 flex items-center justify-between gap-2">
-            <span className="text-[#A89B86]">Narxi va ta’siri</span>
-            <span className="font-mono-num font-bold text-[#E5C17A] inline-flex items-center gap-1.5">
+            <span className="text-[#9299A6]">Narxi va ta’siri</span>
+            <span className="font-mono-num font-bold text-[#E6C785] inline-flex items-center gap-1.5">
               {gift.heartPrice.toLocaleString('uz-UZ')} tanga <span aria-hidden="true">🚬</span>
-              <span className="text-[#A89B86] font-normal">· {effectText}</span>
+              <span className="text-[#9299A6] font-normal">· {effectText}</span>
             </span>
           </div>
           <div className="py-2 flex items-center justify-between gap-2">
-            <span className="text-[#A89B86]">Sizning balansingiz</span>
+            <span className="text-[#9299A6]">Sizning balansingiz</span>
             <span
               className={`font-mono-num font-bold inline-flex items-center gap-1 ${
-                canAfford ? 'text-[#E5DAC3]' : 'text-[#D6686C]'
+                canAfford ? 'text-[#D9DCE2]' : 'text-[#D6686C]'
               }`}
             >
               {userHearts.toLocaleString('uz-UZ')} <span aria-hidden="true">🚬</span>
@@ -126,15 +126,15 @@ export function BattleGiftSheet({
         )}
 
         {gift.effectType === 'mystery_box' && (
-          <div className="border border-[#C49E5C]/30 bg-[#0A0E14] p-3 space-y-1.5">
-            <p className="text-[11px] font-semibold text-[#E5C17A]">
+          <div className="border border-[#D5AF65]/30 bg-[#0A0E14] p-3 space-y-1.5">
+            <p className="text-[11px] font-semibold text-[#E6C785]">
               🎁 Sirli quti ehtimollari (ochiq jadval):
             </p>
-            <div className="divide-y divide-[#C49E5C]/12 text-[11px]">
+            <div className="divide-y divide-[#D5AF65]/12 text-[11px]">
               {MYSTERY_BOX_OUTCOMES.map((o) => (
                 <div key={o.id} className="py-1 flex items-center justify-between gap-2">
-                  <span className="text-[#E5DAC3]">{o.label}</span>
-                  <span className="font-mono-num font-bold text-[#E5C17A]">{o.probabilityPct}%</span>
+                  <span className="text-[#D9DCE2]">{o.label}</span>
+                  <span className="font-mono-num font-bold text-[#E6C785]">{o.probabilityPct}%</span>
                 </div>
               ))}
             </div>

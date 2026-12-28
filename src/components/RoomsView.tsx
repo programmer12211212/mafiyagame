@@ -139,36 +139,36 @@ export function RoomsView({
             size="md"
           />
           <div className="min-w-0">
-            <p className="font-display text-xl sm:text-2xl font-bold text-[#E2C58D] truncate group-hover:text-[#EFE2C0] transition-colors">
+            <p className="font-display text-xl sm:text-2xl font-bold text-[#E6C785] truncate group-hover:text-[#EFE2C0] transition-colors">
               {user.displayName}
             </p>
-            <p className="text-xs text-[#9A9F96] flex items-center gap-1.5 min-w-0">
+            <p className="text-xs text-[#9299A6] flex items-center gap-1.5 min-w-0">
               <span className="truncate">
                 @{user.username}{' '}
                 <span aria-hidden="true" className="mx-1">
                   ·
                 </span>
-                <span className="font-mono-num text-[#E9E0CE]">
+                <span className="font-mono-num text-[#F3F4F6]">
                   {user.wins} g‘alaba / {user.gamesPlayed} o‘yin
                 </span>
               </span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#C7A66A] shrink-0" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#D5AF65] shrink-0" />
             </p>
           </div>
         </button>
 
-        <div className="flex items-center gap-5 sm:gap-6 border-t sm:border-t-0 border-[#C7A66A]/15 pt-3 sm:pt-0 text-xs shrink-0">
+        <div className="flex items-center gap-5 sm:gap-6 border-t sm:border-t-0 border-[#D5AF65]/15 pt-3 sm:pt-0 text-xs shrink-0">
           <div>
-            <span className="text-[#9A9F96] block text-[11px]">Balans</span>
-            <span className="font-mono-num text-base font-bold text-[#E2C58D]">
+            <span className="text-[#9299A6] block text-[11px]">Balans</span>
+            <span className="font-mono-num text-base font-bold text-[#E6C785]">
               {user.hearts}{' '}
               <span aria-hidden="true">🚬</span>
             </span>
           </div>
-          <div className="h-7 w-px bg-[#C7A66A]/20" aria-hidden="true" />
+          <div className="h-7 w-px bg-[#D5AF65]/20" aria-hidden="true" />
           <div>
-            <span className="text-[#9A9F96] block text-[11px]">Bepul o‘yin</span>
-            <span className="font-mono-num text-base font-bold text-[#E9E0CE]">
+            <span className="text-[#9299A6] block text-[11px]">Bepul o‘yin</span>
+            <span className="font-mono-num text-base font-bold text-[#F3F4F6]">
               {user.freeGamesLeft}
             </span>
           </div>
@@ -288,11 +288,11 @@ export function RoomsView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Table List */}
         <section className="lg:col-span-7 luxury-card rounded-2xl overflow-hidden">
-          <div className="px-4 sm:px-5 py-3.5 border-b border-[#C7A66A]/15 flex items-center justify-between">
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#E2C58D]">
+          <div className="px-4 sm:px-5 py-3.5 border-b border-[#D5AF65]/15 flex items-center justify-between">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#E6C785]">
               O‘yin xonalari
             </h1>
-            <span className="text-xs font-mono-num text-[#9A9F96]">
+            <span className="text-xs font-mono-num text-[#9299A6]">
               {rooms.length} ta stol
             </span>
           </div>
@@ -305,13 +305,13 @@ export function RoomsView({
             </div>
           ) : rooms.length === 0 ? (
             <div className="p-8 text-center space-y-2">
-              <p className="font-display text-xl text-[#E2C58D]">Hozircha ochiq stollar yo‘q</p>
-              <p className="text-xs text-[#9A9F96]">
+              <p className="font-display text-xl text-[#E6C785]">Hozircha ochiq stollar yo‘q</p>
+              <p className="text-xs text-[#9299A6]">
                 «Tezkor o‘yin» yoki «Shaxsiy stol» orqali darhol yangi stol oching.
               </p>
             </div>
           ) : (
-            <ul className="divide-y divide-[#C7A66A]/12">
+            <ul className="divide-y divide-[#D5AF65]/12">
               {rooms.map((room, index) => {
                 const isPlaying =
                   room.phase !== 'lobby' && room.phase !== 'countdown' && room.phase !== 'ended';
@@ -321,15 +321,15 @@ export function RoomsView({
                   <li
                     key={room.id}
                     style={{ animationDelay: `${Math.min(index * 45, 280)}ms` }}
-                    className="animate-card-rise px-4 sm:px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#18231D]/70 transition-colors"
+                    className="animate-card-rise px-4 sm:px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#1B202B]/70 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="w-10 h-10 rounded-lg border border-[#C7A66A]/30 bg-[#0B100E] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-lg border border-[#D5AF65]/30 bg-[#090B10] flex items-center justify-center shrink-0">
                         <svg viewBox="0 0 32 32" className="w-6 h-6" aria-hidden="true">
                           <path
                             d="M9 17 L23 17 L20 10 C19 9 13 9 12 10 Z"
                             fill="#2C302F"
-                            stroke="#C7A66A"
+                            stroke="#D5AF65"
                             strokeWidth="1.1"
                           />
                           <ellipse
@@ -337,21 +337,21 @@ export function RoomsView({
                             cy="18"
                             rx="11"
                             ry="2.6"
-                            fill="#18231D"
-                            stroke="#C7A66A"
+                            fill="#1B202B"
+                            stroke="#D5AF65"
                             strokeWidth="1"
                           />
-                          <path d="M10.5 15.6 H21.5" stroke="#C7A66A" strokeWidth="1.2" />
+                          <path d="M10.5 15.6 H21.5" stroke="#D5AF65" strokeWidth="1.2" />
                         </svg>
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="font-display text-base sm:text-lg font-bold text-[#E9E0CE] truncate leading-tight">
+                        <p className="font-display text-base sm:text-lg font-bold text-[#F3F4F6] truncate leading-tight">
                           {room.name}
                         </p>
-                        <p className="text-xs text-[#9A9F96] truncate">
+                        <p className="text-xs text-[#9299A6] truncate">
                           {describeRoomState(room)} ·{' '}
-                          <span className="font-mono-num text-[#E2C58D]">
+                          <span className="font-mono-num text-[#E6C785]">
                             {room.entryFee ?? entryFeeHearts} 🚬
                           </span>
                         </p>
@@ -364,11 +364,11 @@ export function RoomsView({
                       onClick={() => handleJoinOrSpectate(room)}
                       className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
                         isPlaying
-                          ? 'border border-[#C7A66A]/35 bg-[#0B100E] text-[#E9E0CE] hover:border-[#E2C58D]'
+                          ? 'border border-[#D5AF65]/35 bg-[#090B10] text-[#F3F4F6] hover:border-[#E6C785]'
                           : 'brass-btn disabled:opacity-50'
                       }`}
                     >
-                      {isPlaying && <Eye className="w-3.5 h-3.5 text-[#C7A66A]" />}
+                      {isPlaying && <Eye className="w-3.5 h-3.5 text-[#D5AF65]" />}
                       {busyId === room.id
                         ? 'Kirilmoqda...'
                         : isPlaying
@@ -387,9 +387,9 @@ export function RoomsView({
         {/* Right: Quick Join, Private Room, Code Join, Rules */}
         <aside className="lg:col-span-5 space-y-3">
           <div className="luxury-card rounded-2xl p-4 space-y-3">
-            <div className="flex items-center justify-between text-xs text-[#9A9F96]">
+            <div className="flex items-center justify-between text-xs text-[#9299A6]">
               <span>Stolga tezkor qo‘shilish</span>
-              <span className="font-mono-num text-[#E2C58D]">
+              <span className="font-mono-num text-[#E6C785]">
                 Kirish: {entryFeeHearts} 🚬
               </span>
             </div>
@@ -402,7 +402,7 @@ export function RoomsView({
                   <button
                     type="button"
                     onClick={onOpenShop}
-                    className="text-[#E2C58D] underline shrink-0 font-semibold"
+                    className="text-[#E6C785] underline shrink-0 font-semibold"
                   >
                     Do‘kon
                   </button>
@@ -429,11 +429,11 @@ export function RoomsView({
             className="group w-full rounded-xl parchment-card px-4 py-3 flex items-center justify-between gap-3 text-left hover:brightness-95 transition-all hover:-translate-y-0.5 active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#1C1712]/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6">
+              <div className="w-9 h-9 rounded-lg bg-[#101318]/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6">
                 <Plus className="w-4 h-4 text-[#7C5B2B]" />
               </div>
               <div>
-                <p className="font-display text-lg font-bold leading-tight text-[#1C1712]">
+                <p className="font-display text-lg font-bold leading-tight text-[#101318]">
                   Shaxsiy stol
                 </p>
                 <p className="text-xs text-[var(--parchment-ink-muted)]">
@@ -450,7 +450,7 @@ export function RoomsView({
               className="luxury-card animate-accordion-in rounded-xl p-4 space-y-3"
             >
               <div>
-                <label htmlFor="new-room-name" className="block text-xs text-[#E2C58D] mb-1">
+                <label htmlFor="new-room-name" className="block text-xs text-[#E6C785] mb-1">
                   Stol nomi
                 </label>
                 <input
@@ -462,20 +462,20 @@ export function RoomsView({
                   value={roomName}
                   onChange={(e) => setRoomName(e.target.value)}
                   placeholder="Masalan: Tungi Kengash"
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="new-room-max" className="block text-xs text-[#E2C58D] mb-1">
+                  <label htmlFor="new-room-max" className="block text-xs text-[#E6C785] mb-1">
                     O‘yinchilar (6–15)
                   </label>
                   <select
                     id="new-room-max"
                     value={maxPlayers}
                     onChange={(e) => setMaxPlayers(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+                    className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
                   >
                     {[6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((num) => (
                       <option key={num} value={num}>
@@ -485,14 +485,14 @@ export function RoomsView({
                   </select>
                 </div>
 
-                <label className="flex items-center gap-2 pt-5 text-xs text-[#E9E0CE]/85 cursor-pointer select-none">
+                <label className="flex items-center gap-2 pt-5 text-xs text-[#F3F4F6]/85 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={isPrivate}
                     onChange={(e) => setIsPrivate(e.target.checked)}
-                    className="rounded border-[#C7A66A]/40 bg-[#0B100E] accent-[#C7A66A]"
+                    className="rounded border-[#D5AF65]/40 bg-[#090B10] accent-[#D5AF65]"
                   />
-                  <Lock className="w-3.5 h-3.5 text-[#C7A66A]" />
+                  <Lock className="w-3.5 h-3.5 text-[#D5AF65]" />
                   <span>Faqat kod bilan</span>
                 </label>
               </div>
@@ -508,7 +508,7 @@ export function RoomsView({
                 <button
                   type="button"
                   onClick={() => setShowCreate(false)}
-                  className="py-2 px-3 rounded-lg border border-[#C7A66A]/35 text-xs text-[#B4BAB0] hover:text-[#E9E0CE]"
+                  className="py-2 px-3 rounded-lg border border-[#D5AF65]/35 text-xs text-[#B4BAB0] hover:text-[#F3F4F6]"
                 >
                   Bekor
                 </button>
@@ -525,11 +525,11 @@ export function RoomsView({
             className="group w-full rounded-xl parchment-card px-4 py-3 flex items-center justify-between gap-3 text-left hover:brightness-95 transition-all hover:-translate-y-0.5 active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#1C1712]/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6">
+              <div className="w-9 h-9 rounded-lg bg-[#101318]/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6">
                 <KeyRound className="w-4 h-4 text-[#7C5B2B]" />
               </div>
               <div>
-                <p className="font-display text-lg font-bold leading-tight text-[#1C1712]">
+                <p className="font-display text-lg font-bold leading-tight text-[#101318]">
                   Kod bilan kirish
                 </p>
                 <p className="text-xs text-[var(--parchment-ink-muted)]">Do‘stlar stoliga kod orqali</p>
@@ -544,7 +544,7 @@ export function RoomsView({
               className="luxury-card animate-accordion-in rounded-xl p-4 flex items-end gap-2"
             >
               <div className="flex-1">
-                <label htmlFor="join-room-code" className="block text-xs text-[#E2C58D] mb-1">
+                <label htmlFor="join-room-code" className="block text-xs text-[#E6C785] mb-1">
                   Stol kodi
                 </label>
                 <input
@@ -554,7 +554,7 @@ export function RoomsView({
                   value={joinCode}
                   onChange={(e) => setJoinCode(e.target.value)}
                   placeholder="Masalan: 4821"
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm font-mono-num text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm font-mono-num text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
                 />
               </div>
               <button
@@ -596,11 +596,11 @@ export function RoomsView({
             className="group w-full rounded-xl parchment-card px-4 py-3 flex items-center justify-between gap-3 text-left hover:brightness-95 transition-all hover:-translate-y-0.5 active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#1C1712]/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6">
+              <div className="w-9 h-9 rounded-lg bg-[#101318]/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6">
                 <BookOpen className="w-4 h-4 text-[#7C5B2B]" />
               </div>
               <div>
-                <p className="font-display text-lg font-bold leading-tight text-[#1C1712]">
+                <p className="font-display text-lg font-bold leading-tight text-[#101318]">
                   Qanday o‘ynaladi
                 </p>
                 <p className="text-xs text-[var(--parchment-ink-muted)]">Rollar va o‘yin qoidalari</p>

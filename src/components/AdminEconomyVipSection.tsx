@@ -361,25 +361,25 @@ export function AdminEconomyVipSection({
       <div className="space-y-5">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">Kirish narxi</span>
-            <span className="font-mono-num text-xl font-bold text-[#E2C58D]">
+            <span className="text-[11px] text-[#9299A6] block">Kirish narxi</span>
+            <span className="font-mono-num text-xl font-bold text-[#E6C785]">
               {economyData.settings.entryFeeHearts} 🚬
             </span>
           </div>
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">G‘olib to‘lovi</span>
+            <span className="text-[11px] text-[#9299A6] block">G‘olib to‘lovi</span>
             <span className="font-mono-num text-xl font-bold text-emerald-300">
               {economyData.settings.winnerTotalPayoutHearts} 🚬
             </span>
           </div>
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">Bugungi yig‘im</span>
+            <span className="text-[11px] text-[#9299A6] block">Bugungi yig‘im</span>
             <span className="font-mono-num text-xl font-bold text-[#7DD3FC]">
               {economyData.stats.entryFeesCollectedToday} 🚬
             </span>
           </div>
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">Ushlab turilgan (escrow)</span>
+            <span className="text-[11px] text-[#9299A6] block">Ushlab turilgan (escrow)</span>
             <span className="font-mono-num text-xl font-bold text-[#D8B4FE]">
               {economyData.stats.activeEscrowHearts} 🚬 ({economyData.stats.activeEscrowCount})
             </span>
@@ -387,61 +387,61 @@ export function AdminEconomyVipSection({
         </div>
 
         <form onSubmit={handleSaveEconomy} className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
-          <h3 className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2">
+          <h3 className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2">
             <Coins className="w-5 h-5" />
             Mafia balans (🚬) iqtisodiyoti
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <label className="space-y-1">
-              <span className="text-[#E2C58D]">Kirish narxi (🚬)</span>
+              <span className="text-[#E6C785]">Kirish narxi (🚬)</span>
               <input
                 type="number"
                 min={0}
                 max={10000}
                 value={entryFee}
                 onChange={(e) => setEntryFee(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-[#E2C58D]">G‘olib jami qaytimi (🚬)</span>
+              <span className="text-[#E6C785]">G‘olib jami qaytimi (🚬)</span>
               <input
                 type="number"
                 min={0}
                 max={20000}
                 value={winnerPayout}
                 onChange={(e) => setWinnerPayout(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-[#E2C58D]">Mag‘lub qaytimi (🚬)</span>
+              <span className="text-[#E6C785]">Mag‘lub qaytimi (🚬)</span>
               <input
                 type="number"
                 min={0}
                 max={5000}
                 value={loserPayout}
                 onChange={(e) => setLoserPayout(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-[#E2C58D]">G‘alaba EXP mukofoti</span>
+              <span className="text-[#E6C785]">G‘alaba EXP mukofoti</span>
               <input
                 type="number"
                 min={0}
                 max={1000}
                 value={winExpReward}
                 onChange={(e) => setWinExpReward(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-[#E2C58D]">Durang qoidasi</span>
+              <span className="text-[#E6C785]">Durang qoidasi</span>
               <select
                 value={drawRule}
                 onChange={(e) => setDrawRule(e.target.value as DrawRefundRule)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               >
                 <option value="full_refund">To‘liq qaytarish</option>
                 <option value="no_refund">Qaytarmaslik</option>
@@ -450,24 +450,24 @@ export function AdminEconomyVipSection({
             </label>
             {drawRule === 'custom_amount' && (
               <label className="space-y-1">
-                <span className="text-[#E2C58D]">Durang maxsus summasi (🚬)</span>
+                <span className="text-[#E6C785]">Durang maxsus summasi (🚬)</span>
                 <input
                   type="number"
                   min={0}
                   max={10000}
                   value={drawCustomHearts}
                   onChange={(e) => setDrawCustomHearts(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 />
               </label>
             )}
           </div>
-          <label className="inline-flex items-center gap-2 text-xs text-[#E9E0CE]">
+          <label className="inline-flex items-center gap-2 text-xs text-[#F3F4F6]">
             <input
               type="checkbox"
               checked={refundOnRoomCancel}
               onChange={(e) => setRefundOnRoomCancel(e.target.checked)}
-              className="accent-[#C7A66A]"
+              className="accent-[#D5AF65]"
             />
             Xona bekor qilinganda to‘lovlarni to‘liq qaytarish
           </label>
@@ -483,15 +483,15 @@ export function AdminEconomyVipSection({
         </form>
 
         <section className="luxury-card rounded-2xl p-5 space-y-3">
-          <h4 className="font-display text-xl font-bold text-[#E2C58D]">Oxirgi o‘yin tranzaksiyalari</h4>
-          <div className="divide-y divide-[#C7A66A]/10 text-xs max-h-72 overflow-y-auto noir-scrollbar">
+          <h4 className="font-display text-xl font-bold text-[#E6C785]">Oxirgi o‘yin tranzaksiyalari</h4>
+          <div className="divide-y divide-[#D5AF65]/10 text-xs max-h-72 overflow-y-auto noir-scrollbar">
             {economyData.recentMatchLedger.map((tx) => (
               <div key={tx.id} className="py-2 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[#E9E0CE] truncate">
+                  <p className="text-[#F3F4F6] truncate">
                     <strong>@{tx.username}</strong> — {tx.reason}
                   </p>
-                  <p className="text-[10px] text-[#9A9F96]">
+                  <p className="text-[10px] text-[#9299A6]">
                     {new Date(tx.createdAt).toLocaleString('uz-UZ')}
                   </p>
                 </div>
@@ -522,7 +522,7 @@ export function AdminEconomyVipSection({
                 placeholder="Daraja (masalan 15)"
                 value={lvlNum}
                 onChange={(e) => setLvlNum(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
               <input
                 type="number"
@@ -530,21 +530,21 @@ export function AdminEconomyVipSection({
                 placeholder="Kerakli min EXP"
                 value={lvlMinExp}
                 onChange={(e) => setLvlMinExp(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
               <input
                 type="text"
                 placeholder="Unvon nomi"
                 value={lvlTitle}
                 onChange={(e) => setLvlTitle(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
               <input
                 type="text"
                 placeholder="Nishon (emoji)"
                 value={lvlBadge}
                 onChange={(e) => setLvlBadge(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
             </div>
             <button
@@ -557,21 +557,21 @@ export function AdminEconomyVipSection({
           </form>
 
           <form onSubmit={handleAdjustUserExp} className="luxury-card rounded-2xl p-5 space-y-3 text-xs">
-            <h3 className="font-display text-2xl font-bold text-[#E2C58D]">EXP berish / ayirish</h3>
+            <h3 className="font-display text-2xl font-bold text-[#E6C785]">EXP berish / ayirish</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input
                 type="text"
                 placeholder="@username"
                 value={adjQuery}
                 onChange={(e) => setAdjQuery(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
               <input
                 type="number"
                 placeholder="EXP (+10 yoki -5)"
                 value={adjDelta}
                 onChange={(e) => setAdjDelta(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <input
@@ -579,7 +579,7 @@ export function AdminEconomyVipSection({
               placeholder="Sabab"
               value={adjReason}
               onChange={(e) => setAdjReason(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
             <button
               type="submit"
@@ -592,17 +592,17 @@ export function AdminEconomyVipSection({
         </div>
 
         <section className="luxury-card rounded-2xl p-5 space-y-3">
-          <h4 className="font-display text-xl font-bold text-[#E2C58D]">Darajalar jadvali</h4>
-          <div className="divide-y divide-[#C7A66A]/10 text-xs">
+          <h4 className="font-display text-xl font-bold text-[#E6C785]">Darajalar jadvali</h4>
+          <div className="divide-y divide-[#D5AF65]/10 text-xs">
             {expData.levels.map((lvl) => (
               <div key={lvl.id} className="py-2 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <span className="text-lg">{lvl.badgeIcon}</span>
                   <div>
-                    <p className="font-bold text-[#E9E0CE]">
+                    <p className="font-bold text-[#F3F4F6]">
                       Daraja {lvl.level} — {lvl.title}
                     </p>
-                    <p className="text-[11px] text-[#9A9F96] font-mono-num">
+                    <p className="text-[11px] text-[#9299A6] font-mono-num">
                       Min EXP: {lvl.minExp}
                     </p>
                   </div>
@@ -616,7 +616,7 @@ export function AdminEconomyVipSection({
                       void load();
                     }}
                     aria-label="Darajani o‘chirish"
-                    className="p-1.5 rounded-lg border border-[#B93838]/40 text-[#FCA5A5] hover:bg-[#8C2424]/30"
+                    className="p-1.5 rounded-lg border border-[#B93838]/40 text-[#FCA5A5] hover:bg-[#B52B35]/30"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -634,19 +634,19 @@ export function AdminEconomyVipSection({
       <div className="space-y-5">
         <div className="grid grid-cols-3 gap-3.5">
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">Faol VIP</span>
-            <span className="font-mono-num text-xl font-bold text-[#E2C58D]">
+            <span className="text-[11px] text-[#9299A6] block">Faol VIP</span>
+            <span className="font-mono-num text-xl font-bold text-[#E6C785]">
               {vipData.stats.activeVipCount}
             </span>
           </div>
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">Jami obunalar</span>
+            <span className="text-[11px] text-[#9299A6] block">Jami obunalar</span>
             <span className="font-mono-num text-xl font-bold text-[#7DD3FC]">
               {vipData.stats.totalSubscriptions}
             </span>
           </div>
           <div className="luxury-card rounded-2xl p-4">
-            <span className="text-[11px] text-[#9A9F96] block">VIP tushum</span>
+            <span className="text-[11px] text-[#9299A6] block">VIP tushum</span>
             <span className="font-mono-num text-xl font-bold text-[#D8B4FE]">
               {vipData.stats.totalVipRevenueHearts} 🚬
             </span>
@@ -655,7 +655,7 @@ export function AdminEconomyVipSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <form onSubmit={handleCreateVipPlan} className="luxury-card rounded-2xl p-5 space-y-3 text-xs">
-            <h3 className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2">
+            <h3 className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2">
               <Crown className="w-5 h-5" />
               Yangi VIP tarif
             </h3>
@@ -665,12 +665,12 @@ export function AdminEconomyVipSection({
                 placeholder="Tarif nomi"
                 value={planName}
                 onChange={(e) => setPlanName(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
               <select
                 value={planTier}
                 onChange={(e) => setPlanTier(e.target.value as VipTierId)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               >
                 <option value="silver">Silver</option>
                 <option value="gold">Gold</option>
@@ -683,7 +683,7 @@ export function AdminEconomyVipSection({
                 placeholder="Kunlar"
                 value={planDays}
                 onChange={(e) => setPlanDays(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
               <input
                 type="number"
@@ -691,7 +691,7 @@ export function AdminEconomyVipSection({
                 placeholder="Narxi (🚬)"
                 value={planPrice}
                 onChange={(e) => setPlanPrice(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <input
@@ -699,7 +699,7 @@ export function AdminEconomyVipSection({
               placeholder="Imtiyozlar (vergul bilan)"
               value={planPerks}
               onChange={(e) => setPlanPerks(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
             <button type="submit" disabled={busy === 'vip-plan'} className="px-4 py-2 rounded-xl brass-btn font-semibold">
               <Plus className="w-3.5 h-3.5 inline mr-1" />
@@ -715,7 +715,7 @@ export function AdminEconomyVipSection({
                 placeholder="@username"
                 value={vipGrantQuery}
                 onChange={(e) => setVipGrantQuery(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#9333EA]/35 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#9333EA]/35 text-[#F3F4F6]"
               />
               <input
                 type="number"
@@ -723,12 +723,12 @@ export function AdminEconomyVipSection({
                 placeholder="Kun"
                 value={vipGrantDays}
                 onChange={(e) => setVipGrantDays(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#9333EA]/35 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#9333EA]/35 text-[#F3F4F6]"
               />
               <select
                 value={vipGrantTier}
                 onChange={(e) => setVipGrantTier(e.target.value as VipTierId)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#9333EA]/35 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#9333EA]/35 text-[#F3F4F6]"
               >
                 <option value="silver">Silver</option>
                 <option value="gold">Gold</option>
@@ -741,12 +741,12 @@ export function AdminEconomyVipSection({
             </button>
 
             <div className="pt-2 border-t border-white/10 space-y-1.5">
-              <p className="text-[11px] font-semibold text-[#E2C58D]">Imtiyoz bayroqlari</p>
+              <p className="text-[11px] font-semibold text-[#E6C785]">Imtiyoz bayroqlari</p>
               <div className="grid grid-cols-2 gap-1.5">
                 {VIP_FLAG_ITEMS.map((item) => {
                   const val = vipData.featureFlags[item.key];
                   return (
-                    <label key={item.key} className="inline-flex items-center gap-1.5 text-[11px] text-[#E9E0CE] cursor-pointer">
+                    <label key={item.key} className="inline-flex items-center gap-1.5 text-[11px] text-[#F3F4F6] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={val}
@@ -764,14 +764,14 @@ export function AdminEconomyVipSection({
         </div>
 
         <section className="luxury-card rounded-2xl p-5 space-y-3">
-          <h4 className="font-display text-xl font-bold text-[#E2C58D]">Mavjud VIP tariflar</h4>
+          <h4 className="font-display text-xl font-bold text-[#E6C785]">Mavjud VIP tariflar</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             {vipData.plans.map((p) => (
-              <div key={p.id} className="rounded-xl border border-[#C7A66A]/25 bg-[#0B100E] p-3 space-y-2">
+              <div key={p.id} className="rounded-xl border border-[#D5AF65]/25 bg-[#090B10] p-3 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-bold text-[#E9E0CE]">{p.name}</p>
-                    <p className="text-[11px] font-mono-num text-[#E2C58D]">
+                    <p className="font-bold text-[#F3F4F6]">{p.name}</p>
+                    <p className="text-[11px] font-mono-num text-[#E6C785]">
                       {p.priceHearts} 🚬 · {p.durationDays} kun
                     </p>
                   </div>
@@ -783,7 +783,7 @@ export function AdminEconomyVipSection({
                       void load();
                     }}
                     aria-label="Tarifni o‘chirish"
-                    className="p-1 text-[#FCA5A5] hover:bg-[#8C2424]/30 rounded"
+                    className="p-1 text-[#FCA5A5] hover:bg-[#B52B35]/30 rounded"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -795,13 +795,13 @@ export function AdminEconomyVipSection({
 
         {vipData.activeVipUsers.length > 0 && (
           <section className="luxury-card rounded-2xl p-5 space-y-3">
-            <h4 className="font-display text-xl font-bold text-[#E2C58D]">Faol VIP a’zolari</h4>
-            <div className="divide-y divide-[#C7A66A]/10 text-xs">
+            <h4 className="font-display text-xl font-bold text-[#E6C785]">Faol VIP a’zolari</h4>
+            <div className="divide-y divide-[#D5AF65]/10 text-xs">
               {vipData.activeVipUsers.map((u) => (
                 <div key={u.id} className="py-2 flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-[#E9E0CE] font-semibold">
-                      {u.displayName} <span className="text-[#9A9F96]">@{u.username}</span>
+                    <p className="text-[#F3F4F6] font-semibold">
+                      {u.displayName} <span className="text-[#9299A6]">@{u.username}</span>
                     </p>
                     <p className="text-[10px] text-[#7DD3FC]">
                       {u.vipPlanName || u.vipTier} · Tugaydi: {new Date(u.vipExpiresAt).toLocaleDateString('uz-UZ')}
@@ -814,7 +814,7 @@ export function AdminEconomyVipSection({
                       pushToast(`@${u.username} VIP muddati bekor qilindi.`, 'success');
                       void load();
                     }}
-                    className="px-2.5 py-1 rounded-lg border border-[#B93838]/45 text-[#FCA5A5] hover:bg-[#8C2424]/30"
+                    className="px-2.5 py-1 rounded-lg border border-[#B93838]/45 text-[#FCA5A5] hover:bg-[#B52B35]/30"
                   >
                     Bekor qilish
                   </button>
@@ -841,7 +841,7 @@ export function AdminEconomyVipSection({
               placeholder="Bezak nomi"
               value={cosName}
               onChange={(e) => setCosName(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+              className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
             />
             <select
               value={cosCat}
@@ -854,7 +854,7 @@ export function AdminEconomyVipSection({
                 else if (nextCat === 'animation') setCosCss('anim-vip-aurora');
                 else setCosCss('');
               }}
-              className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+              className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
             >
               <option value="frame">Avatar ramkasi</option>
               <option value="background">Profil foni</option>
@@ -866,7 +866,7 @@ export function AdminEconomyVipSection({
             <select
               value={cosAccess}
               onChange={(e) => setCosAccess(e.target.value as CosmeticAccessType)}
-              className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+              className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
             >
               <option value="free">Bepul</option>
               <option value="level">Daraja bilan</option>
@@ -878,13 +878,13 @@ export function AdminEconomyVipSection({
               placeholder="Qisqa tavsif"
               value={cosDesc}
               onChange={(e) => setCosDesc(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+              className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
             />
             {cssOptions.length > 0 ? (
               <select
                 value={cosCss}
                 onChange={(e) => setCosCss(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               >
                 {cssOptions.map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -896,7 +896,7 @@ export function AdminEconomyVipSection({
                 placeholder="Ko‘rinish matni / emoji"
                 value={cosPreview}
                 onChange={(e) => setCosPreview(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
             )}
             <div className="flex gap-2">
@@ -906,7 +906,7 @@ export function AdminEconomyVipSection({
                 placeholder="LVL"
                 value={cosReqLvl}
                 onChange={(e) => setCosReqLvl(e.target.value)}
-                className="w-1/2 px-2.5 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="w-1/2 px-2.5 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
               <input
                 type="number"
@@ -914,7 +914,7 @@ export function AdminEconomyVipSection({
                 placeholder="Narx 🚬"
                 value={cosPrice}
                 onChange={(e) => setCosPrice(e.target.value)}
-                className="w-1/2 px-2.5 py-2 rounded-lg bg-[#0B100E] border border-[#38BDF8]/30 text-[#E9E0CE]"
+                className="w-1/2 px-2.5 py-2 rounded-lg bg-[#090B10] border border-[#38BDF8]/30 text-[#F3F4F6]"
               />
             </div>
           </div>
@@ -935,7 +935,7 @@ export function AdminEconomyVipSection({
                 Yuklandi: {cosAssetUrl}
               </span>
             )}
-            <label className="inline-flex items-center gap-1.5 text-[#E9E0CE] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={cosAnimated}
@@ -952,14 +952,14 @@ export function AdminEconomyVipSection({
         </form>
 
         <section className="luxury-card rounded-2xl p-5 space-y-3">
-          <h4 className="font-display text-xl font-bold text-[#E2C58D]">
+          <h4 className="font-display text-xl font-bold text-[#E6C785]">
             Katalog ({cosData.stats.totalCosmetics} ta · {cosData.stats.vipCosmetics} VIP)
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
             {cosData.cosmetics.map((c) => (
-              <div key={c.id} className="rounded-xl border border-white/15 bg-[#0B100E] p-3 flex items-start justify-between gap-2">
+              <div key={c.id} className="rounded-xl border border-white/15 bg-[#090B10] p-3 flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-bold text-[#E9E0CE] truncate">{c.name}</p>
+                  <p className="font-bold text-[#F3F4F6] truncate">{c.name}</p>
                   <p className="text-[10px] text-[#7DD3FC]">
                     {c.category} · {c.accessType} {c.priceHearts > 0 ? `· ${c.priceHearts} 🚬` : ''}
                   </p>
@@ -975,7 +975,7 @@ export function AdminEconomyVipSection({
                     void load();
                   }}
                   aria-label="Bezakni o‘chirish"
-                  className="p-1 text-[#FCA5A5] hover:bg-[#8C2424]/30 rounded shrink-0"
+                  className="p-1 text-[#FCA5A5] hover:bg-[#B52B35]/30 rounded shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

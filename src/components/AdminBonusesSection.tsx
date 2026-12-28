@@ -129,12 +129,12 @@ function bonusStatusMeta(status: BonusStatus, isEnabled: boolean): {
   if (!isEnabled) {
     return {
       label: 'To‘xtatilgan',
-      classes: 'border-[#9A9F96]/45 bg-[#1B211E] text-[#C8CEC4]',
+      classes: 'border-[#9299A6]/45 bg-[#1B211E] text-[#C8CEC4]',
     };
   }
   return {
     label: 'Kutilmoqda',
-    classes: 'border-[#C7A66A]/55 bg-[#262012] text-[#E2C58D]',
+    classes: 'border-[#D5AF65]/55 bg-[#262012] text-[#E6C785]',
   };
 }
 
@@ -148,7 +148,7 @@ function runStatusMeta(status: BonusRunStatus): { label: string; classes: string
   if (status === 'cancelled') {
     return {
       label: 'Bekor qilindi',
-      classes: 'border-[#9A9F96]/45 bg-[#1B211E] text-[#C8CEC4]',
+      classes: 'border-[#9299A6]/45 bg-[#1B211E] text-[#C8CEC4]',
     };
   }
   if (status === 'failed') {
@@ -411,38 +411,38 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
       {/* 1. Statistics strip */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
         <div className="luxury-card rounded-2xl p-4 space-y-1">
-          <p className="text-[11px] text-[#9A9F96]">Faol rejalashtirilgan</p>
-          <p className="font-mono-num text-2xl font-bold text-[#E2C58D]">
+          <p className="text-[11px] text-[#9299A6]">Faol rejalashtirilgan</p>
+          <p className="font-mono-num text-2xl font-bold text-[#E6C785]">
             {data?.stats.activeScheduledCount ?? 0}
           </p>
-          <p className="text-[10px] text-[#9A9F96]">
+          <p className="text-[10px] text-[#9299A6]">
             Jami jadval: {data?.stats.totalBonuses ?? 0}
           </p>
         </div>
         <div className="luxury-card rounded-2xl p-4 space-y-1">
-          <p className="text-[11px] text-[#9A9F96]">Tarqatilgan 🚬</p>
-          <p className="font-mono-num text-2xl font-bold text-[#E2C58D]">
+          <p className="text-[11px] text-[#9299A6]">Tarqatilgan 🚬</p>
+          <p className="font-mono-num text-2xl font-bold text-[#E6C785]">
             {data?.stats.totalHeartsDistributed ?? 0} 🚬
           </p>
-          <p className="text-[10px] text-[#9A9F96]">
+          <p className="text-[10px] text-[#9299A6]">
             {data?.stats.totalRuns ?? 0} marta ishga tushgan
           </p>
         </div>
         <div className="luxury-card rounded-2xl p-4 space-y-1">
-          <p className="text-[11px] text-[#9A9F96]">Muvaffaqiyatli qabul</p>
+          <p className="text-[11px] text-[#9299A6]">Muvaffaqiyatli qabul</p>
           <p className="font-mono-num text-2xl font-bold text-emerald-300">
             {data?.stats.totalSuccessDeliveries ?? 0}
           </p>
-          <p className="text-[10px] text-[#9A9F96]">
+          <p className="text-[10px] text-[#9299A6]">
             Xatoliklar: {data?.stats.totalFailedDeliveries ?? 0}
           </p>
         </div>
         <div className="luxury-card rounded-2xl p-4 space-y-1">
-          <p className="text-[11px] text-[#9A9F96]">Hozir onlayn o‘yinchilar</p>
-          <p className="font-mono-num text-2xl font-bold text-[#E9E0CE]">
+          <p className="text-[11px] text-[#9299A6]">Hozir onlayn o‘yinchilar</p>
+          <p className="font-mono-num text-2xl font-bold text-[#F3F4F6]">
             {data?.stats.onlineUsersCount ?? 0}
           </p>
-          <p className="text-[10px] font-mono-num text-[#9A9F96] truncate">
+          <p className="text-[10px] font-mono-num text-[#9299A6] truncate">
             {data?.serverTashkentNow ?? 'Asia/Tashkent'}
           </p>
         </div>
@@ -454,14 +454,14 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
           onSubmit={handleSubmitForm}
           className="xl:col-span-2 luxury-card rounded-2xl p-5 sm:p-6 space-y-4 text-xs"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C7A66A]/15 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5AF65]/15 pb-3">
             <div className="flex items-center gap-2">
-              <Gift className="w-5 h-5 text-[#E2C58D]" />
-              <h2 className="font-display text-xl font-bold text-[#E2C58D]">
+              <Gift className="w-5 h-5 text-[#E6C785]" />
+              <h2 className="font-display text-xl font-bold text-[#E6C785]">
                 {editingId ? 'Bonusni tahrirlash' : 'Yangi avtomatik bonus yaratish'}
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-[#C7A66A] font-mono-num">
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-[#D5AF65] font-mono-num">
               <Clock className="w-3.5 h-3.5" />
               Asia/Tashkent (UTC+5)
             </span>
@@ -469,7 +469,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="bonus-title-input" className="block text-[#9A9F96] font-medium">
+              <label htmlFor="bonus-title-input" className="block text-[#9299A6] font-medium">
                 Bonus nomi
               </label>
               <input
@@ -480,12 +480,12 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                 placeholder="Masalan: Juma kungi sovg‘a"
                 maxLength={100}
                 required
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE] focus:border-[#E2C58D] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6] focus:border-[#E6C785] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="bonus-amount-input" className="block text-[#9A9F96] font-medium">
+              <label htmlFor="bonus-amount-input" className="block text-[#9299A6] font-medium">
                 Bonus miqdori (🚬)
               </label>
               <div className="flex items-center gap-2">
@@ -497,7 +497,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                   value={amountInput}
                   onChange={(e) => setAmountInput(e.target.value)}
                   required
-                  className="w-28 px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E2C58D] font-mono-num font-bold focus:border-[#E2C58D] focus:outline-none"
+                  className="w-28 px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#E6C785] font-mono-num font-bold focus:border-[#E6C785] focus:outline-none"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {PRESET_AMOUNTS.map((amt) => (
@@ -507,8 +507,8 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                       onClick={() => setAmountInput(String(amt))}
                       className={`px-2.5 py-1.5 rounded-lg font-mono-num text-[11px] font-semibold border transition-colors ${
                         Number(amountInput) === amt
-                          ? 'border-[#E2C58D] bg-[#C7A66A]/25 text-[#E2C58D]'
-                          : 'border-[#C7A66A]/25 bg-[#0B100E]/70 text-[#9A9F96] hover:text-[#E9E0CE]'
+                          ? 'border-[#E6C785] bg-[#D5AF65]/25 text-[#E6C785]'
+                          : 'border-[#D5AF65]/25 bg-[#090B10]/70 text-[#9299A6] hover:text-[#F3F4F6]'
                       }`}
                     >
                       +{amt} 🚬
@@ -521,7 +521,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
 
           {/* Target Audience */}
           <div className="space-y-2">
-            <p className="text-[#9A9F96] font-medium">Kimlarga beriladi</p>
+            <p className="text-[#9299A6] font-medium">Kimlarga beriladi</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
                 {
@@ -552,20 +552,20 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                     onClick={() => setTargetType(opt.id)}
                     className={`p-3 rounded-xl border text-left transition-all flex items-start gap-2.5 ${
                       active
-                        ? 'border-[#E2C58D] bg-[#C7A66A]/18 text-[#E9E0CE]'
-                        : 'border-[#C7A66A]/20 bg-[#0B100E]/70 text-[#9A9F96] hover:border-[#C7A66A]/45'
+                        ? 'border-[#E6C785] bg-[#D5AF65]/18 text-[#F3F4F6]'
+                        : 'border-[#D5AF65]/20 bg-[#090B10]/70 text-[#9299A6] hover:border-[#D5AF65]/45'
                     }`}
                   >
                     <Icon
                       className={`w-4 h-4 shrink-0 mt-0.5 ${
-                        active ? 'text-[#E2C58D]' : 'text-[#9A9F96]'
+                        active ? 'text-[#E6C785]' : 'text-[#9299A6]'
                       }`}
                     />
                     <div className="min-w-0">
-                      <p className={`font-semibold ${active ? 'text-[#E2C58D]' : 'text-[#E9E0CE]'}`}>
+                      <p className={`font-semibold ${active ? 'text-[#E6C785]' : 'text-[#F3F4F6]'}`}>
                         {opt.label}
                       </p>
-                      <p className="text-[10px] text-[#9A9F96] mt-0.5">{opt.sub}</p>
+                      <p className="text-[10px] text-[#9299A6] mt-0.5">{opt.sub}</p>
                     </div>
                   </button>
                 );
@@ -573,17 +573,17 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
             </div>
 
             {targetType === 'group' && (
-              <div className="rounded-xl border border-[#C7A66A]/30 bg-[#0B100E]/80 p-3 space-y-2.5">
+              <div className="rounded-xl border border-[#D5AF65]/30 bg-[#090B10]/80 p-3 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="relative flex-1 min-w-[180px]">
-                    <Search className="w-3.5 h-3.5 text-[#9A9F96] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-[#9299A6] absolute left-2.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={groupSearch}
                       onChange={(e) => setGroupSearch(e.target.value)}
                       placeholder="Guruh uchun o‘yinchi qidirish..."
                       aria-label="Guruh o‘yinchilarini qidirish"
-                      className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#121A16] border border-[#C7A66A]/25 text-[#E9E0CE] text-xs"
+                      className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#101827] border border-[#D5AF65]/25 text-[#F3F4F6] text-xs"
                     />
                   </div>
                   <div className="flex items-center gap-2 text-[11px]">
@@ -592,14 +592,14 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                       onClick={() =>
                         setSelectedUserIds(filteredCandidateUsers.map((u) => u.id))
                       }
-                      className="px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                      className="px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#E6C785] hover:bg-[#D5AF65]/15"
                     >
                       Barchasini belgilash
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelectedUserIds([])}
-                      className="px-2.5 py-1 rounded border border-[#C7A66A]/25 text-[#9A9F96] hover:text-[#E9E0CE]"
+                      className="px-2.5 py-1 rounded border border-[#D5AF65]/25 text-[#9299A6] hover:text-[#F3F4F6]"
                     >
                       Tozalash
                     </button>
@@ -607,7 +607,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                 </div>
                 <div className="max-h-40 overflow-y-auto noir-scrollbar grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-1">
                   {filteredCandidateUsers.length === 0 ? (
-                    <p className="text-[11px] text-[#9A9F96] py-2 col-span-2 text-center">
+                    <p className="text-[11px] text-[#9299A6] py-2 col-span-2 text-center">
                       Mos o‘yinchi topilmadi.
                     </p>
                   ) : (
@@ -620,15 +620,15 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                           onClick={() => toggleGroupUser(u.id)}
                           className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left transition-colors ${
                             checked
-                              ? 'border-emerald-500/60 bg-emerald-950/35 text-[#E9E0CE]'
-                              : 'border-[#C7A66A]/15 bg-[#121A16]/80 text-[#9A9F96] hover:border-[#C7A66A]/35'
+                              ? 'border-emerald-500/60 bg-emerald-950/35 text-[#F3F4F6]'
+                              : 'border-[#D5AF65]/15 bg-[#101827]/80 text-[#9299A6] hover:border-[#D5AF65]/35'
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="text-[11px] font-semibold truncate text-[#E9E0CE]">
+                            <p className="text-[11px] font-semibold truncate text-[#F3F4F6]">
                               {u.displayName}
                             </p>
-                            <p className="text-[10px] text-[#9A9F96] truncate">@{u.username}</p>
+                            <p className="text-[10px] text-[#9299A6] truncate">@{u.username}</p>
                           </div>
                           <span className="text-[10px] shrink-0">
                             {checked ? '✓ Tanlandi' : u.isOnline ? 'Onlayn' : ''}
@@ -644,8 +644,8 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
 
           {/* Schedule & Recurrence */}
           <div className="space-y-3 pt-1">
-            <div className="flex items-center gap-2 text-[#9A9F96] font-medium">
-              <Repeat className="w-3.5 h-3.5 text-[#C7A66A]" />
+            <div className="flex items-center gap-2 text-[#9299A6] font-medium">
+              <Repeat className="w-3.5 h-3.5 text-[#D5AF65]" />
               <span>Takrorlanish jadvali va vaqt</span>
             </div>
 
@@ -662,8 +662,8 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                   onClick={() => setRecurrenceType(r.id)}
                   className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
                     recurrenceType === r.id
-                      ? 'border-[#E2C58D] bg-[#C7A66A]/22 text-[#E2C58D]'
-                      : 'border-[#C7A66A]/25 bg-[#0B100E] text-[#9A9F96] hover:text-[#E9E0CE]'
+                      ? 'border-[#E6C785] bg-[#D5AF65]/22 text-[#E6C785]'
+                      : 'border-[#D5AF65]/25 bg-[#090B10] text-[#9299A6] hover:text-[#F3F4F6]'
                   }`}
                 >
                   {r.label}
@@ -673,7 +673,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label htmlFor="bonus-date-input" className="block text-[11px] text-[#9A9F96]">
+                <label htmlFor="bonus-date-input" className="block text-[11px] text-[#9299A6]">
                   {recurrenceType === 'once' ? 'Beriladigan sana' : 'Boshlanish sanasi'}
                 </label>
                 <input
@@ -682,12 +682,12 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                   value={scheduledDate}
                   onChange={(e) => setScheduledDate(e.target.value)}
                   required
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE] font-mono-num"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6] font-mono-num"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="bonus-time-input" className="block text-[11px] text-[#9A9F96]">
+                <label htmlFor="bonus-time-input" className="block text-[11px] text-[#9299A6]">
                   Vaqt (Asia/Tashkent)
                 </label>
                 <input
@@ -696,20 +696,20 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                   value={scheduledTime}
                   onChange={(e) => setScheduledTime(e.target.value)}
                   required
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE] font-mono-num"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6] font-mono-num"
                 />
               </div>
 
               {recurrenceType === 'weekly' && (
                 <div className="space-y-1">
-                  <label htmlFor="bonus-weekday-select" className="block text-[11px] text-[#9A9F96]">
+                  <label htmlFor="bonus-weekday-select" className="block text-[11px] text-[#9299A6]">
                     Hafta kuni
                   </label>
                   <select
                     id="bonus-weekday-select"
                     value={recurrenceWeekday}
                     onChange={(e) => setRecurrenceWeekday(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   >
                     {WEEKDAY_OPTIONS.map((w) => (
                       <option key={w.value} value={w.value}>
@@ -722,7 +722,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
 
               {recurrenceType === 'monthly' && (
                 <div className="space-y-1">
-                  <label htmlFor="bonus-monthday-input" className="block text-[11px] text-[#9A9F96]">
+                  <label htmlFor="bonus-monthday-input" className="block text-[11px] text-[#9299A6]">
                     Oyning kuni (1–31)
                   </label>
                   <input
@@ -733,7 +733,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                     value={recurrenceMonthDay}
                     onChange={(e) => setRecurrenceMonthDay(e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE] font-mono-num"
+                    className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6] font-mono-num"
                   />
                 </div>
               )}
@@ -741,7 +741,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="bonus-message-input" className="block text-[#9A9F96] font-medium">
+            <label htmlFor="bonus-message-input" className="block text-[#9299A6] font-medium">
               Bonus haqida xabar (ixtiyoriy)
             </label>
             <textarea
@@ -751,19 +751,19 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
               onChange={(e) => setMessage(e.target.value)}
               maxLength={400}
               placeholder="Masalan: Juma muborak! Shahar klubi tomonidan maxsus sovg‘a."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE] focus:border-[#E2C58D] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6] focus:border-[#E6C785] focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#C7A66A]/15">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D5AF65]/15">
             <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={isEnabled}
                 onChange={(e) => setIsEnabled(e.target.checked)}
-                className="w-4 h-4 accent-[#C7A66A] rounded"
+                className="w-4 h-4 accent-[#D5AF65] rounded"
               />
-              <span className="text-[#E9E0CE] font-medium">
+              <span className="text-[#F3F4F6] font-medium">
                 Bonusni faol holatda saqlash (avtomatik ishlaydi)
               </span>
             </label>
@@ -773,7 +773,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-3.5 py-2 rounded-lg border border-[#C7A66A]/35 text-[#9A9F96] hover:text-[#E9E0CE]"
+                  className="px-3.5 py-2 rounded-lg border border-[#D5AF65]/35 text-[#9299A6] hover:text-[#F3F4F6]"
                 >
                   Bekor qilish
                 </button>
@@ -795,28 +795,28 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Heart className="w-4 h-4 text-[#B93838] fill-[#B93838]" />
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">
                 O‘yinchi xabarnomasi ko‘rinishi
               </h3>
             </div>
-            <p className="text-[11px] text-[#9A9F96]">
+            <p className="text-[11px] text-[#9299A6]">
               Belgilangan vaqt kelganda har bir mos foydalanuvchining hisobiga yuraklar avtomatik qo‘shiladi va quyidagi bildirishnoma ko‘rsatiladi:
             </p>
-            <div className="rounded-xl border border-[#C7A66A]/45 bg-[#121A16] p-4 space-y-2 shadow-lg">
-              <p className="text-sm font-bold text-[#E2C58D]">🎁 Sizga sovg‘a bor!</p>
-              <p className="text-xs font-semibold text-[#E9E0CE]">{previewTitle}!</p>
+            <div className="rounded-xl border border-[#D5AF65]/45 bg-[#101827] p-4 space-y-2 shadow-lg">
+              <p className="text-sm font-bold text-[#E6C785]">🎁 Sizga sovg‘a bor!</p>
+              <p className="text-xs font-semibold text-[#F3F4F6]">{previewTitle}!</p>
               {message.trim() && (
-                <p className="text-xs text-[#E9E0CE]/85 whitespace-pre-line">{message.trim()}</p>
+                <p className="text-xs text-[#F3F4F6]/85 whitespace-pre-line">{message.trim()}</p>
               )}
               <p className="text-xs font-semibold text-emerald-300 font-mono-num">
                 Hisobingizga {previewAmount} 🚬 qo‘shildi.
               </p>
-              <p className="text-[11px] text-[#9A9F96]">
+              <p className="text-[11px] text-[#9299A6]">
                 O‘yinni davom ettiring va maroqli vaqt o‘tkazing!
               </p>
             </div>
           </div>
-          <p className="text-[11px] text-[#9A9F96] border-t border-[#C7A66A]/15 pt-3">
+          <p className="text-[11px] text-[#9299A6] border-t border-[#D5AF65]/15 pt-3">
             Server panel yopiq bo‘lganda ham jadvalni avtomatik bajaradi va bitta bonus bir foydalanuvchiga ikki marta berilishidan himoyalangan.
           </p>
         </div>
@@ -826,18 +826,18 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
       <section className="luxury-card rounded-2xl p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <CalendarClock className="w-5 h-5 text-[#E2C58D]" />
-            <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+            <CalendarClock className="w-5 h-5 text-[#E6C785]" />
+            <h3 className="font-display text-xl font-bold text-[#E6C785]">
               Keyingi rejalashtirilgan bonuslar
             </h3>
           </div>
-          <span className="text-[11px] text-[#9A9F96] font-mono-num">
+          <span className="text-[11px] text-[#9299A6] font-mono-num">
             {data?.upcoming.length ?? 0} ta navbatda
           </span>
         </div>
 
         {!data || data.upcoming.length === 0 ? (
-          <p className="text-xs text-[#9A9F96] py-3">
+          <p className="text-xs text-[#9299A6] py-3">
             Hozircha navbatda turgan bonuslar yo‘q. Yuqoridagi forma orqali yangi bonus qo‘shing.
           </p>
         ) : (
@@ -847,35 +847,35 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
               return (
                 <div
                   key={b.id}
-                  className="rounded-xl border border-[#C7A66A]/30 bg-[#0B100E]/75 p-4 flex flex-col justify-between gap-3 text-xs"
+                  className="rounded-xl border border-[#D5AF65]/30 bg-[#090B10]/75 p-4 flex flex-col justify-between gap-3 text-xs"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="font-semibold text-[#E9E0CE] text-sm">{b.title}</p>
+                      <p className="font-semibold text-[#F3F4F6] text-sm">{b.title}</p>
                       <span
                         className={`px-2 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${meta.classes}`}
                       >
                         {meta.label}
                       </span>
                     </div>
-                    <p className="font-mono-num text-base font-bold text-[#E2C58D]">
+                    <p className="font-mono-num text-base font-bold text-[#E6C785]">
                       +{b.amount} 🚬
                     </p>
-                    <p className="text-[11px] text-[#E9E0CE]/85">
+                    <p className="text-[11px] text-[#F3F4F6]/85">
                       {targetTypeLabel(b.targetType, b.targetUserIds.length)}
                     </p>
-                    <p className="text-[11px] text-[#9A9F96]">{recurrenceSummary(b)}</p>
+                    <p className="text-[11px] text-[#9299A6]">{recurrenceSummary(b)}</p>
                     <p className="text-[11px] font-mono-num text-emerald-300">
                       Keyingi vaqt: {formatTashkentTimestamp(b.nextRunAt)} (Toshkent)
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#C7A66A]/15">
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#D5AF65]/15">
                     <button
                       type="button"
                       disabled={busyId === `toggle-${b.id}`}
                       onClick={() => void handleToggle(b)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E9E0CE] hover:bg-[#18231D] text-[11px]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#F3F4F6] hover:bg-[#1B202B] text-[11px]"
                     >
                       {b.isEnabled ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
                       {b.isEnabled ? 'To‘xtatish' : 'Yoqish'}
@@ -893,7 +893,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                       type="button"
                       onClick={() => startEditing(b)}
                       aria-label={`${b.title} tahrirlash`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px]"
                     >
                       <Pencil className="w-3 h-3" />
                       Tahrir
@@ -902,7 +902,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                       type="button"
                       disabled={busyId === `cancel-${b.id}`}
                       onClick={() => void handleCancel(b)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#B93838]/45 text-[#FCA5A5] hover:bg-[#8C2424]/25 text-[11px]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#B93838]/45 text-[#FCA5A5] hover:bg-[#B52B35]/25 text-[11px]"
                     >
                       <Ban className="w-3 h-3" />
                       Bekor
@@ -918,7 +918,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
       {/* 4. All Bonus Rules List */}
       <section className="luxury-card rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+          <h3 className="font-display text-xl font-bold text-[#E6C785]">
             Barcha bonus jadvallari
           </h3>
           <div className="flex flex-wrap gap-1.5 text-[11px]">
@@ -936,8 +936,8 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                 onClick={() => setStatusFilter(key)}
                 className={`px-3 py-1 rounded-lg border font-medium transition-colors ${
                   statusFilter === key
-                    ? 'border-[#E2C58D] bg-[#C7A66A]/20 text-[#E2C58D]'
-                    : 'border-[#C7A66A]/20 text-[#9A9F96] hover:text-[#E9E0CE]'
+                    ? 'border-[#E6C785] bg-[#D5AF65]/20 text-[#E6C785]'
+                    : 'border-[#D5AF65]/20 text-[#9299A6] hover:text-[#F3F4F6]'
                 }`}
               >
                 {label}
@@ -947,9 +947,9 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
         </div>
 
         {filteredBonuses.length === 0 ? (
-          <p className="text-xs text-[#9A9F96] py-3">Bu toifada bonuslar topilmadi.</p>
+          <p className="text-xs text-[#9299A6] py-3">Bu toifada bonuslar topilmadi.</p>
         ) : (
-          <div className="divide-y divide-[#C7A66A]/10">
+          <div className="divide-y divide-[#D5AF65]/10">
             {filteredBonuses.map((b) => {
               const meta = bonusStatusMeta(b.status, b.isEnabled);
               return (
@@ -959,13 +959,13 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-[#E9E0CE] text-sm">{b.title}</span>
-                      <span className="font-mono-num font-bold text-[#E2C58D]">+{b.amount} 🚬</span>
+                      <span className="font-semibold text-[#F3F4F6] text-sm">{b.title}</span>
+                      <span className="font-mono-num font-bold text-[#E6C785]">+{b.amount} 🚬</span>
                       <span className={`px-2 py-0.5 rounded border text-[10px] ${meta.classes}`}>
                         {meta.label}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#9A9F96]">
+                    <p className="text-[11px] text-[#9299A6]">
                       {targetTypeLabel(b.targetType, b.targetUserIds.length)} · {recurrenceSummary(b)} ·{' '}
                       {b.nextRunAt
                         ? `Keyingi: ${formatTashkentTimestamp(b.nextRunAt)}`
@@ -982,14 +982,14 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                           type="button"
                           disabled={busyId === `toggle-${b.id}`}
                           onClick={() => void handleToggle(b)}
-                          className="px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E9E0CE] hover:bg-[#18231D] text-[11px]"
+                          className="px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#F3F4F6] hover:bg-[#1B202B] text-[11px]"
                         >
                           {b.isEnabled ? 'To‘xtatish' : 'Yoqish'}
                         </button>
                         <button
                           type="button"
                           onClick={() => startEditing(b)}
-                          className="px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px]"
+                          className="px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px]"
                         >
                           Tahrirlash
                         </button>
@@ -1000,7 +1000,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                       disabled={busyId === `del-${b.id}`}
                       onClick={() => void handleDelete(b)}
                       aria-label={`${b.title} o‘chirish`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#B93838]/40 text-[#FCA5A5] hover:bg-[#8C2424]/25 text-[11px]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#B93838]/40 text-[#FCA5A5] hover:bg-[#B52B35]/25 text-[11px]"
                     >
                       <Trash2 className="w-3 h-3" />
                       O‘chirish
@@ -1015,21 +1015,21 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
 
       {/* 5. Bonus History (Bonuslar tarixi) */}
       <section className="luxury-card rounded-2xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#C7A66A]/15 flex items-center justify-between gap-2">
-          <h3 className="font-display text-xl font-bold text-[#E2C58D]">Bonuslar tarixi</h3>
-          <span className="text-[11px] text-[#9A9F96] font-mono-num">
+        <div className="px-5 py-4 border-b border-[#D5AF65]/15 flex items-center justify-between gap-2">
+          <h3 className="font-display text-xl font-bold text-[#E6C785]">Bonuslar tarixi</h3>
+          <span className="text-[11px] text-[#9299A6] font-mono-num">
             {data?.history.length ?? 0} ta yozuv
           </span>
         </div>
 
         {!data || data.history.length === 0 ? (
-          <p className="text-xs text-[#9A9F96] p-5">
+          <p className="text-xs text-[#9299A6] p-5">
             Hali birorta bonus tarqatilmagan. Avtomatik yoki qo‘lda bonus yuborilganda shu yerda ko‘rinadi.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0B100E]/80 text-[#9A9F96] border-b border-[#C7A66A]/15">
+              <thead className="bg-[#090B10]/80 text-[#9299A6] border-b border-[#D5AF65]/15">
                 <tr>
                   <th className="px-4 py-3 font-medium">Bonus nomi</th>
                   <th className="px-4 py-3 font-medium">Berilgan vaqt (Toshkent)</th>
@@ -1041,24 +1041,24 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                   <th className="px-4 py-3 font-medium text-right">Tafsilot</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#C7A66A]/10">
+              <tbody className="divide-y divide-[#D5AF65]/10">
                 {data.history.map((run) => {
                   const st = runStatusMeta(run.status);
                   return (
-                    <tr key={run.id} className="hover:bg-[#18231D]/55 transition-colors">
+                    <tr key={run.id} className="hover:bg-[#1B202B]/55 transition-colors">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#E9E0CE]">{run.bonusTitle}</p>
-                        <p className="text-[10px] text-[#9A9F96]">
+                        <p className="font-semibold text-[#F3F4F6]">{run.bonusTitle}</p>
+                        <p className="text-[10px] text-[#9299A6]">
                           {targetTypeLabel(run.targetType, run.targetType === 'group' ? run.eligibleCount : undefined)} · Jami: {run.totalHeartsDistributed} 🚬
                         </p>
                       </td>
-                      <td className="px-4 py-3 font-mono-num text-[11px] text-[#E9E0CE]/85 whitespace-nowrap">
+                      <td className="px-4 py-3 font-mono-num text-[11px] text-[#F3F4F6]/85 whitespace-nowrap">
                         {formatTashkentTimestamp(run.completedAt ?? run.startedAt)}
                       </td>
-                      <td className="px-4 py-3 font-mono-num text-right font-bold text-[#E2C58D] whitespace-nowrap">
+                      <td className="px-4 py-3 font-mono-num text-right font-bold text-[#E6C785] whitespace-nowrap">
                         +{run.amountPerUser} 🚬
                       </td>
-                      <td className="px-4 py-3 font-mono-num text-right text-[#E9E0CE]">
+                      <td className="px-4 py-3 font-mono-num text-right text-[#F3F4F6]">
                         {run.eligibleCount}
                       </td>
                       <td className="px-4 py-3 font-mono-num text-right text-emerald-300 font-semibold">
@@ -1078,7 +1078,7 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
                           disabled={busyId === `details-${run.id}`}
                           onClick={() => void handleOpenRunDetails(run.id)}
                           aria-label={`${run.bonusTitle} tafsilotlari`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px]"
                         >
                           <Eye className="w-3 h-3" />
                           Ko‘rish
@@ -1101,21 +1101,21 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
       >
         {runDetailsModal && (
           <div className="space-y-3 text-xs">
-            <div className="grid grid-cols-3 gap-2 text-center rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/80 p-3">
+            <div className="grid grid-cols-3 gap-2 text-center rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/80 p-3">
               <div>
-                <p className="text-[10px] text-[#9A9F96]">Miqdor</p>
-                <p className="font-mono-num font-bold text-[#E2C58D]">
+                <p className="text-[10px] text-[#9299A6]">Miqdor</p>
+                <p className="font-mono-num font-bold text-[#E6C785]">
                   +{runDetailsModal.run.amountPerUser} 🚬
                 </p>
               </div>
               <div>
-                <p className="text-[10px] text-[#9A9F96]">Muvaffaqiyatli</p>
+                <p className="text-[10px] text-[#9299A6]">Muvaffaqiyatli</p>
                 <p className="font-mono-num font-bold text-emerald-300">
                   {runDetailsModal.run.successCount}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] text-[#9A9F96]">Xatolik</p>
+                <p className="text-[10px] text-[#9299A6]">Xatolik</p>
                 <p className="font-mono-num font-bold text-[#FCA5A5]">
                   {runDetailsModal.run.failedCount}
                 </p>
@@ -1128,18 +1128,18 @@ export function AdminBonusesSection({ refreshKey = 0 }: { refreshKey?: number })
               </p>
             )}
 
-            <div className="max-h-64 overflow-y-auto noir-scrollbar divide-y divide-[#C7A66A]/10 pr-1">
+            <div className="max-h-64 overflow-y-auto noir-scrollbar divide-y divide-[#D5AF65]/10 pr-1">
               {runDetailsModal.deliveries.length === 0 ? (
-                <p className="text-[#9A9F96] py-4 text-center">
+                <p className="text-[#9299A6] py-4 text-center">
                   Ushbu tarqatishda qabul qiluvchi foydalanuvchilar bo‘lmagan.
                 </p>
               ) : (
                 runDetailsModal.deliveries.map((d) => (
                   <div key={d.id} className="py-2 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#E9E0CE] truncate">
+                      <p className="font-semibold text-[#F3F4F6] truncate">
                         {d.displayName}{' '}
-                        <span className="text-[#9A9F96] font-normal">@{d.username}</span>
+                        <span className="text-[#9299A6] font-normal">@{d.username}</span>
                       </p>
                       {d.errorMessage && (
                         <p className="text-[10px] text-[#FCA5A5]">{d.errorMessage}</p>

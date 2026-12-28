@@ -76,7 +76,7 @@ function PodiumPortrait({
 
       {/* Ornate Picture Frame */}
       <div className={`relative p-[5px] sm:p-[6px] rounded-lg ${frameClass} ${isFirst ? 'animate-halo-pulse brass-glint-idle' : ''} transition-transform duration-200 group-hover:scale-[1.05]`}>
-        <div className={`${sizeClass} rounded-[4px] overflow-hidden bg-[#121A16] ring-1 ring-black/60`}>
+        <div className={`${sizeClass} rounded-[4px] overflow-hidden bg-[#101827] ring-1 ring-black/60`}>
           <Avatar
             avatarId={entry.avatarId}
             avatarUrl={entry.avatarUrl}
@@ -222,7 +222,7 @@ export function WallOfFameModal({
                   className={`py-2 px-2 rounded-lg text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap ${
                     active
                       ? 'brass-btn brass-sheen shadow-md'
-                      : 'bg-[#1F120A]/75 text-[#E8D5B2]/80 border border-[#C7A66A]/25 hover:text-[#FFF1CF] hover:border-[#C7A66A]/55'
+                      : 'bg-[#1F120A]/75 text-[#E8D5B2]/80 border border-[#D5AF65]/25 hover:text-[#FFF1CF] hover:border-[#D5AF65]/55'
                   }`}
                 >
                   {opt.label}
@@ -253,7 +253,7 @@ export function WallOfFameModal({
                   className={`pb-2 text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                     active
                       ? 'border-[#F0D394] text-[#FFF1CF]'
-                      : 'border-transparent text-[#EFE5CF]/85 hover:text-[#FFF8EB]'
+                      : 'border-transparent text-[#F3F4F6]/85 hover:text-[#FFF8EB]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -313,7 +313,7 @@ export function WallOfFameModal({
                         {entry.rank}
                       </span>
 
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-md overflow-hidden border border-[#D6AE66]/55 bg-[#121A16] shrink-0 shadow">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-md overflow-hidden border border-[#D6AE66]/55 bg-[#101827] shrink-0 shadow">
                         <Avatar
                           avatarId={entry.avatarId}
                           avatarUrl={entry.avatarUrl}
@@ -359,7 +359,7 @@ export function WallOfFameModal({
               onClick={() => onInspectPlayer(me)}
               className="brass-plaque brass-sheen w-full rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-left transition-transform active:scale-[0.99]"
             >
-              <div className="w-10 h-10 rounded-md overflow-hidden border border-[#5C4524]/70 bg-[#121A16] shrink-0 shadow">
+              <div className="w-10 h-10 rounded-md overflow-hidden border border-[#5C4524]/70 bg-[#101827] shrink-0 shadow">
                 <Avatar
                   avatarId={me.avatarId}
                   avatarUrl={me.avatarUrl}

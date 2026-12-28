@@ -49,14 +49,14 @@ function makeIdempotencyKey(prefix: string): string {
 function OrderStatusLabel({ status }: { status: HeartTopupOrder['status'] }) {
   if (status === 'paid') {
     return (
-      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D6B4C]">
+      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2B3B5C]">
         <CheckCircle2 className="w-3.5 h-3.5" />
         Tasdiqlangan
       </span>
     );
   }
   if (status === 'rejected' || status === 'cancelled') {
-    return <span className="text-[11px] font-semibold text-[#8C2424]">Rad etilgan</span>;
+    return <span className="text-[11px] font-semibold text-[#B52B35]">Rad etilgan</span>;
   }
   return (
     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8A5A1A]">
@@ -335,7 +335,7 @@ export function KlubDokoniPanel({
       {/* Subtle Top Brass Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-32 rounded-full bg-[#E2C58D]/12 blur-2xl"
+        className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-32 rounded-full bg-[#E6C785]/12 blur-2xl"
       />
 
       {/* Close Button for Modal Context */}
@@ -344,7 +344,7 @@ export function KlubDokoniPanel({
           type="button"
           onClick={onClose}
           aria-label="Yopish"
-          className="brass-circle-btn absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C58D]"
+          className="brass-circle-btn absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C785]"
         >
           <X className="w-4 h-4 stroke-[2.5]" />
         </button>
@@ -360,9 +360,9 @@ export function KlubDokoniPanel({
           <span className="w-1.5 h-1.5 rounded-full bg-[#5C4524]/80" aria-hidden="true" />
         </div>
 
-        <p className="text-xs sm:text-[13px] text-[#EFE5CF]/90 max-w-md leading-relaxed">
+        <p className="text-xs sm:text-[13px] text-[#F3F4F6]/90 max-w-md leading-relaxed">
           Sizda{' '}
-          <strong className="font-mono-num text-[#E2C58D]">
+          <strong className="font-mono-num text-[#E6C785]">
             {formatSpacedNumber(user.hearts)}
           </strong>{' '}
           <span aria-hidden="true">🚬</span>
@@ -378,7 +378,7 @@ export function KlubDokoniPanel({
         <div
           role="tablist"
           aria-label="Do‘kon bo‘limlari"
-          className="inline-flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl bg-[#1A0E08]/85 border border-[#C7A66A]/30 mt-1 max-w-full"
+          className="inline-flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl bg-[#1A0E08]/85 border border-[#D5AF65]/30 mt-1 max-w-full"
         >
           <button
             role="tab"
@@ -388,7 +388,7 @@ export function KlubDokoniPanel({
             className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 ${
               tab === 'items'
                 ? 'brass-plaque text-[var(--plaque-ink)]'
-                : 'text-[#EFE5CF]/90 hover:text-[#FFFFFF]'
+                : 'text-[#F3F4F6]/90 hover:text-[#FFFFFF]'
             }`}
           >
             <Package className="w-3.5 h-3.5 shrink-0" />
@@ -402,7 +402,7 @@ export function KlubDokoniPanel({
             className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 ${
               tab === 'themes'
                 ? 'brass-plaque text-[var(--plaque-ink)]'
-                : 'text-[#EFE5CF]/90 hover:text-[#FFFFFF]'
+                : 'text-[#F3F4F6]/90 hover:text-[#FFFFFF]'
             }`}
           >
             <Palette className="w-3.5 h-3.5 shrink-0" />
@@ -416,7 +416,7 @@ export function KlubDokoniPanel({
             className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 ${
               tab === 'hearts'
                 ? 'brass-plaque text-[var(--plaque-ink)]'
-                : 'text-[#EFE5CF]/90 hover:text-[#FFFFFF]'
+                : 'text-[#F3F4F6]/90 hover:text-[#FFFFFF]'
             }`}
           >
             <span aria-hidden="true">🚬</span>
@@ -453,7 +453,7 @@ export function KlubDokoniPanel({
                   className="group parchment-card animate-card-rise rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   {/* Item Illustration */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-[#8C6A32]/40 bg-[#EFE5CF] shadow-sm">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-[#8C6A32]/40 bg-[#F3F4F6] shadow-sm">
                     <img
                       src={imgSrc}
                       alt={product.name}
@@ -465,7 +465,7 @@ export function KlubDokoniPanel({
                   {/* Description + Stock + Price Action */}
                   <div className="flex-1 min-w-0 flex flex-col gap-2">
                     <div className="min-w-0">
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1C1712] leading-tight">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#101318] leading-tight">
                         {product.name}
                       </h3>
                       <p className="text-xs sm:text-[13px] text-[#3B2E1E]/90 leading-snug mt-0.5">
@@ -520,7 +520,7 @@ export function KlubDokoniPanel({
                   key={theme.id}
                   style={{ animationDelay: `${index * 60}ms` }}
                   className={`group parchment-card animate-card-rise rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 transition-transform duration-200 hover:-translate-y-0.5 ${
-                    equipped ? 'ring-2 ring-[#C7A66A]' : ''
+                    equipped ? 'ring-2 ring-[#D5AF65]' : ''
                   }`}
                 >
                   {/* Live Mini-Felt Preview Swatch */}
@@ -562,7 +562,7 @@ export function KlubDokoniPanel({
                   {/* Theme Name, Description, Status & Action */}
                   <div className="flex-1 min-w-0 flex flex-col gap-2">
                     <div className="min-w-0">
-                      <h3 className="font-display text-lg sm:text-2xl font-bold text-[#1C1712] leading-tight truncate">
+                      <h3 className="font-display text-lg sm:text-2xl font-bold text-[#101318] leading-tight truncate">
                         {theme.name}
                       </h3>
                       <p className="text-xs sm:text-[13px] text-[#3B2E1E]/90 leading-snug mt-0.5 line-clamp-2">
@@ -574,7 +574,7 @@ export function KlubDokoniPanel({
                       <span
                         className={`text-xs font-medium ${
                           equipped
-                            ? 'text-[#1D6B4C] font-bold'
+                            ? 'text-[#2B3B5C] font-bold'
                             : owned
                               ? 'text-[#4B371B] font-semibold'
                               : 'text-[var(--parchment-ink-muted)]'
@@ -590,7 +590,7 @@ export function KlubDokoniPanel({
                       </span>
 
                       {equipped ? (
-                        <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#1D6B4C] text-[#F4EFE3] text-xs font-bold whitespace-nowrap shrink-0">
+                        <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#2B3B5C] text-[#F4EFE3] text-xs font-bold whitespace-nowrap shrink-0">
                           <Check className="w-3.5 h-3.5" />
                           Tanlangan
                         </span>
@@ -630,7 +630,7 @@ export function KlubDokoniPanel({
             <div className="parchment-card animate-card-rise rounded-2xl p-3.5 sm:p-4 border border-[#8C6A32]/55 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 className="font-display text-base font-bold text-[#1C1712]">
+                  <h3 className="font-display text-base font-bold text-[#101318]">
                     Adminga yuborish uchun tayyor xabar
                   </h3>
                   <p className="text-[11px] text-[#5C4524]">
@@ -650,7 +650,7 @@ export function KlubDokoniPanel({
                 </button>
               </div>
 
-              <div className="rounded-xl bg-[#EFE5CF] border border-[#8C6A32]/35 p-2.5 text-xs text-[#2B2014] leading-relaxed select-all">
+              <div className="rounded-xl bg-[#F3F4F6] border border-[#8C6A32]/35 p-2.5 text-xs text-[#2B2014] leading-relaxed select-all">
                 {pendingAdminDm.message}
               </div>
 
@@ -673,14 +673,14 @@ export function KlubDokoniPanel({
                     <ExternalLink className="w-3 h-3 opacity-85" />
                   </a>
                 ) : (
-                  <p className="text-[11px] font-medium text-[#8C2424]">
+                  <p className="text-[11px] font-medium text-[#B52B35]">
                     Admin Telegram username hali belgilanmagan (Admin panel → Sozlamalar).
                   </p>
                 )}
                 <button
                   type="button"
                   onClick={() => void handleCopyAdminMessage(pendingAdminDm.message)}
-                  className="px-3 py-2 rounded-xl border border-[#7C5B2B]/55 bg-[#EFE5CF] text-[#3B2E1E] hover:bg-[#E4D3AF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-95"
+                  className="px-3 py-2 rounded-xl border border-[#7C5B2B]/55 bg-[#F3F4F6] text-[#3B2E1E] hover:bg-[#E4D3AF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-95"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   Xabarni nusxalash
@@ -690,10 +690,10 @@ export function KlubDokoniPanel({
           )}
 
           {/* Optional Note for Manual Order */}
-          <div className="rounded-xl bg-[#1A0E08]/75 border border-[#C7A66A]/25 p-3">
+          <div className="rounded-xl bg-[#1A0E08]/75 border border-[#D5AF65]/25 p-3">
             <label
               htmlFor="heart-order-note"
-              className="block text-[11px] font-medium text-[#E2C58D] mb-1.5"
+              className="block text-[11px] font-medium text-[#E6C785] mb-1.5"
             >
               Buyurtma izohi (ixtiyoriy — Telegram username yoki chek raqami)
             </label>
@@ -704,7 +704,7 @@ export function KlubDokoniPanel({
               value={orderNote}
               onChange={(e) => setOrderNote(e.target.value)}
               placeholder="Masalan: @username · karta oxirgi 4 raqami"
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E]/90 border border-[#C7A66A]/35 text-xs text-[#E9E0CE] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E2C58D]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10]/90 border border-[#D5AF65]/35 text-xs text-[#F3F4F6] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E6C785]"
             />
           </div>
 
@@ -723,7 +723,7 @@ export function KlubDokoniPanel({
                   className="group parchment-card animate-card-rise rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3.5 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <div className="flex items-center gap-3.5 flex-1 min-w-0">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 border border-[#8C6A32]/40 bg-[#EFE5CF] shadow-sm">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 border border-[#8C6A32]/40 bg-[#F3F4F6] shadow-sm">
                       <img
                         src={HEART_PACKAGE_IMAGE}
                         alt={pkg.title}
@@ -734,11 +734,11 @@ export function KlubDokoniPanel({
 
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2 flex-wrap">
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1C1712] leading-tight">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#101318] leading-tight">
                           +{formatSpacedNumber(pkg.heartsAmount)} 🚬
                         </h3>
                         {pkg.bonusLabel && (
-                          <span className="text-[11px] font-bold text-[#8C2424]">
+                          <span className="text-[11px] font-bold text-[#B52B35]">
                             {pkg.bonusLabel}
                           </span>
                         )}
@@ -766,7 +766,7 @@ export function KlubDokoniPanel({
                       type="button"
                       disabled={Boolean(busyId)}
                       onClick={() => void handleManualHeartOrder(pkg)}
-                      className="flex-1 px-3.5 py-1.5 rounded-xl border border-[#7C5B2B]/55 bg-[#EFE5CF] text-[#3B2E1E] hover:bg-[#E4D3AF] text-xs font-semibold whitespace-nowrap transition-colors active:scale-95 disabled:opacity-55"
+                      className="flex-1 px-3.5 py-1.5 rounded-xl border border-[#7C5B2B]/55 bg-[#F3F4F6] text-[#3B2E1E] hover:bg-[#E4D3AF] text-xs font-semibold whitespace-nowrap transition-colors active:scale-95 disabled:opacity-55"
                     >
                       {isManualBusy ? 'Yuborilmoqda...' : 'Admin orqali'}
                     </button>
@@ -778,13 +778,13 @@ export function KlubDokoniPanel({
 
           {/* Recent Heart Orders */}
           {heartOrders.length > 0 && (
-            <div className="rounded-xl bg-[#1A0E08]/75 border border-[#C7A66A]/25 p-3.5 space-y-2">
-              <h3 className="text-xs font-semibold text-[#E2C58D]">Oxirgi to‘ldirish buyurtmalari</h3>
-              <div className="divide-y divide-[#C7A66A]/15 max-h-44 overflow-y-auto noir-scrollbar">
+            <div className="rounded-xl bg-[#1A0E08]/75 border border-[#D5AF65]/25 p-3.5 space-y-2">
+              <h3 className="text-xs font-semibold text-[#E6C785]">Oxirgi to‘ldirish buyurtmalari</h3>
+              <div className="divide-y divide-[#D5AF65]/15 max-h-44 overflow-y-auto noir-scrollbar">
                 {heartOrders.map((ord) => (
                   <div key={ord.id} className="py-2 flex items-center justify-between gap-2 text-xs">
                     <div className="min-w-0">
-                      <p className="text-[#EFE5CF] font-medium truncate">
+                      <p className="text-[#F3F4F6] font-medium truncate">
                         {ord.packageTitle} (+{formatSpacedNumber(ord.heartsAmount)} 🚬)
                       </p>
                       <p className="text-[10px] text-[#B9A47B]">
@@ -805,13 +805,13 @@ export function KlubDokoniPanel({
 
       {/* Purchase History (shown in full ShopView tab) */}
       {showPurchaseHistory && purchases.length > 0 && tab === 'items' && (
-        <div className="relative z-10 rounded-xl bg-[#1A0E08]/75 border border-[#C7A66A]/25 p-3.5 space-y-2">
-          <h3 className="text-xs font-semibold text-[#E2C58D]">Xaridlar tarixi</h3>
-          <div className="divide-y divide-[#C7A66A]/15 max-h-48 overflow-y-auto noir-scrollbar">
+        <div className="relative z-10 rounded-xl bg-[#1A0E08]/75 border border-[#D5AF65]/25 p-3.5 space-y-2">
+          <h3 className="text-xs font-semibold text-[#E6C785]">Xaridlar tarixi</h3>
+          <div className="divide-y divide-[#D5AF65]/15 max-h-48 overflow-y-auto noir-scrollbar">
             {purchases.map((p) => (
               <div key={p.id} className="py-2 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <p className="text-[#EFE5CF] font-medium truncate">
+                  <p className="text-[#F3F4F6] font-medium truncate">
                     {p.productName} ×{p.quantity}
                   </p>
                   <p className="text-[10px] text-[#B9A47B]">

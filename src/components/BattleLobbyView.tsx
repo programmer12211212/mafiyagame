@@ -261,12 +261,12 @@ export function BattleLobbyView({
   if (settings && !settings.enabled) {
     return (
       <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12">
-        <div className="noir-leather-panel rounded-sm p-8 text-center space-y-3 text-[#E5DAC3]">
-          <ShieldAlert className="w-10 h-10 text-[#D8A858] mx-auto" />
-          <h1 className="font-display text-3xl font-bold text-[#E5C17A]">
+        <div className="noir-leather-panel rounded-sm p-8 text-center space-y-3 text-[#D9DCE2]">
+          <ShieldAlert className="w-10 h-10 text-[#D5AF65] mx-auto" />
+          <h1 className="font-display text-3xl font-bold text-[#E6C785]">
             Jang ko‘chasi vaqtincha yopiq
           </h1>
-          <p className="text-sm text-[#A89B86]">
+          <p className="text-sm text-[#9299A6]">
             Administrator tomonidan 1v1 duel tizimi vaqtincha to‘xtatilgan. Tez orada qayta ochiladi.
           </p>
         </div>
@@ -275,16 +275,16 @@ export function BattleLobbyView({
   }
 
   return (
-    <main className="animate-page-enter max-w-6xl mx-auto px-3 sm:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8 pb-12 text-[#E5DAC3]">
+    <main className="animate-page-enter max-w-6xl mx-auto px-3 sm:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8 pb-12 text-[#D9DCE2]">
       {/* Asymmetric 1930s Snowy Street Hero Banner */}
-      <section className="relative overflow-hidden rounded-sm border border-[#C49E5C]/30 noir-battle-street shadow-2xl">
+      <section className="relative overflow-hidden rounded-sm border border-[#D5AF65]/30 noir-battle-street shadow-2xl">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#070B12]/92 via-[#09101B]/68 to-[#070B12]/48"
         />
         <div className="relative p-5 sm:p-9 grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-6 items-end">
           <div className="space-y-3">
-            <p className="text-xs text-[#D8A858] font-medium tracking-wide">
+            <p className="text-xs text-[#D5AF65] font-medium tracking-wide">
               Qora Shahar · 1v1 duel · {Math.round((settings?.durationSec ?? 180) / 60)} daqiqalik raund
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#F4ECE0] leading-[1.06]">
@@ -338,14 +338,14 @@ export function BattleLobbyView({
 
           {/* Right Column: Quiet Typographic Tally + Underline Sub-Tabs */}
           <div className="flex flex-col justify-between gap-5 lg:items-end">
-            <div className="flex items-center gap-4 border-b border-[#C49E5C]/25 w-full lg:w-auto lg:justify-end">
+            <div className="flex items-center gap-4 border-b border-[#D5AF65]/25 w-full lg:w-auto lg:justify-end">
               <button
                 type="button"
                 onClick={() => setSubTab('arena')}
                 className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors ${
                   subTab === 'arena'
-                    ? 'border-[#D8A858] text-[#F4ECE0]'
-                    : 'border-transparent text-[#A89B86] hover:text-[#E5DAC3]'
+                    ? 'border-[#D5AF65] text-[#F4ECE0]'
+                    : 'border-transparent text-[#9299A6] hover:text-[#D9DCE2]'
                 }`}
               >
                 Bellashuvlar
@@ -355,8 +355,8 @@ export function BattleLobbyView({
                 onClick={() => setSubTab('leaderboard')}
                 className={`pb-2.5 text-sm font-semibold border-b-2 inline-flex items-center gap-1.5 transition-colors ${
                   subTab === 'leaderboard'
-                    ? 'border-[#D8A858] text-[#F4ECE0]'
-                    : 'border-transparent text-[#A89B86] hover:text-[#E5DAC3]'
+                    ? 'border-[#D5AF65] text-[#F4ECE0]'
+                    : 'border-transparent text-[#9299A6] hover:text-[#D9DCE2]'
                 }`}
               >
                 <Trophy className="w-3.5 h-3.5" />
@@ -366,7 +366,7 @@ export function BattleLobbyView({
                 type="button"
                 onClick={() => void loadLobby()}
                 aria-label="Yangilash"
-                className="pb-2.5 text-[#A89B86] hover:text-[#E5C17A] transition-colors ml-auto lg:ml-1"
+                className="pb-2.5 text-[#9299A6] hover:text-[#E6C785] transition-colors ml-auto lg:ml-1"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
@@ -374,13 +374,13 @@ export function BattleLobbyView({
 
             <div className="flex items-center gap-6 text-xs">
               <div>
-                <span className="text-[#A89B86] block">Balansingiz</span>
-                <span className="font-mono-num text-xl font-bold text-[#E5C17A] inline-flex items-center gap-1">
+                <span className="text-[#9299A6] block">Balansingiz</span>
+                <span className="font-mono-num text-xl font-bold text-[#E6C785] inline-flex items-center gap-1">
                   {user.hearts} <span aria-hidden="true">🚬</span>
                 </span>
               </div>
-              <div className="border-l border-[#C49E5C]/25 pl-6">
-                <span className="text-[#A89B86] block">Hozir jonli</span>
+              <div className="border-l border-[#D5AF65]/25 pl-6">
+                <span className="text-[#9299A6] block">Hozir jonli</span>
                 <span className="font-mono-num text-xl font-bold text-[#F4ECE0]">
                   {liveBattles.length} ta
                 </span>
@@ -390,7 +390,7 @@ export function BattleLobbyView({
         </div>
 
         {createdInviteLink && (
-          <div className="relative border-t border-[#C49E5C]/25 bg-[#080B10]/90 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="relative border-t border-[#D5AF65]/25 bg-[#080B10]/90 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="truncate font-mono-num text-[#C8DDF0]">{createdInviteLink}</span>
             <div className="flex items-center gap-2">
               <button
@@ -399,7 +399,7 @@ export function BattleLobbyView({
                   navigator.clipboard?.writeText(createdInviteLink).catch(() => {});
                   pushToast('Nusxalandi!', 'success');
                 }}
-                className="px-3 py-1.5 border border-[#C49E5C]/30 hover:border-[#D8A858] inline-flex items-center gap-1 text-[#E5DAC3]"
+                className="px-3 py-1.5 border border-[#D5AF65]/30 hover:border-[#D5AF65] inline-flex items-center gap-1 text-[#D9DCE2]"
               >
                 <Copy className="w-3.5 h-3.5" />
                 Nusxa
@@ -434,10 +434,10 @@ export function BattleLobbyView({
           {/* Pending Direct Invites */}
           {pendingInvites.length > 0 && (
             <section className="noir-leather-panel rounded-sm p-4 sm:p-5 space-y-3">
-              <h2 className="font-display text-2xl font-bold text-[#E5C17A]">
+              <h2 className="font-display text-2xl font-bold text-[#E6C785]">
                 Kelgan takliflar ({pendingInvites.length})
               </h2>
-              <div className="divide-y divide-[#C49E5C]/18">
+              <div className="divide-y divide-[#D5AF65]/18">
                 {pendingInvites.map((inv) => (
                   <div
                     key={inv.id}
@@ -454,7 +454,7 @@ export function BattleLobbyView({
                         <p className="font-display text-lg font-bold text-[#F2E9D8] truncate leading-tight">
                           {inv.player1.displayName}
                         </p>
-                        <p className="text-[11px] text-[#A89B86]">
+                        <p className="text-[11px] text-[#9299A6]">
                           @{inv.player1.username} · {inv.durationSec} soniya
                         </p>
                       </div>
@@ -487,17 +487,17 @@ export function BattleLobbyView({
 
           {/* Live Battles */}
           <section className="noir-leather-panel rounded-sm p-4 sm:p-6 space-y-4">
-            <div className="flex items-baseline justify-between gap-2 border-b border-[#C49E5C]/22 pb-2.5">
+            <div className="flex items-baseline justify-between gap-2 border-b border-[#D5AF65]/22 pb-2.5">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4ECE0]">
                 Jonli bellashuvlar
               </h2>
-              <span className="text-xs text-[#A89B86] font-mono-num">
+              <span className="text-xs text-[#9299A6] font-mono-num">
                 {liveBattles.length} ta · barchaga ochiq
               </span>
             </div>
 
             {liveBattles.length === 0 ? (
-              <p className="text-sm text-[#A89B86] py-3">
+              <p className="text-sm text-[#9299A6] py-3">
                 Hozircha ko‘chada jonli duel ketmayapti. Yuqoridan yangi jang boshlang.
               </p>
             ) : (
@@ -510,9 +510,9 @@ export function BattleLobbyView({
                   return (
                     <div
                       key={b.id}
-                      className="border border-[#C49E5C]/25 bg-[#0C1017]/90 p-4 space-y-3.5"
+                      className="border border-[#D5AF65]/25 bg-[#0C1017]/90 p-4 space-y-3.5"
                     >
-                      <div className="flex items-center justify-between text-[11px] text-[#A89B86]">
+                      <div className="flex items-center justify-between text-[11px] text-[#9299A6]">
                         <span className="font-semibold text-[#E06A6D]">
                           {b.status === 'ACTIVE'
                             ? 'Jonli'
@@ -546,7 +546,7 @@ export function BattleLobbyView({
                         </div>
 
                         <div className="w-7 h-7 noir-iron-plate rotate-45 flex items-center justify-center shrink-0">
-                          <span className="-rotate-45 font-display text-[9px] font-bold text-[#E5C17A]">
+                          <span className="-rotate-45 font-display text-[9px] font-bold text-[#E6C785]">
                             VS
                           </span>
                         </div>
@@ -586,9 +586,9 @@ export function BattleLobbyView({
                         type="button"
                         disabled={busyKey === `watch-${b.id}`}
                         onClick={() => handleWatchBattle(b.id)}
-                        className="w-full min-h-[42px] border border-[#C49E5C]/35 bg-[#161B23] hover:border-[#D8A858] text-xs font-semibold text-[#F0E6D2] inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="w-full min-h-[42px] border border-[#D5AF65]/35 bg-[#161B23] hover:border-[#D5AF65] text-xs font-semibold text-[#F3F4F6] inline-flex items-center justify-center gap-1.5 transition-colors"
                       >
-                        <Eye className="w-4 h-4 text-[#D8A858]" />
+                        <Eye className="w-4 h-4 text-[#D5AF65]" />
                         Kuzatish va ko‘mak yuborish
                       </button>
                     </div>
@@ -600,23 +600,23 @@ export function BattleLobbyView({
 
           {/* Search & Challenge Roster */}
           <section className="noir-leather-panel rounded-sm p-4 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C49E5C]/22 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D5AF65]/22 pb-3">
               <div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4ECE0]">
                   Duelga chaqirish
                 </h2>
-                <p className="text-xs text-[#A89B86] mt-0.5">
+                <p className="text-xs text-[#9299A6] mt-0.5">
                   Ism yoki username orqali raqib toping
                 </p>
               </div>
               <div className="relative w-full sm:w-64">
-                <Search className="w-4 h-4 text-[#A89B86] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#9299A6] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Ism yoki @username"
-                  className="w-full pl-9 pr-3 py-2 bg-[#0B0F15] border border-[#C49E5C]/35 text-xs text-[#F0E6D2] placeholder-[#A69B8C] focus:outline-none focus:border-[#D8A858]"
+                  className="w-full pl-9 pr-3 py-2 bg-[#0B0F15] border border-[#D5AF65]/35 text-xs text-[#F3F4F6] placeholder-[#A69B8C] focus:outline-none focus:border-[#D5AF65]"
                 />
               </div>
             </div>
@@ -627,13 +627,13 @@ export function BattleLobbyView({
                 <SkeletonBlock className="h-16" />
               </div>
             ) : candidates.length === 0 ? (
-              <p className="text-xs text-[#A89B86] py-3">Mos o‘yinchi topilmadi.</p>
+              <p className="text-xs text-[#9299A6] py-3">Mos o‘yinchi topilmadi.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {candidates.map((cand) => (
                   <div
                     key={cand.id}
-                    className="border border-[#C49E5C]/20 bg-[#0B0F15]/85 p-3 flex items-center justify-between gap-2.5"
+                    className="border border-[#D5AF65]/20 bg-[#0B0F15]/85 p-3 flex items-center justify-between gap-2.5"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Avatar
@@ -643,7 +643,7 @@ export function BattleLobbyView({
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#F0E6D2] truncate flex items-center gap-1.5">
+                        <p className="text-xs font-bold text-[#F3F4F6] truncate flex items-center gap-1.5">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                               cand.isOnline ? 'bg-[#73A387]' : 'bg-[#645B50]'
@@ -651,7 +651,7 @@ export function BattleLobbyView({
                           />
                           {cand.displayName}
                         </p>
-                        <p className="text-[11px] text-[#A89B86] truncate">
+                        <p className="text-[11px] text-[#9299A6] truncate">
                           @{cand.username} · {cand.rankTitle}
                         </p>
                       </div>
@@ -677,25 +677,25 @@ export function BattleLobbyView({
           {/* Recent Finished Ledger */}
           {recentFinished.length > 0 && (
             <section className="noir-leather-panel rounded-sm p-4 sm:p-6 space-y-3">
-              <h2 className="font-display text-2xl font-bold text-[#E5C17A] border-b border-[#C49E5C]/20 pb-2">
+              <h2 className="font-display text-2xl font-bold text-[#E6C785] border-b border-[#D5AF65]/20 pb-2">
                 So‘nggi yakunlangan janglar
               </h2>
-              <div className="divide-y divide-[#C49E5C]/15 text-xs">
+              <div className="divide-y divide-[#D5AF65]/15 text-xs">
                 {recentFinished.map((fb) => (
                   <div key={fb.id} className="py-2.5 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#F0E6D2] truncate">
+                      <p className="font-semibold text-[#F3F4F6] truncate">
                         {fb.player1.displayName}{' '}
                         <span className="font-mono-num text-[#C8DDF0]">({fb.player1.score})</span>
                         {' · '}
                         {fb.player2?.displayName || 'Raqib'}{' '}
                         <span className="font-mono-num text-[#E6C596]">({fb.player2?.score ?? 0})</span>
                       </p>
-                      <p className="text-[11px] text-[#A89B86]">
+                      <p className="text-[11px] text-[#9299A6]">
                         {fb.finishedAt ? new Date(fb.finishedAt).toLocaleString('uz-UZ') : ''}
                       </p>
                     </div>
-                    <span className="text-[#D8A858] font-semibold shrink-0 inline-flex items-center gap-1">
+                    <span className="text-[#D5AF65] font-semibold shrink-0 inline-flex items-center gap-1">
                       <Crown className="w-3.5 h-3.5" />
                       {fb.isDraw
                         ? 'Durang'
@@ -712,7 +712,7 @@ export function BattleLobbyView({
       ) : (
         /* Leaderboard Sub-Tab */
         <section className="space-y-5">
-          <div className="flex flex-wrap items-center gap-4 border-b border-[#C49E5C]/22">
+          <div className="flex flex-wrap items-center gap-4 border-b border-[#D5AF65]/22">
             {(
               [
                 ['daily', 'Bugun'],
@@ -727,8 +727,8 @@ export function BattleLobbyView({
                 onClick={() => setPeriod(pKey)}
                 className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors ${
                   period === pKey
-                    ? 'border-[#D8A858] text-[#F4ECE0]'
-                    : 'border-transparent text-[#A89B86] hover:text-[#E5DAC3]'
+                    ? 'border-[#D5AF65] text-[#F4ECE0]'
+                    : 'border-transparent text-[#9299A6] hover:text-[#D9DCE2]'
                 }`}
               >
                 {label}
@@ -741,17 +741,17 @@ export function BattleLobbyView({
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               <div className="lg:col-span-2 noir-leather-panel rounded-sm p-5 space-y-3">
-                <h2 className="font-display text-2xl font-bold text-[#F4ECE0] border-b border-[#C49E5C]/20 pb-2">
+                <h2 className="font-display text-2xl font-bold text-[#F4ECE0] border-b border-[#D5AF65]/20 pb-2">
                   Eng kuchli jangchilar
                 </h2>
                 {leaderboard.entries.length === 0 ? (
-                  <p className="text-xs text-[#A89B86] py-4">Bu davr uchun natijalar hali yo‘q.</p>
+                  <p className="text-xs text-[#9299A6] py-4">Bu davr uchun natijalar hali yo‘q.</p>
                 ) : (
-                  <div className="divide-y divide-[#C49E5C]/15 text-xs">
+                  <div className="divide-y divide-[#D5AF65]/15 text-xs">
                     {leaderboard.entries.map((e) => (
                       <div key={e.userId} className="py-2.5 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="font-mono-num font-bold w-6 text-center text-[#D8A858]">
+                          <span className="font-mono-num font-bold w-6 text-center text-[#D5AF65]">
                             {e.rank}
                           </span>
                           <Avatar
@@ -761,10 +761,10 @@ export function BattleLobbyView({
                             size="sm"
                           />
                           <div className="min-w-0">
-                            <p className="font-display text-base font-bold text-[#F0E6D2] truncate leading-tight">
+                            <p className="font-display text-base font-bold text-[#F3F4F6] truncate leading-tight">
                               {e.displayName}
                             </p>
-                            <p className="text-[11px] text-[#A89B86]">
+                            <p className="text-[11px] text-[#9299A6]">
                               @{e.username} · {e.wins} g‘alaba / {e.battlesPlayed} jang
                             </p>
                           </div>
@@ -779,24 +779,24 @@ export function BattleLobbyView({
               </div>
 
               <div className="noir-leather-panel rounded-sm p-5 space-y-3">
-                <h2 className="font-display text-2xl font-bold text-[#E5C17A] border-b border-[#C49E5C]/20 pb-2">
+                <h2 className="font-display text-2xl font-bold text-[#E6C785] border-b border-[#D5AF65]/20 pb-2">
                   Saxiy homiylar
                 </h2>
                 {leaderboard.topSupporters.length === 0 ? (
-                  <p className="text-xs text-[#A89B86] py-4">Hali homiylar yo‘q.</p>
+                  <p className="text-xs text-[#9299A6] py-4">Hali homiylar yo‘q.</p>
                 ) : (
-                  <div className="divide-y divide-[#C49E5C]/15 text-xs">
+                  <div className="divide-y divide-[#D5AF65]/15 text-xs">
                     {leaderboard.topSupporters.map((s) => (
                       <div key={s.userId} className="py-2.5 flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#F0E6D2] truncate">
+                          <p className="font-semibold text-[#F3F4F6] truncate">
                             {s.rank}. {s.displayName}
                           </p>
-                          <p className="text-[11px] text-[#A89B86]">
+                          <p className="text-[11px] text-[#9299A6]">
                             @{s.username} · {s.giftsCount} ta ko‘mak
                           </p>
                         </div>
-                        <span className="font-mono-num font-bold text-[#E5C17A] shrink-0 inline-flex items-center gap-1">
+                        <span className="font-mono-num font-bold text-[#E6C785] shrink-0 inline-flex items-center gap-1">
                           {s.totalHeartsSent} <span aria-hidden="true">🚬</span>
                         </span>
                       </div>

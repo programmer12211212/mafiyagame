@@ -589,13 +589,13 @@ export function BattleArenaView({
       return (
         <div
           key={`empty-${side}-${introKey}`}
-          className={`${enterClass} noir-leather-panel rounded-sm p-3 sm:p-5 flex flex-col items-center justify-center text-center min-h-[172px] sm:min-h-[210px] space-y-2 border-dashed border-[#C49E5C]/30`}
+          className={`${enterClass} noir-leather-panel rounded-sm p-3 sm:p-5 flex flex-col items-center justify-center text-center min-h-[172px] sm:min-h-[210px] space-y-2 border-dashed border-[#D5AF65]/30`}
         >
-          <Swords className="w-6 h-6 text-[#C49E5C]/70" />
-          <p className="font-display text-lg font-bold text-[#E5DAC3] leading-tight">
+          <Swords className="w-6 h-6 text-[#D5AF65]/70" />
+          <p className="font-display text-lg font-bold text-[#D9DCE2] leading-tight">
             Raqib kutilmoqda
           </p>
-          <p className="text-[11px] text-[#A89B86] leading-snug max-w-[160px]">
+          <p className="text-[11px] text-[#9299A6] leading-snug max-w-[160px]">
             Taklif havolasi orqali jangchi qo‘shilishi mumkin
           </p>
         </div>
@@ -603,7 +603,7 @@ export function BattleArenaView({
     }
 
     const accentBorder = isSelectedTarget
-      ? 'border-[#D8A858] ring-1 ring-[#D8A858]/50'
+      ? 'border-[#D5AF65] ring-1 ring-[#D5AF65]/50'
       : isLeft
         ? 'border-[#89A8C4]/40'
         : 'border-[#9E2226]/55';
@@ -641,7 +641,7 @@ export function BattleArenaView({
                   ? 'text-2xl sm:text-3xl text-[#E35D63]'
                   : hit.heavy
                     ? 'text-2xl sm:text-3xl text-[#E8BF73]'
-                    : 'text-lg sm:text-xl text-[#F0E6D2]'
+                    : 'text-lg sm:text-xl text-[#F3F4F6]'
               }`}
             >
               {hit.amount > 0 ? `+${hit.amount}` : hit.amount}
@@ -662,13 +662,13 @@ export function BattleArenaView({
             isLeft ? 'sm:pr-9' : 'sm:pl-9'
           } text-left transition-colors duration-200 border flex flex-col min-w-0 ${accentBorder} ${
             battle.myRole === 'spectator'
-              ? 'cursor-pointer hover:border-[#D8A858]/70'
+              ? 'cursor-pointer hover:border-[#D5AF65]/70'
               : 'cursor-default'
           }`}
         >
           {/* Quiet unboxed top metadata row */}
           <div
-            className={`flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#C49E5C]/18 text-[10px] sm:text-[11px] ${
+            className={`flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#D5AF65]/18 text-[10px] sm:text-[11px] ${
               isLeft ? '' : 'sm:flex-row-reverse'
             }`}
           >
@@ -677,7 +677,7 @@ export function BattleArenaView({
               {!player.isConnected ? ' · Ulanish uzildi' : ''}
             </span>
             {isLeader && (
-              <span className="inline-flex items-center gap-1 text-[#D8A858] font-semibold shrink-0">
+              <span className="inline-flex items-center gap-1 text-[#D5AF65] font-semibold shrink-0">
                 <Crown className="w-3.5 h-3.5 battle-crown-bob" />
                 <span className="hidden sm:inline">Yetakchi</span>
               </span>
@@ -706,7 +706,7 @@ export function BattleArenaView({
               <p className="font-display text-base sm:text-2xl font-bold text-[#F2E9D8] truncate leading-tight">
                 {player.displayName}
               </p>
-              <p className="text-[10px] sm:text-xs text-[#A89B86] truncate mt-0.5">
+              <p className="text-[10px] sm:text-xs text-[#9299A6] truncate mt-0.5">
                 @{player.username}
                 <span className="hidden sm:inline"> · {player.rankTitle}</span>
               </p>
@@ -719,7 +719,7 @@ export function BattleArenaView({
                   }`}
                 >
                   {player.doubleUntil > serverAlignedNow && (
-                    <span className="px-1.5 py-0.5 border border-[#D8A858]/55 bg-[#2A1F0E] text-[#E5C17A]">
+                    <span className="px-1.5 py-0.5 border border-[#D5AF65]/55 bg-[#2A1F0E] text-[#E6C785]">
                       ⚡ 2× {Math.max(1, Math.ceil((player.doubleUntil - serverAlignedNow) / 1000))}s
                     </span>
                   )}
@@ -740,12 +740,12 @@ export function BattleArenaView({
 
           {/* Tabular Score & Readiness */}
           <div
-            className={`mt-auto pt-2.5 border-t border-[#C49E5C]/18 flex flex-col ${
+            className={`mt-auto pt-2.5 border-t border-[#D5AF65]/18 flex flex-col ${
               isLeft ? 'sm:flex-row' : 'sm:flex-row-reverse'
             } items-center sm:items-end justify-between gap-1 sm:gap-2`}
           >
             <div className={`text-center ${isLeft ? 'sm:text-left' : 'sm:text-right'}`}>
-              <span className="text-[10px] text-[#A89B86] block leading-none">Hisob</span>
+              <span className="text-[10px] text-[#9299A6] block leading-none">Hisob</span>
               <span
                 className={`font-mono-num text-xl sm:text-3xl font-bold leading-tight mt-0.5 block ${scoreColor}`}
               >
@@ -753,7 +753,7 @@ export function BattleArenaView({
               </span>
             </div>
 
-            <span className="text-[10px] sm:text-[11px] font-medium whitespace-nowrap text-[#D8A858]">
+            <span className="text-[10px] sm:text-[11px] font-medium whitespace-nowrap text-[#D5AF65]">
               {battle.status === 'READY' || battle.status === 'WAITING'
                 ? player.confirmed
                   ? 'Tayyor'
@@ -772,7 +772,7 @@ export function BattleArenaView({
 
   return (
     <div
-      className={`min-h-screen battle-arena-bg text-[#E5DAC3] flex flex-col relative overflow-x-hidden ${
+      className={`min-h-screen battle-arena-bg text-[#D9DCE2] flex flex-col relative overflow-x-hidden ${
         reducedEffects ? 'battle-reduced' : ''
       } ${screenShake ? 'noir-screen-shake' : ''}`}
     >
@@ -811,14 +811,14 @@ export function BattleArenaView({
       <BattleAnimationCanvas ref={canvasRef} reducedEffects={reducedEffects} muted={muted} />
 
       {/* Minimal Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#C49E5C]/25 bg-[#080B10]/85 backdrop-blur-md px-3 sm:px-6 pb-2.5 pt-[calc(0.625rem+var(--app-safe-top,0px))]">
+      <header className="sticky top-0 z-30 border-b border-[#D5AF65]/25 bg-[#080B10]/85 backdrop-blur-md px-3 sm:px-6 pb-2.5 pt-[calc(0.625rem+var(--app-safe-top,0px))]">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={onExitArena}
               aria-label="Arenadan chiqish"
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#C49E5C]/28 bg-[#12161D]/90 text-[#E5DAC3] hover:border-[#D8A858] transition-colors shrink-0"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#D5AF65]/28 bg-[#12161D]/90 text-[#D9DCE2] hover:border-[#D5AF65] transition-colors shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -843,7 +843,7 @@ export function BattleArenaView({
             className={`px-4 py-1.5 border font-mono-num text-base sm:text-lg font-bold inline-flex items-center gap-1.5 ${
               isUrgentClock
                 ? 'border-[#B52A2E] bg-[#361012]/90 text-[#F4CFCB] battle-urgent-pulse'
-                : 'border-[#C49E5C]/45 bg-[#12161D]/90 text-[#E5C17A]'
+                : 'border-[#D5AF65]/45 bg-[#12161D]/90 text-[#E6C785]'
             }`}
           >
             <Clock className="w-4 h-4" />
@@ -851,7 +851,7 @@ export function BattleArenaView({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#C49E5C]/28 bg-[#12161D]/90 text-xs font-mono-num font-bold text-[#E5C17A]">
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#D5AF65]/28 bg-[#12161D]/90 text-xs font-mono-num font-bold text-[#E6C785]">
               {user.hearts} <span aria-hidden="true">🚬</span>
             </span>
             <button
@@ -861,8 +861,8 @@ export function BattleArenaView({
               aria-label="Effekt rejimi"
               className={`min-w-[40px] min-h-[40px] flex items-center justify-center border transition-colors ${
                 reducedEffects
-                  ? 'border-[#D8A858] bg-[#2D2212] text-[#E5C17A]'
-                  : 'border-[#C49E5C]/28 bg-[#12161D]/90 text-[#B8AA96] hover:text-[#F0E6D2]'
+                  ? 'border-[#D5AF65] bg-[#2D2212] text-[#E6C785]'
+                  : 'border-[#D5AF65]/28 bg-[#12161D]/90 text-[#B8AA96] hover:text-[#F3F4F6]'
               }`}
             >
               <Sparkles className="w-4 h-4" />
@@ -872,7 +872,7 @@ export function BattleArenaView({
               onClick={toggleMuted}
               title={muted ? 'Ovozni yoqish' : 'Ovozni o‘chirish'}
               aria-label={muted ? 'Ovozni yoqish' : 'Ovozni o‘chirish'}
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#C49E5C]/28 bg-[#12161D]/90 text-[#B8AA96] hover:text-[#F0E6D2] transition-colors"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#D5AF65]/28 bg-[#12161D]/90 text-[#B8AA96] hover:text-[#F3F4F6] transition-colors"
             >
               {muted ? <VolumeX className="w-4 h-4 text-[#C94B4F]" /> : <Volume2 className="w-4 h-4" />}
             </button>
@@ -883,7 +883,7 @@ export function BattleArenaView({
       {/* Main Battle Stage */}
       <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-40">
         {!wsConnected && (
-          <div className="border border-[#C49E5C]/50 bg-[#1F180E]/90 px-3.5 py-2 text-xs text-[#E5C17A] flex items-center gap-2">
+          <div className="border border-[#D5AF65]/50 bg-[#1F180E]/90 px-3.5 py-2 text-xs text-[#E6C785] flex items-center gap-2">
             <WifiOff className="w-4 h-4 shrink-0" />
             <span>Jonli aloqa uzildi — qayta ulanmoqda...</span>
           </div>
@@ -902,7 +902,7 @@ export function BattleArenaView({
             <span className="text-[#C8DDF0] font-semibold truncate min-w-0">
               {battle.player1.displayName} · {progress.p1Pct}%
             </span>
-            <span className="hidden sm:inline font-display italic text-sm text-[#D8A858] shrink-0">
+            <span className="hidden sm:inline font-display italic text-sm text-[#D5AF65] shrink-0">
               Kuchlar muvozanati
             </span>
             <span className="text-[#E6C596] font-semibold truncate min-w-0 text-right">
@@ -911,10 +911,10 @@ export function BattleArenaView({
           </div>
 
           <div className="relative">
-            <div className="relative h-3.5 bg-[#090C11] border border-[#C49E5C]/30 overflow-hidden">
+            <div className="relative h-3.5 bg-[#090C11] border border-[#D5AF65]/30 overflow-hidden">
               {/* Delayed trailing damage/ghost bar */}
               <div
-                className="absolute inset-y-0 left-0 bg-[#E5C17A]/55 transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="absolute inset-y-0 left-0 bg-[#E6C785]/55 transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ width: `${delayedP1Pct}%` }}
               />
               <div
@@ -946,7 +946,7 @@ export function BattleArenaView({
             key={`vs-${introKey}`}
             className="noir-vs-slam pointer-events-none flex absolute left-1/2 top-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 noir-iron-plate items-center justify-center"
           >
-            <span className="-rotate-45 font-display text-xs sm:text-base font-bold tracking-widest text-[#E5C17A]">
+            <span className="-rotate-45 font-display text-xs sm:text-base font-bold tracking-widest text-[#E6C785]">
               VS
             </span>
           </div>
@@ -961,10 +961,10 @@ export function BattleArenaView({
               <>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="font-display text-xl font-bold text-[#E5C17A]">
+                    <h2 className="font-display text-xl font-bold text-[#E6C785]">
                       Raqib kutilmoqda
                     </h2>
-                    <p className="text-[#A89B86] mt-0.5">
+                    <p className="text-[#9299A6] mt-0.5">
                       Bot havolasini ulashing — raqib Start bosishi bilan battle’ga qo‘shiladi.
                     </p>
                     <p className="font-mono-num text-[11px] text-[#C8DDF0] mt-1 truncate max-w-full">
@@ -978,7 +978,7 @@ export function BattleArenaView({
                         navigator.clipboard?.writeText(inviteWebUrl).catch(() => {});
                         pushToast('Battle havolasi nusxalandi!', 'success');
                       }}
-                      className="min-h-[42px] px-3.5 py-2 border border-[#C49E5C]/35 bg-[#12161D] hover:border-[#D8A858] font-semibold inline-flex items-center gap-1.5 text-[#E5DAC3]"
+                      className="min-h-[42px] px-3.5 py-2 border border-[#D5AF65]/35 bg-[#12161D] hover:border-[#D5AF65] font-semibold inline-flex items-center gap-1.5 text-[#D9DCE2]"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       Havolani nusxalash
@@ -1042,10 +1042,10 @@ export function BattleArenaView({
             {battle.status === 'READY' && isParticipant && (
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#E5C17A]">
+                  <h2 className="font-display text-xl font-bold text-[#E6C785]">
                     Boshlashga tayyormisiz?
                   </h2>
-                  <p className="text-[#A89B86] mt-0.5">
+                  <p className="text-[#9299A6] mt-0.5">
                     Har ikkala tomon tasdiqlagach, qisqa sanoqdan so‘ng jang boshlanadi.
                   </p>
                 </div>
@@ -1062,7 +1062,7 @@ export function BattleArenaView({
                       Tayyorman
                     </button>
                   ) : (
-                    <span className="px-4 py-2.5 border border-[#C49E5C]/45 bg-[#1B1810] text-[#E5C17A] font-semibold">
+                    <span className="px-4 py-2.5 border border-[#D5AF65]/45 bg-[#1B1810] text-[#E6C785] font-semibold">
                       Siz tayyorsiz · Raqib kutilmoqda
                     </span>
                   )}
@@ -1082,21 +1082,21 @@ export function BattleArenaView({
 
         {/* Recent Combat Ledger */}
         <section className="noir-leather-panel rounded-sm px-4 py-3.5 space-y-2.5">
-          <div className="flex items-center justify-between gap-2 text-xs border-b border-[#C49E5C]/18 pb-2">
-            <span className="font-display text-lg font-bold text-[#E5C17A] leading-none">
+          <div className="flex items-center justify-between gap-2 text-xs border-b border-[#D5AF65]/18 pb-2">
+            <span className="font-display text-lg font-bold text-[#E6C785] leading-none">
               So‘nggi zarbalar va ko‘mak
             </span>
-            <span className="font-mono-num text-[11px] text-[#A89B86] inline-flex items-center gap-1">
+            <span className="font-mono-num text-[11px] text-[#9299A6] inline-flex items-center gap-1">
               {battle.totalGiftCount} ta · {battle.totalGiftHearts} <span aria-hidden="true">🚬</span>
             </span>
           </div>
 
           {battle.recentGifts.length === 0 ? (
-            <p className="text-xs text-[#A89B86] py-1">
+            <p className="text-xs text-[#9299A6] py-1">
               Hali ko‘mak yuborilmagan. Birinchi zarbani siz bering.
             </p>
           ) : (
-            <div className="divide-y divide-[#C49E5C]/14 text-xs">
+            <div className="divide-y divide-[#D5AF65]/14 text-xs">
               {battle.recentGifts.slice(0, 6).map((g) => {
                 const receiverName =
                   g.receiverId === battle.player1.userId
@@ -1119,22 +1119,22 @@ export function BattleArenaView({
                           src={g.giftImage}
                           alt={g.giftName}
                           referrerPolicy="no-referrer"
-                          className="w-7 h-7 object-contain bg-[#0A0E14] p-0.5 border border-[#C49E5C]/25 shrink-0"
+                          className="w-7 h-7 object-contain bg-[#0A0E14] p-0.5 border border-[#D5AF65]/25 shrink-0"
                         />
                       ) : (
-                        <span className="w-7 h-7 bg-[#0A0E14] border border-[#C49E5C]/30 flex items-center justify-center shrink-0 text-base leading-none">
+                        <span className="w-7 h-7 bg-[#0A0E14] border border-[#D5AF65]/30 flex items-center justify-center shrink-0 text-base leading-none">
                           {g.giftIcon || renderTierFallbackIcon(g.giftTier, 'w-3.5 h-3.5')}
                         </span>
                       )}
                       <div className="min-w-0">
-                        <p className="text-[#F0E6D2] font-medium truncate">
+                        <p className="text-[#F3F4F6] font-medium truncate">
                           @{g.senderUsername}{' '}
-                          <span className="text-[#A89B86]">→ {receiverName}</span>
+                          <span className="text-[#9299A6]">→ {receiverName}</span>
                         </p>
-                        <p className="text-[11px] text-[#A89B86] truncate">
+                        <p className="text-[11px] text-[#9299A6] truncate">
                           {g.giftIcon} {g.giftName}
                           {g.comboCount > 1 && (
-                            <span className="ml-1.5 text-[#D8A858] font-mono-num font-bold">
+                            <span className="ml-1.5 text-[#D5AF65] font-mono-num font-bold">
                               ×{g.comboCount}
                             </span>
                           )}
@@ -1149,7 +1149,7 @@ export function BattleArenaView({
                         delta < 0
                           ? 'text-[#E35D63]'
                           : delta > 0
-                            ? 'text-[#E5C17A]'
+                            ? 'text-[#E6C785]'
                             : 'text-[#89A8C4]'
                       }`}
                     >
@@ -1163,7 +1163,7 @@ export function BattleArenaView({
         </section>
 
         {isParticipant && battle.status === 'ACTIVE' && (
-          <p className="border-t border-[#C49E5C]/20 pt-3 text-xs text-[#A89B86] text-center">
+          <p className="border-t border-[#D5AF65]/20 pt-3 text-xs text-[#9299A6] text-center">
             Siz ushbu duel ishtirokchisisiz — ko‘mak tomoshabinlar tomonidan yuboriladi.
           </p>
         )}
@@ -1175,14 +1175,14 @@ export function BattleArenaView({
           <div className="max-w-5xl mx-auto space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-[#A89B86] shrink-0">Kimga:</span>
+                <span className="text-[#9299A6] shrink-0">Kimga:</span>
                 <button
                   type="button"
                   onClick={() => setSelectedTargetId(battle.player1.userId)}
                   className={`min-h-[34px] px-2.5 py-1 font-semibold truncate border transition-colors ${
                     targetPlayer.userId === battle.player1.userId
-                      ? 'border-[#89A8C4] bg-[#1F3448]/85 text-[#F0E6D2]'
-                      : 'border-[#C49E5C]/22 bg-[#0D1117]/80 text-[#A89B86]'
+                      ? 'border-[#89A8C4] bg-[#1F3448]/85 text-[#F3F4F6]'
+                      : 'border-[#D5AF65]/22 bg-[#0D1117]/80 text-[#9299A6]'
                   }`}
                 >
                   {battle.player1.displayName}
@@ -1193,8 +1193,8 @@ export function BattleArenaView({
                     onClick={() => setSelectedTargetId(battle.player2!.userId)}
                     className={`min-h-[34px] px-2.5 py-1 font-semibold truncate border transition-colors ${
                       targetPlayer.userId === battle.player2.userId
-                        ? 'border-[#B52A2E] bg-[#4A1417]/85 text-[#F0E6D2]'
-                        : 'border-[#C49E5C]/22 bg-[#0D1117]/80 text-[#A89B86]'
+                        ? 'border-[#B52A2E] bg-[#4A1417]/85 text-[#F3F4F6]'
+                        : 'border-[#D5AF65]/22 bg-[#0D1117]/80 text-[#9299A6]'
                     }`}
                   >
                     {battle.player2.displayName}
@@ -1203,7 +1203,7 @@ export function BattleArenaView({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <div role="tablist" aria-label="Sovg‘a bo‘limlari" className="flex items-center border border-[#C49E5C]/30 bg-[#0A0E14]">
+                <div role="tablist" aria-label="Sovg‘a bo‘limlari" className="flex items-center border border-[#D5AF65]/30 bg-[#0A0E14]">
                   <button
                     type="button"
                     role="tab"
@@ -1211,8 +1211,8 @@ export function BattleArenaView({
                     onClick={() => setGiftCategoryTab('oddiy')}
                     className={`min-h-[32px] px-3 text-xs font-bold transition-colors ${
                       giftCategoryTab === 'oddiy'
-                        ? 'bg-[#D8A858] text-[#110D08]'
-                        : 'text-[#B8AA96] hover:text-[#F0E6D2]'
+                        ? 'bg-[#D5AF65] text-[#110D08]'
+                        : 'text-[#B8AA96] hover:text-[#F3F4F6]'
                     }`}
                   >
                     Oddiy
@@ -1225,14 +1225,14 @@ export function BattleArenaView({
                     className={`min-h-[32px] px-3 text-xs font-bold transition-colors ${
                       giftCategoryTab === 'premium'
                         ? 'bg-[#9E2226] text-[#F9EAEA]'
-                        : 'text-[#B8AA96] hover:text-[#F0E6D2]'
+                        : 'text-[#B8AA96] hover:text-[#F3F4F6]'
                     }`}
                   >
                     Premium
                   </button>
                 </div>
 
-                <span className="font-mono-num font-bold text-[#E5C17A] inline-flex items-center gap-1">
+                <span className="font-mono-num font-bold text-[#E6C785] inline-flex items-center gap-1">
                   {user.hearts} <span aria-hidden="true">🚬</span>
                 </span>
               </div>
@@ -1254,10 +1254,10 @@ export function BattleArenaView({
                     }}
                     className={`min-w-[116px] sm:min-w-[122px] min-h-[88px] px-2.5 py-2 border flex flex-col items-center justify-between gap-1 shrink-0 transition-transform duration-150 ${
                       isSelected
-                        ? '-translate-y-0.5 border-[#D8A858] bg-[#241B12]'
+                        ? '-translate-y-0.5 border-[#D5AF65] bg-[#241B12]'
                         : gift.category === 'premium'
-                          ? 'border-[#C49E5C]/35 bg-[#161114]/95 hover:border-[#D8A858]/70'
-                          : 'border-[#C49E5C]/24 bg-[#10141A]/90 hover:border-[#C49E5C]/55'
+                          ? 'border-[#D5AF65]/35 bg-[#161114]/95 hover:border-[#D5AF65]/70'
+                          : 'border-[#D5AF65]/24 bg-[#10141A]/90 hover:border-[#D5AF65]/55'
                     } ${!affordable ? 'opacity-65' : ''}`}
                   >
                     {gift.image ? (
@@ -1272,7 +1272,7 @@ export function BattleArenaView({
                         {gift.icon || '🎁'}
                       </span>
                     )}
-                    <span className="text-[11px] font-semibold text-[#F0E6D2] whitespace-nowrap">
+                    <span className="text-[11px] font-semibold text-[#F3F4F6] whitespace-nowrap">
                       {gift.name}
                     </span>
                     <span className="text-[10px] text-[#89A8C4] whitespace-nowrap">
@@ -1280,7 +1280,7 @@ export function BattleArenaView({
                     </span>
                     <span
                       className={`text-[11px] font-mono-num font-bold ${
-                        affordable ? 'text-[#E5C17A]' : 'text-[#E35D63]'
+                        affordable ? 'text-[#E6C785]' : 'text-[#E35D63]'
                       }`}
                     >
                       {gift.heartPrice} 🚬
@@ -1298,7 +1298,7 @@ export function BattleArenaView({
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#04060A]/65 pointer-events-none">
           <div
             key={countdownLabel}
-            className="battle-countdown-pop font-display text-6xl sm:text-8xl font-bold tracking-[0.14em] text-[#E5C17A] drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]"
+            className="battle-countdown-pop font-display text-6xl sm:text-8xl font-bold tracking-[0.14em] text-[#E6C785] drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]"
           >
             {countdownLabel}
           </div>

@@ -49,8 +49,8 @@ function DossierPortrait({
   return (
     <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
       <rect width="64" height="64" fill="#17231D" />
-      <circle cx="32" cy="24" r="10" fill="#E2C58D" fillOpacity="0.88" />
-      <path d="M14 58 C16 40, 48 40, 50 58 Z" fill="#C7A66A" fillOpacity="0.75" />
+      <circle cx="32" cy="24" r="10" fill="#E6C785" fillOpacity="0.88" />
+      <path d="M14 58 C16 40, 48 40, 50 58 Z" fill="#D5AF65" fillOpacity="0.75" />
     </svg>
   );
 }
@@ -61,11 +61,11 @@ function FedoraIcon() {
       <path
         d="M6 12 L9 4 C10.5 3.2 12 3.8 14 4.2 C16 3.8 17.5 3.2 19 4 L22 12 Z"
         fill="#2C2217"
-        stroke="#1C1712"
+        stroke="#101318"
         strokeWidth="1"
       />
-      <path d="M7.5 10.5 L20.5 10.5 L21 12.2 L7 12.2 Z" fill="#8C2424" />
-      <ellipse cx="14" cy="13.2" rx="12.5" ry="2.6" fill="#3B2E1E" stroke="#1C1712" strokeWidth="1" />
+      <path d="M7.5 10.5 L20.5 10.5 L21 12.2 L7 12.2 Z" fill="#B52B35" />
+      <ellipse cx="14" cy="13.2" rx="12.5" ry="2.6" fill="#3B2E1E" stroke="#101318" strokeWidth="1" />
     </svg>
   );
 }
@@ -244,7 +244,7 @@ export function PlayerDossierModal({
           type="button"
           onClick={onClose}
           aria-label="Yopish"
-          className="brass-circle-btn absolute top-2 right-1 sm:-right-1 z-30 w-9 h-9 rounded-full flex items-center justify-center transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C58D]"
+          className="brass-circle-btn absolute top-2 right-1 sm:-right-1 z-30 w-9 h-9 rounded-full flex items-center justify-center transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C785]"
         >
           <X className="w-4 h-4 stroke-[2.5]" />
         </button>
@@ -259,7 +259,7 @@ export function PlayerDossierModal({
             </div>
           ) : error || !dossier ? (
             <div className="dossier-sheet rounded-lg p-6 text-center space-y-2">
-              <p className="text-xs text-[#8C2424] font-semibold">
+              <p className="text-xs text-[#B52B35] font-semibold">
                 {error || 'Ma’lumot topilmadi.'}
               </p>
               <button
@@ -281,7 +281,7 @@ export function PlayerDossierModal({
                       <SilverPaperclip />
                     </div>
                     <div className="-rotate-3 bg-[#FAF5E9] p-1.5 pb-2.5 rounded-[3px] border border-[#B9A47B] shadow-md w-[88px] sm:w-[98px]">
-                      <div className="w-full aspect-square bg-[#121A16] overflow-hidden rounded-[1px]">
+                      <div className="w-full aspect-square bg-[#101827] overflow-hidden rounded-[1px]">
                         <DossierPortrait
                           avatarId={dossier.avatarId}
                           avatarUrl={dossier.avatarUrl}
@@ -298,16 +298,16 @@ export function PlayerDossierModal({
                         ism
                       </span>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1C1712] leading-tight truncate">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#101318] leading-tight truncate">
                           {dossier.displayName}
                         </h3>
                         {dossier.isVip && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#3A2810] border border-[#E2C58D] text-[10px] font-bold text-[#FCE7A2] shadow-sm">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#3A2810] border border-[#E6C785] text-[10px] font-bold text-[#FCE7A2] shadow-sm">
                             VIP
                           </span>
                         )}
                         {target.verifiedClean && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1D6B4C] border border-[#2EA878] text-[10px] font-bold text-[#E9FBF2] shadow-sm">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#2B3B5C] border border-[#2EA878] text-[10px] font-bold text-[#E9FBF2] shadow-sm">
                             Toza
                           </span>
                         )}
@@ -320,7 +320,7 @@ export function PlayerDossierModal({
                             </span>
                           )}
                           {typeof dossier.winStreak === 'number' && dossier.winStreak > 0 && (
-                            <span className="font-semibold text-[#8C2424]">
+                            <span className="font-semibold text-[#B52B35]">
                               · 🔥 {dossier.winStreak} ketma-ket
                             </span>
                           )}
@@ -334,7 +334,7 @@ export function PlayerDossierModal({
                       </span>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <FedoraIcon />
-                        <span className="font-display text-base sm:text-lg font-bold text-[#1C1712] leading-tight truncate">
+                        <span className="font-display text-base sm:text-lg font-bold text-[#101318] leading-tight truncate">
                           {dossier.currentRankTitle}
                         </span>
                       </div>
@@ -344,7 +344,7 @@ export function PlayerDossierModal({
                       type="button"
                       aria-expanded={showRanks}
                       onClick={() => setShowRanks((v) => !v)}
-                      className="inline-flex items-center gap-0.5 text-xs italic font-medium text-[#8C2424] underline decoration-[#8C2424]/70 underline-offset-4 hover:text-[#641212]"
+                      className="inline-flex items-center gap-0.5 text-xs italic font-medium text-[#B52B35] underline decoration-[#B52B35]/70 underline-offset-4 hover:text-[#641212]"
                     >
                       <span>barcha unvonlar</span>
                       {showRanks ? (
@@ -366,7 +366,7 @@ export function PlayerDossierModal({
                           key={tier.id}
                           className={`flex items-center justify-between text-[11px] px-2 py-1 rounded ${
                             isCurrent
-                              ? 'bg-[#8C2424]/12 text-[#8C2424] font-bold'
+                              ? 'bg-[#B52B35]/12 text-[#B52B35] font-bold'
                               : 'text-[#3B2E1E]'
                           }`}
                         >
@@ -381,7 +381,7 @@ export function PlayerDossierModal({
                 {/* Rating Progress Bar */}
                 <div className="space-y-1 pt-0.5">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-display text-xl sm:text-2xl font-bold text-[#1C1712] leading-none">
+                    <span className="font-display text-xl sm:text-2xl font-bold text-[#101318] leading-none">
                       {formatSpacedNumber(dossier.rating)}
                     </span>
                     <span className="font-mono-num text-xs text-[#4B371B]">
@@ -413,7 +413,7 @@ export function PlayerDossierModal({
 
                 {/* Bottom Row: Weekly Points Summary + Blue Ink Stamp */}
                 <div className="flex items-end justify-between gap-3 pt-1">
-                  <p className="font-display italic text-[13px] sm:text-sm font-semibold text-[#8C2424] leading-snug">
+                  <p className="font-display italic text-[13px] sm:text-sm font-semibold text-[#B52B35] leading-snug">
                     shu haftada {formatSpacedNumber(dossier.weeklyPoints)} ochko,
                     <br />
                     klubdagi o‘rin {dossier.weeklyRank > 0 ? dossier.weeklyRank : '—'}
@@ -435,25 +435,25 @@ export function PlayerDossierModal({
 
               {/* SHEET 2: Xizmat ro‘yxati */}
               <article style={{ animationDelay: '95ms' }} className="dossier-sheet animate-card-rise rounded-lg p-3.5 sm:p-4 space-y-3">
-                <h4 className="font-display text-base sm:text-lg font-bold text-[#1C1712] underline decoration-[#5C4524]/45 underline-offset-4">
+                <h4 className="font-display text-base sm:text-lg font-bold text-[#101318] underline decoration-[#5C4524]/45 underline-offset-4">
                   Xizmat ro‘yxati
                 </h4>
 
                 <div className="grid grid-cols-3 gap-2 text-center sm:text-left">
                   <div>
-                    <span className="block font-display text-2xl sm:text-3xl font-bold text-[#1C1712] leading-none">
+                    <span className="block font-display text-2xl sm:text-3xl font-bold text-[#101318] leading-none">
                       {formatSpacedNumber(dossier.gamesPlayed)}
                     </span>
                     <span className="text-[11px] text-[#4B371B]">o‘yinlar</span>
                   </div>
                   <div>
-                    <span className="block font-display text-2xl sm:text-3xl font-bold text-[#1C1712] leading-none">
+                    <span className="block font-display text-2xl sm:text-3xl font-bold text-[#101318] leading-none">
                       {formatSpacedNumber(dossier.wins)}
                     </span>
                     <span className="text-[11px] text-[#4B371B]">g‘alabalar</span>
                   </div>
                   <div>
-                    <span className="block font-display text-2xl sm:text-3xl font-bold text-[#1C1712] leading-none">
+                    <span className="block font-display text-2xl sm:text-3xl font-bold text-[#101318] leading-none">
                       {formatSpacedNumber(dossier.survivedCount)}
                     </span>
                     <span className="text-[11px] text-[#4B371B]">oxirigacha tirik</span>
@@ -479,7 +479,7 @@ export function PlayerDossierModal({
                     },
                   ].map((row) => (
                     <div key={row.label} className="flex items-baseline gap-2">
-                      <span className="font-medium text-[#1C1712] shrink-0">{row.label}</span>
+                      <span className="font-medium text-[#101318] shrink-0">{row.label}</span>
                       <span
                         className="flex-1 border-b border-dotted border-[#8C6A32]/65"
                         aria-hidden="true"
@@ -494,12 +494,12 @@ export function PlayerDossierModal({
 
               {/* SHEET 3: Eng kuchli rol (Historical Only — NEVER live role) */}
               <article style={{ animationDelay: '160ms' }} className="dossier-sheet animate-card-rise rounded-lg p-3.5 sm:p-4 space-y-2.5">
-                <h4 className="font-display text-base sm:text-lg font-bold text-[#1C1712] underline decoration-[#5C4524]/45 underline-offset-4">
+                <h4 className="font-display text-base sm:text-lg font-bold text-[#101318] underline decoration-[#5C4524]/45 underline-offset-4">
                   Eng kuchli rol
                 </h4>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-md overflow-hidden border border-[#8C6A32]/50 bg-[#121A16] shrink-0 shadow-xs">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-md overflow-hidden border border-[#8C6A32]/50 bg-[#101827] shrink-0 shadow-xs">
                     <img
                       src={bestRoleImg}
                       alt={bestRoleId ? getRoleName(bestRoleId) : 'Rol'}
@@ -507,7 +507,7 @@ export function PlayerDossierModal({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-display text-lg sm:text-xl font-bold text-[#1C1712] leading-tight truncate">
+                    <p className="font-display text-lg sm:text-xl font-bold text-[#101318] leading-tight truncate">
                       {bestRoleId ? getRoleName(bestRoleId) : 'Hali aniqlanmagan'}
                     </p>
                     <p className="text-[11px] text-[#5C4524] leading-snug">
@@ -521,7 +521,7 @@ export function PlayerDossierModal({
               {!dossier.isBot && dossier.friendshipStatus && dossier.friendshipStatus !== 'self' && (
                 <div className="dossier-sheet rounded-lg p-3 space-y-2.5">
                   {dossier.friendshipStatus === 'friends' ? (
-                    <div className="flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-[#1D6B4C]/15 border border-[#1D6B4C]/45 text-[#14533A] text-xs sm:text-sm font-bold">
+                    <div className="flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-[#2B3B5C]/15 border border-[#2B3B5C]/45 text-[#14533A] text-xs sm:text-sm font-bold">
                       <UserCheck className="w-4 h-4" />
                       <span>✅ Do‘stingiz</span>
                     </div>
@@ -532,7 +532,7 @@ export function PlayerDossierModal({
                     </div>
                   ) : dossier.friendshipStatus === 'pending_incoming' ? (
                     <div className="space-y-2">
-                      <p className="text-xs font-semibold text-[#1C1712] text-center">
+                      <p className="text-xs font-semibold text-[#101318] text-center">
                         Bu o‘yinchi sizga do‘stlik taklifi yuborgan:
                       </p>
                       <div className="flex items-center gap-2">
@@ -540,7 +540,7 @@ export function PlayerDossierModal({
                           type="button"
                           disabled={friendBusy}
                           onClick={() => void handleRespondFriendInvite('accept')}
-                          className="flex-1 min-h-[40px] rounded-md bg-[#1D6B4C] text-[#FAF5E9] hover:bg-[#17573D] text-xs font-bold transition-colors disabled:opacity-55"
+                          className="flex-1 min-h-[40px] rounded-md bg-[#2B3B5C] text-[#FAF5E9] hover:bg-[#17573D] text-xs font-bold transition-colors disabled:opacity-55"
                         >
                           ✅ Qabul qilish
                         </button>
@@ -548,7 +548,7 @@ export function PlayerDossierModal({
                           type="button"
                           disabled={friendBusy}
                           onClick={() => void handleRespondFriendInvite('reject')}
-                          className="flex-1 min-h-[40px] rounded-md border border-[#8C2424]/45 text-[#8C2424] hover:bg-[#8C2424]/10 text-xs font-bold transition-colors disabled:opacity-55"
+                          className="flex-1 min-h-[40px] rounded-md border border-[#B52B35]/45 text-[#B52B35] hover:bg-[#B52B35]/10 text-xs font-bold transition-colors disabled:opacity-55"
                         >
                           ❌ Rad etish
                         </button>
@@ -556,7 +556,7 @@ export function PlayerDossierModal({
                     </div>
                   ) : confirmInvite ? (
                     <div className="space-y-2">
-                      <p className="text-xs font-semibold text-[#1C1712] text-center">
+                      <p className="text-xs font-semibold text-[#101318] text-center">
                         @{dossier.username} ga do‘stlik taklifi yuborasizmi?
                       </p>
                       <div className="flex items-center gap-2">
@@ -564,7 +564,7 @@ export function PlayerDossierModal({
                           type="button"
                           disabled={friendBusy}
                           onClick={() => void handleSendFriendInvite()}
-                          className="flex-1 min-h-[40px] rounded-md bg-[#1D6B4C] text-[#FAF5E9] hover:bg-[#17573D] text-xs font-bold transition-colors disabled:opacity-55"
+                          className="flex-1 min-h-[40px] rounded-md bg-[#2B3B5C] text-[#FAF5E9] hover:bg-[#17573D] text-xs font-bold transition-colors disabled:opacity-55"
                         >
                           {friendBusy ? 'Yuborilmoqda...' : 'Yuborish'}
                         </button>
@@ -610,7 +610,7 @@ export function PlayerDossierModal({
                     }}
                     aria-label="Shikoyat yuborish"
                     title="Shikoyat yuborish"
-                    className="p-2 rounded-lg border border-[#C7A66A]/35 bg-[#1A0E08]/80 text-[#FCA5A5] hover:border-[#FCA5A5]/60"
+                    className="p-2 rounded-lg border border-[#D5AF65]/35 bg-[#1A0E08]/80 text-[#FCA5A5] hover:border-[#FCA5A5]/60"
                   >
                     <Flag className="w-3.5 h-3.5" />
                   </button>

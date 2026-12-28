@@ -111,16 +111,16 @@ export function RoomInviteModal({
   return (
     <ModalDialog open={open} title="Do‘stni xonaga taklif qilish" onClose={onClose}>
       {loading ? (
-        <p className="text-xs text-[#9A9F96] py-3">Taklif havolasi tayyorlanmoqda...</p>
+        <p className="text-xs text-[#9299A6] py-3">Taklif havolasi tayyorlanmoqda...</p>
       ) : !invite ? (
-        <p className="text-xs text-[#9A9F96] py-3">Ma’lumot topilmadi.</p>
+        <p className="text-xs text-[#9299A6] py-3">Ma’lumot topilmadi.</p>
       ) : (
         <div className="space-y-4 text-xs">
           <div className="space-y-1">
-            <p className="text-[#E9E0CE]">
-              Xona: <strong className="text-[#E2C58D]">{invite.roomName}</strong>
+            <p className="text-[#F3F4F6]">
+              Xona: <strong className="text-[#E6C785]">{invite.roomName}</strong>
             </p>
-            <p className="text-[11px] text-[#9A9F96]">
+            <p className="text-[11px] text-[#9299A6]">
               {invite.isActiveGame
                 ? invite.allowSpectators
                   ? 'O‘yin davom etmoqda — havola orqali kirgan do‘stingiz tomoshabin bo‘ladi.'
@@ -130,14 +130,14 @@ export function RoomInviteModal({
           </div>
 
           {invite.code && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#C7A66A]/30 bg-[#0B100E] px-3 py-2">
-              <span className="text-[#9A9F96]">
-                Xona kodi: <strong className="font-mono-num text-[#E2C58D]">{invite.code}</strong>
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D5AF65]/30 bg-[#090B10] px-3 py-2">
+              <span className="text-[#9299A6]">
+                Xona kodi: <strong className="font-mono-num text-[#E6C785]">{invite.code}</strong>
               </span>
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C7A66A]/35 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#D5AF65]/35 text-[#E6C785] hover:bg-[#D5AF65]/15"
               >
                 <Copy className="w-3 h-3" />
                 Nusxalash
@@ -147,7 +147,7 @@ export function RoomInviteModal({
 
           {fullUrl ? (
             <div className="space-y-2.5">
-              <div className="rounded-xl border border-[#C7A66A]/30 bg-[#0B100E] p-2.5 break-all font-mono-num text-[11px] text-[#E9E0CE]">
+              <div className="rounded-xl border border-[#D5AF65]/30 bg-[#090B10] p-2.5 break-all font-mono-num text-[11px] text-[#F3F4F6]">
                 {fullUrl}
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -168,7 +168,7 @@ export function RoomInviteModal({
                       e.preventDefault();
                     }
                   }}
-                  className="py-2 px-3 rounded-lg border border-[#C7A66A]/45 bg-[#121A16] text-[#E2C58D] hover:bg-[#C7A66A]/15 font-semibold inline-flex items-center justify-center gap-1.5"
+                  className="py-2 px-3 rounded-lg border border-[#D5AF65]/45 bg-[#101827] text-[#E6C785] hover:bg-[#D5AF65]/15 font-semibold inline-flex items-center justify-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5" />
                   Telegram
@@ -176,21 +176,21 @@ export function RoomInviteModal({
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-[#C7A66A]/25 bg-[#0B100E] p-3 text-[#9A9F96]">
+            <div className="rounded-xl border border-[#D5AF65]/25 bg-[#090B10] p-3 text-[#9299A6]">
               Taklif havolasi bekor qilingan. {invite.canManage ? 'Yangi havola yaratishingiz mumkin.' : ''}
             </div>
           )}
 
           {invite.canManage && (
-            <div className="pt-3 border-t border-[#C7A66A]/15 space-y-2.5">
+            <div className="pt-3 border-t border-[#D5AF65]/15 space-y-2.5">
               <label className="flex items-center justify-between gap-3 cursor-pointer">
-                <span className="text-[#E9E0CE]/90">O‘yin vaqtida tomoshabinga ruxsat</span>
+                <span className="text-[#F3F4F6]/90">O‘yin vaqtida tomoshabinga ruxsat</span>
                 <input
                   type="checkbox"
                   checked={invite.allowSpectators}
                   disabled={busy}
                   onChange={handleToggleSpectators}
-                  className="accent-[#C7A66A] w-4 h-4"
+                  className="accent-[#D5AF65] w-4 h-4"
                 />
               </label>
 
@@ -199,7 +199,7 @@ export function RoomInviteModal({
                   type="button"
                   disabled={busy}
                   onClick={handleRegenerate}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C7A66A]/40 text-[#E2C58D] hover:bg-[#C7A66A]/15 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5AF65]/40 text-[#E6C785] hover:bg-[#D5AF65]/15 disabled:opacity-50"
                 >
                   <RefreshCw className="w-3 h-3" />
                   {fullUrl ? 'Havolani yangilash' : 'Havola yaratish'}
@@ -209,7 +209,7 @@ export function RoomInviteModal({
                     type="button"
                     disabled={busy}
                     onClick={handleRevoke}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#B93838]/50 text-[#FCA5A5] hover:bg-[#8C2424]/30 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#B93838]/50 text-[#FCA5A5] hover:bg-[#B52B35]/30 disabled:opacity-50"
                   >
                     <Trash2 className="w-3 h-3" />
                     Bekor qilish

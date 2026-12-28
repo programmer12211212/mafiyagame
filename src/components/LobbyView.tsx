@@ -278,18 +278,18 @@ export function LobbyView({
   const neededPlayers = Math.max(0, room.minPlayers - room.players.length);
 
   return (
-    <main className="game-shell text-[#E9E0CE]">
+    <main className="game-shell text-[#F3F4F6]">
       <div className="max-w-7xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-1.5 sm:gap-2.5">
         {/* Compact Lobby Header */}
         <header className="walnut-rail rounded-xl px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex items-center gap-1 font-mono-num text-xs sm:text-sm font-bold text-[#E9E0CE] shrink-0">
+            <span className="inline-flex items-center gap-1 font-mono-num text-xs sm:text-sm font-bold text-[#F3F4F6] shrink-0">
               <span aria-hidden="true">🚬</span>
               {user.hearts}
             </span>
-            <span className="text-[#C7A66A]/35 hidden sm:inline">|</span>
+            <span className="text-[#D5AF65]/35 hidden sm:inline">|</span>
             <div className="min-w-0 flex items-center gap-2">
-              <h1 className="font-display text-sm sm:text-xl font-bold text-[#E2C58D] truncate leading-none">
+              <h1 className="font-display text-sm sm:text-xl font-bold text-[#E6C785] truncate leading-none">
                 {room.name}
               </h1>
               {isPrivateRoom && (
@@ -297,7 +297,7 @@ export function LobbyView({
                   type="button"
                   onClick={handleCopyCode}
                   title="Stol kodini nusxalash"
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#C7A66A]/40 bg-[#0B100E] text-[10px] sm:text-xs font-mono-num text-[#E2C58D] hover:border-[#E2C58D] shrink-0"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#D5AF65]/40 bg-[#090B10] text-[10px] sm:text-xs font-mono-num text-[#E6C785] hover:border-[#E6C785] shrink-0"
                 >
                   <Copy className="w-3 h-3" />
                   {copiedCode ? 'Nusxalandi' : `Kod: ${room.code}`}
@@ -312,7 +312,7 @@ export function LobbyView({
               onClick={() => setWallOfFameOpen(true)}
               aria-label="Faxr devori"
               title="Faxr devori"
-              className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] font-medium transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] font-medium transition-colors"
             >
               <Trophy className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Reyting</span>
@@ -323,7 +323,7 @@ export function LobbyView({
               onClick={() => setShopOpen(true)}
               aria-label="Klub do‘koni"
               title="Klub do‘koni"
-              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] font-medium transition-colors"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] font-medium transition-colors"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Do‘kon</span>
@@ -335,7 +335,7 @@ export function LobbyView({
                 disabled={busy}
                 onClick={() => handleAction(() => api.fillBots(room.id, 6))}
                 aria-label="Mashq o‘yinchilari"
-                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] font-medium transition-colors"
+                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] font-medium transition-colors"
               >
                 <Bot className="w-3.5 h-3.5" />
                 <span className="hidden min-[400px]:inline">Mashq o‘yinchilari</span>
@@ -347,7 +347,7 @@ export function LobbyView({
               disabled={busy}
               onClick={handleLeave}
               aria-label="Chiqish"
-              className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg border border-[#B93838]/55 bg-[#2A1010]/70 text-[#FCA5A5] hover:bg-[#8C2424]/45 text-[11px] font-semibold transition-colors"
+              className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg border border-[#B93838]/55 bg-[#2A1010]/70 text-[#FCA5A5] hover:bg-[#B52B35]/45 text-[11px] font-semibold transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Chiqish</span>
@@ -375,13 +375,13 @@ export function LobbyView({
                     className="parchment-card animate-phase-fade w-full shrink-0 rounded-md px-2.5 py-1.5 sm:px-3.5 sm:py-2 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <p className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-[#8C2424] leading-none">
+                      <p className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-[#B52B35] leading-none">
                         {room.phase === 'countdown' ? 'Sanoq' : 'Yig‘ilish'}
                       </p>
-                      <p className="font-display text-xs sm:text-base lg:text-lg font-bold leading-tight text-[#1C1712] truncate">
+                      <p className="font-display text-xs sm:text-base lg:text-lg font-bold leading-tight text-[#101318] truncate">
                         {room.phase === 'countdown' ? 'Boshlanmoqda!' : 'Yig‘ilmoqda'}
                       </p>
-                      <p className="text-[8px] sm:text-[10px] lg:text-[11px] text-[#1C1712]/80 leading-tight truncate">
+                      <p className="text-[8px] sm:text-[10px] lg:text-[11px] text-[#101318]/80 leading-tight truncate">
                         {room.phase === 'countdown' && countdownSec !== null
                           ? `${countdownSec} soniya qoldi`
                           : neededPlayers > 0
@@ -405,8 +405,8 @@ export function LobbyView({
                     />
                   </div>
 
-                  <div className="animate-card-deal hidden min-[340px]:flex flex-col flex-1 min-h-0 w-full max-h-[112px] min-[390px]:max-h-[136px] sm:max-h-[210px] lg:max-h-[265px] bg-[#F4ECDA] p-1 sm:p-1.5 rounded-[4px] border border-[#C7A66A]/55 shadow-[0_14px_32px_rgba(0,0,0,0.62)]">
-                    <div className="w-full flex-1 min-h-0 overflow-hidden rounded-[2px] bg-[#121A16]">
+                  <div className="animate-card-deal hidden min-[340px]:flex flex-col flex-1 min-h-0 w-full max-h-[112px] min-[390px]:max-h-[136px] sm:max-h-[210px] lg:max-h-[265px] bg-[#F4ECDA] p-1 sm:p-1.5 rounded-[4px] border border-[#D5AF65]/55 shadow-[0_14px_32px_rgba(0,0,0,0.62)]">
+                    <div className="w-full flex-1 min-h-0 overflow-hidden rounded-[2px] bg-[#101827]">
                       <img
                         src="/src/assets/images/noir_mafia_hero_1798052182317.jpg"
                         alt="Shahar kengashi"
@@ -427,7 +427,7 @@ export function LobbyView({
                     onClick={() => setInviteOpen(true)}
                     aria-label="Do‘stni taklif qilish"
                     title="Do‘stni chaqirish"
-                    className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/45 bg-[#0B100E]/85 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] font-semibold transition-all active:scale-95 shrink-0"
+                    className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/45 bg-[#090B10]/85 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] font-semibold transition-all active:scale-95 shrink-0"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span className="hidden min-[400px]:inline">Do‘stni chaqirish</span>
@@ -440,8 +440,8 @@ export function LobbyView({
                   onClick={() => handleAction(() => api.toggleReady(room.id))}
                   className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all active:scale-95 shrink-0 ${
                     me?.isReady
-                      ? 'bg-[#1D6B4C] border border-[#2EA878]/60 text-[#E9E0CE]'
-                      : 'border border-[#C7A66A]/40 bg-[#0B100E]/80 text-[#E9E0CE] hover:border-[#E2C58D]'
+                      ? 'bg-[#2B3B5C] border border-[#2EA878]/60 text-[#F3F4F6]'
+                      : 'border border-[#D5AF65]/40 bg-[#090B10]/80 text-[#F3F4F6] hover:border-[#E6C785]'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5" />
@@ -454,14 +454,14 @@ export function LobbyView({
                 disabled={busy || !canStartAtAll}
                 onClick={() => handleAction(() => api.toggleStartVote(room.id))}
                 className={`flex-1 max-w-[190px] py-1.5 sm:py-2 px-3 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1 transition-all active:scale-[0.98] disabled:opacity-45 ${
-                  me?.hasVotedStart ? 'ring-2 ring-[#EFE5CF] brass-btn brass-sheen' : 'brass-btn brass-sheen brass-glint-idle'
+                  me?.hasVotedStart ? 'ring-2 ring-[#F3F4F6] brass-btn brass-sheen' : 'brass-btn brass-sheen brass-glint-idle'
                 }`}
               >
                 <Play className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{me?.hasVotedStart ? 'Bosildi' : 'Boshlash'}</span>
               </button>
 
-              <span className="text-[10px] text-[#C7A66A] font-mono-num shrink-0 hidden sm:inline">
+              <span className="text-[10px] text-[#D5AF65] font-mono-num shrink-0 hidden sm:inline">
                 {entryFee} 🚬
               </span>
             </section>
@@ -469,12 +469,12 @@ export function LobbyView({
 
           {/* Right / Bottom: Compact Fixed-Height Internal-Scroll Chat */}
           <section className="flex-[0.72] min-h-[126px] max-h-[38dvh] sm:flex-[0.82] sm:min-h-[148px] sm:max-h-[42dvh] lg:max-h-none lg:flex-none lg:col-span-4 lg:h-full luxury-card rounded-2xl flex flex-col overflow-hidden">
-            <div className="px-3 py-1.5 border-b border-[#C7A66A]/15 flex items-center justify-between gap-2 shrink-0">
+            <div className="px-3 py-1.5 border-b border-[#D5AF65]/15 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <h2 className="font-display text-sm sm:text-base font-bold text-[#E2C58D] leading-none whitespace-nowrap">
+                <h2 className="font-display text-sm sm:text-base font-bold text-[#E6C785] leading-none whitespace-nowrap">
                   Stol suhbati
                 </h2>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-[#9A9F96]">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-[#9299A6]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2EA878]" aria-hidden="true" />
                   Jonli
                 </span>
@@ -501,13 +501,13 @@ export function LobbyView({
               {room.messages.map((m) => (
                 <div key={m.id} className="animate-chat-in text-[11px] sm:text-xs leading-snug">
                   {m.channel === 'system' ? (
-                    <p className="text-center font-display text-[13px] font-semibold text-[#E2C58D] py-0.5 border-y border-[#C7A66A]/12">
+                    <p className="text-center font-display text-[13px] font-semibold text-[#E6C785] py-0.5 border-y border-[#D5AF65]/12">
                       {m.text}
                     </p>
                   ) : (
                     <>
-                      <span className="font-semibold text-[#E2C58D]">{m.username}:</span>{' '}
-                      <span className="text-[#E9E0CE]/90">{m.text}</span>
+                      <span className="font-semibold text-[#E6C785]">{m.username}:</span>{' '}
+                      <span className="text-[#F3F4F6]/90">{m.text}</span>
                     </>
                   )}
                 </div>
@@ -516,7 +516,7 @@ export function LobbyView({
 
             <form
               onSubmit={handleSendChat}
-              className="px-2.5 py-2 border-t border-[#C7A66A]/15 flex items-center gap-1.5 shrink-0 bg-[#101713]"
+              className="px-2.5 py-2 border-t border-[#D5AF65]/15 flex items-center gap-1.5 shrink-0 bg-[#101713]"
             >
               <input
                 type="text"
@@ -526,7 +526,7 @@ export function LobbyView({
                 onChange={(e) => setChatInput(e.target.value)}
                 maxLength={240}
                 placeholder="Xabar yozing..."
-                className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/35 text-[16px] lg:text-xs text-[#E9E0CE] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E2C58D]"
+                className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/35 text-[16px] lg:text-xs text-[#F3F4F6] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E6C785]"
               />
               <button
                 type="submit"

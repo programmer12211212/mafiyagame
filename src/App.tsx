@@ -70,8 +70,8 @@ function ViewLoadingFallback() {
   return (
     <div className="min-h-[45vh] flex items-center justify-center px-6 py-12">
       <div className="flex flex-col items-center gap-2 text-center">
-        <div className="h-6 w-6 rounded-full border-2 border-[#C7A66A]/30 border-t-[#E2C58D] animate-spin" />
-        <span className="text-xs text-[#9A9F96]">Yuklanmoqda...</span>
+        <div className="h-6 w-6 rounded-full border-2 border-[#D5AF65]/30 border-t-[#E6C785] animate-spin" />
+        <span className="text-xs text-[#9299A6]">Yuklanmoqda...</span>
       </div>
     </div>
   );
@@ -862,10 +862,10 @@ function AppShell() {
 
   if (booting) {
     return (
-      <div className="app-winter-root relative min-h-screen bg-[#0B100E] text-[#E2C58D] flex flex-col items-center justify-center gap-3 px-6 text-center">
+      <div className="app-winter-root relative min-h-screen bg-[#090B10] text-[#E6C785] flex flex-col items-center justify-center gap-3 px-6 text-center">
         <WinterThemeLayer settings={winterTheme} gamePhase={null} />
         <h1 className="relative z-10 font-display text-3xl font-bold tracking-wide">Qora Shahar</h1>
-        <p className="relative z-10 text-xs text-[#9A9F96]">
+        <p className="relative z-10 text-xs text-[#9299A6]">
           {telegramInitData
             ? 'Telegram profilingiz tekshirilmoqda...'
             : 'Platforma yuklanmoqda...'}
@@ -899,7 +899,7 @@ function AppShell() {
   const unreadNotifications = notifications.filter((n) => !n.isRead).length;
 
   return (
-    <div className="app-winter-root relative min-h-screen bg-[#0B100E] text-[#E9E0CE]">
+    <div className="app-winter-root relative min-h-screen bg-[#090B10] text-[#F3F4F6]">
       <WinterThemeLayer
         settings={winterTheme}
         gamePhase={inActiveGame && activeRoom ? activeRoom.phase : null}

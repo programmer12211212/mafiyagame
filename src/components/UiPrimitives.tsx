@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 ? 'bg-[#240D0D] border-[#B93838]/75 text-[#FCE7E7]'
                 : t.tone === 'success'
                   ? 'bg-[#0E241B] border-[#2EA878]/70 text-[#E6F7EF]'
-                  : 'bg-[#121B16] border-[#C7A66A]/60 text-[#E9E0CE]'
+                  : 'bg-[#121B16] border-[#D5AF65]/60 text-[#F3F4F6]'
             }`}
           >
             {t.tone === 'error' ? (
@@ -56,14 +56,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             ) : t.tone === 'success' ? (
               <CheckCircle2 className="w-4 h-4 text-[#2EA878] shrink-0 mt-0.5" />
             ) : (
-              <Info className="w-4 h-4 text-[#E2C58D] shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[#E6C785] shrink-0 mt-0.5" />
             )}
             <span className="flex-1 leading-relaxed">{t.message}</span>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="Yopish"
-              className="text-[#9A9F96] hover:text-[#E9E0CE] shrink-0"
+              className="text-[#9299A6] hover:text-[#F3F4F6] shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -109,16 +109,16 @@ export function ModalDialog({
       onClick={onClose}
     >
       <div
-        className="animate-modal-enter w-full max-w-md rounded-2xl border border-[#C7A66A]/40 bg-[#121A16] p-5 sm:p-6 shadow-2xl space-y-4"
+        className="animate-modal-enter w-full max-w-md rounded-2xl border border-[#D5AF65]/40 bg-[#101827] p-5 sm:p-6 shadow-2xl space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[#C7A66A]/15 pb-3">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#E2C58D]">{title}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-[#D5AF65]/15 pb-3">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#E6C785]">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Yopish"
-            className="p-1.5 rounded-lg text-[#9A9F96] hover:text-[#E9E0CE] hover:bg-[#18231D]"
+            className="p-1.5 rounded-lg text-[#9299A6] hover:text-[#F3F4F6] hover:bg-[#1B202B]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -130,5 +130,5 @@ export function ModalDialog({
 }
 
 export function SkeletonBlock({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg bg-[#18231D] ${className}`} />;
+  return <div className={`animate-pulse rounded-lg bg-[#1B202B] ${className}`} />;
 }

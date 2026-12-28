@@ -42,14 +42,14 @@ export function VoiceChatBar({
         disabled={!allowed}
         aria-label={micOn ? 'Mikrofonni o‘chirish' : 'Mikrofonni yoqish'}
         title={label}
-        className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C58D] disabled:opacity-45 disabled:cursor-not-allowed ${
+        className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C785] disabled:opacity-45 disabled:cursor-not-allowed ${
           !allowed
-            ? 'bg-[#121A16] border-[#C7A66A]/25 text-[#9A9F96]'
+            ? 'bg-[#101827] border-[#D5AF65]/25 text-[#9299A6]'
             : micOn
               ? speaking
-                ? 'bg-[#1D6B4C] border-[#E2C58D] text-[#E9E0CE] shadow-[0_0_16px_rgba(46,168,120,0.75)]'
-                : 'bg-[#1D6B4C]/85 border-[#2EA878] text-[#E9E0CE] shadow-[0_0_10px_rgba(46,168,120,0.45)]'
-              : 'bg-[#2A1010]/85 border-[#B93838]/65 text-[#FCA5A5] hover:bg-[#8C2424]/55'
+                ? 'bg-[#2B3B5C] border-[#E6C785] text-[#F3F4F6] shadow-[0_0_16px_rgba(46,168,120,0.75)]'
+                : 'bg-[#2B3B5C]/85 border-[#2EA878] text-[#F3F4F6] shadow-[0_0_10px_rgba(46,168,120,0.45)]'
+              : 'bg-[#2A1010]/85 border-[#B93838]/65 text-[#FCA5A5] hover:bg-[#B52B35]/55'
         }`}
       >
         {allowed && micOn && speaking && (
@@ -92,16 +92,16 @@ export function VoiceChatBar({
               isError
                 ? 'text-[#FCA5A5]'
                 : !allowed
-                  ? 'text-[#9A9F96]'
+                  ? 'text-[#9299A6]'
                   : micOn
-                    ? 'text-[#E2C58D]'
-                    : 'text-[#E9E0CE]/85'
+                    ? 'text-[#E6C785]'
+                    : 'text-[#F3F4F6]/85'
             }`}
           >
             {!allowed ? 'Ovoz yopiq' : micOn ? (speaking ? 'Gapiryapsiz' : 'Ovoz yoniq') : 'Ovoz o‘chiq'}
           </span>
         </div>
-        <p className="text-[9px] text-[#9A9F96] truncate leading-tight mt-0.5">
+        <p className="text-[9px] text-[#9299A6] truncate leading-tight mt-0.5">
           {activeSpeakersCount > 0 && allowed ? `${activeSpeakersCount} gapirmoqda` : label}
         </p>
       </div>

@@ -177,7 +177,7 @@ export function AdminBotNewsSection() {
 
   if (loading && !config) {
     return (
-      <div className="luxury-card rounded-2xl p-6 text-xs text-[#9A9F96]">
+      <div className="luxury-card rounded-2xl p-6 text-xs text-[#9299A6]">
         Bot va yangiliklar sozlamalari yuklanmoqda...
       </div>
     );
@@ -190,26 +190,26 @@ export function AdminBotNewsSection() {
         <form onSubmit={handleSaveBotConfig} className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4 text-xs">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Bot className="w-5 h-5 text-[#E2C58D]" />
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+              <Bot className="w-5 h-5 text-[#E6C785]" />
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">
                 Bot tugmalari va Yangiliklar kanali
               </h3>
             </div>
             {config?.botUsername && (
-              <span className="px-2.5 py-1 rounded-lg bg-[#1D6B4C]/30 border border-[#1D6B4C]/60 text-emerald-300 font-mono-num text-[11px]">
+              <span className="px-2.5 py-1 rounded-lg bg-[#2B3B5C]/30 border border-[#2B3B5C]/60 text-emerald-300 font-mono-num text-[11px]">
                 @{config.botUsername}
               </span>
             )}
           </div>
 
-          <div className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/80 p-3 space-y-1 text-[11px] text-[#9A9F96]">
-            <p className="text-[#E9E0CE] font-semibold">Botda ko‘rinadigan tugmalar:</p>
-            <p>• Barcha foydalanuvchilar uchun: <span className="text-[#E2C58D]">🎭 O‘ynash</span> va <span className="text-[#E2C58D]">{newsChannelLabelInput || '📰 Yangiliklar'}</span></p>
+          <div className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/80 p-3 space-y-1 text-[11px] text-[#9299A6]">
+            <p className="text-[#F3F4F6] font-semibold">Botda ko‘rinadigan tugmalar:</p>
+            <p>• Barcha foydalanuvchilar uchun: <span className="text-[#E6C785]">🎭 O‘ynash</span> va <span className="text-[#E6C785]">{newsChannelLabelInput || '📰 Yangiliklar'}</span></p>
             <p>• Faqat Admin Telegram IDlari uchun: <span className="text-emerald-300">🛡 Admin panel</span> (to‘g‘ridan-to‘g‘ri WebApp ichida ochiladi)</p>
           </div>
 
           <div>
-            <label htmlFor="bot-news-url" className="block text-[#E2C58D] mb-1">
+            <label htmlFor="bot-news-url" className="block text-[#E6C785] mb-1">
               Yangiliklar kanali havolasi (@kanal yoki https://t.me/kanal)
             </label>
             <input
@@ -218,13 +218,13 @@ export function AdminBotNewsSection() {
               value={newsChannelUrlInput}
               onChange={(e) => setNewsChannelUrlInput(e.target.value)}
               placeholder="@MafiamizNews yoki https://t.me/MafiamizNews"
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="bot-news-label" className="block text-[#E2C58D] mb-1">
+              <label htmlFor="bot-news-label" className="block text-[#E6C785] mb-1">
                 Yangiliklar tugmasi matni
               </label>
               <input
@@ -234,12 +234,12 @@ export function AdminBotNewsSection() {
                 value={newsChannelLabelInput}
                 onChange={(e) => setNewsChannelLabelInput(e.target.value)}
                 placeholder="📰 Yangiliklar"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
 
             <div>
-              <label htmlFor="bot-admin-username" className="block text-[#E2C58D] mb-1">
+              <label htmlFor="bot-admin-username" className="block text-[#E6C785] mb-1">
                 Yurak sotish uchun Admin @username
               </label>
               <input
@@ -249,13 +249,13 @@ export function AdminBotNewsSection() {
                 value={adminTgInput}
                 onChange={(e) => setAdminTgInput(e.target.value)}
                 placeholder="@admin_username"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="bot-admin-ids" className="block text-[#E2C58D] mb-1 flex items-center gap-1.5">
+            <label htmlFor="bot-admin-ids" className="block text-[#E6C785] mb-1 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
               Admin Telegram IDlari (vergul bilan ajrating)
             </label>
@@ -265,17 +265,17 @@ export function AdminBotNewsSection() {
               value={adminIdsInput}
               onChange={(e) => setAdminIdsInput(e.target.value)}
               placeholder="Masalan: 123456789, 987654321"
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
             />
             {config && config.envAdminTelegramIds.length > 0 && (
-              <p className="text-[11px] text-[#9A9F96] mt-1">
-                Server muhitidan (.env) adminlar: <span className="font-mono-num text-[#E2C58D]">{config.envAdminTelegramIds.join(', ')}</span>
+              <p className="text-[11px] text-[#9299A6] mt-1">
+                Server muhitidan (.env) adminlar: <span className="font-mono-num text-[#E6C785]">{config.envAdminTelegramIds.join(', ')}</span>
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="bot-welcome-text" className="block text-[#E2C58D] mb-1">
+            <label htmlFor="bot-welcome-text" className="block text-[#E6C785] mb-1">
               /start xush kelibsiz matni (bo‘sh qoldirilsa standart matn ishlaydi)
             </label>
             <textarea
@@ -285,12 +285,12 @@ export function AdminBotNewsSection() {
               value={welcomeInput}
               onChange={(e) => setWelcomeInput(e.target.value)}
               placeholder="Shaharga xush kelibsiz! O‘yinni boshlash uchun tugmani bosing..."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
           </div>
 
           <div>
-            <label htmlFor="bot-rules-text" className="block text-[#E2C58D] mb-1">
+            <label htmlFor="bot-rules-text" className="block text-[#E6C785] mb-1">
               Botdagi /rules qoidalar matni (ixtiyoriy maxsus matn)
             </label>
             <textarea
@@ -300,7 +300,7 @@ export function AdminBotNewsSection() {
               value={rulesInput}
               onChange={(e) => setRulesInput(e.target.value)}
               placeholder="Bo‘sh qoldirilsa, o‘yin rollari va standart qoidalar ko‘rsatiladi..."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
           </div>
 
@@ -317,8 +317,8 @@ export function AdminBotNewsSection() {
         <div className="space-y-5">
           <form onSubmit={handleBroadcast} className="luxury-card rounded-2xl p-5 sm:p-6 space-y-3.5 text-xs">
             <div className="flex items-center gap-2">
-              <Megaphone className="w-5 h-5 text-[#E2C58D]" />
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+              <Megaphone className="w-5 h-5 text-[#E6C785]" />
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">
                 Bot orqali barchaga xabar yuborish
               </h3>
             </div>
@@ -328,7 +328,7 @@ export function AdminBotNewsSection() {
               value={broadcastTitle}
               onChange={(e) => setBroadcastTitle(e.target.value)}
               placeholder="Sarlavha (ixtiyoriy, masalan: Yangi turnir!)"
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
             <textarea
               rows={3}
@@ -338,14 +338,14 @@ export function AdminBotNewsSection() {
               value={broadcastBody}
               onChange={(e) => setBroadcastBody(e.target.value)}
               placeholder="Barcha Telegram foydalanuvchilariga boradigan xabar matni..."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
-            <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={broadcastIncludeChannel}
                 onChange={(e) => setBroadcastIncludeChannel(e.target.checked)}
-                className="accent-[#C7A66A]"
+                className="accent-[#D5AF65]"
               />
               Xabar ostida yangiliklar kanali tugmasini ham biriktirish
             </label>
@@ -361,8 +361,8 @@ export function AdminBotNewsSection() {
 
           <form onSubmit={handleCreateNews} className="luxury-card rounded-2xl p-5 sm:p-6 space-y-3.5 text-xs">
             <div className="flex items-center gap-2">
-              <Plus className="w-5 h-5 text-[#E2C58D]" />
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+              <Plus className="w-5 h-5 text-[#E6C785]" />
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">
                 Yangi yangilik / e’lon qo‘shish
               </h3>
             </div>
@@ -374,7 +374,7 @@ export function AdminBotNewsSection() {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Yangilik sarlavhasi..."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
             <textarea
               rows={3}
@@ -384,21 +384,21 @@ export function AdminBotNewsSection() {
               value={newBody}
               onChange={(e) => setNewBody(e.target.value)}
               placeholder="Yangilik tafsilotlari..."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
             <input
               type="text"
               value={newChannelUrl}
               onChange={(e) => setNewChannelUrl(e.target.value)}
               placeholder="Post havolasi (ixtiyoriy: https://t.me/kanal/12)"
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
             />
-            <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={newPublished}
                 onChange={(e) => setNewPublished(e.target.checked)}
-                className="accent-[#C7A66A]"
+                className="accent-[#D5AF65]"
               />
               Botda (/news) ko‘rinsin
             </label>
@@ -416,15 +416,15 @@ export function AdminBotNewsSection() {
       {/* 3. News List CRUD */}
       <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-3 text-xs">
         <div className="flex items-center gap-2">
-          <Newspaper className="w-5 h-5 text-[#E2C58D]" />
-          <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+          <Newspaper className="w-5 h-5 text-[#E6C785]" />
+          <h3 className="font-display text-xl font-bold text-[#E6C785]">
             Yangiliklar ro‘yxati ({newsItems.length})
           </h3>
         </div>
         {newsItems.length === 0 ? (
-          <p className="text-[#9A9F96] py-4">Hozircha yangiliklar qo‘shilmagan.</p>
+          <p className="text-[#9299A6] py-4">Hozircha yangiliklar qo‘shilmagan.</p>
         ) : (
-          <div className="divide-y divide-[#C7A66A]/15">
+          <div className="divide-y divide-[#D5AF65]/15">
             {newsItems.map((item) => (
               <div
                 key={item.id}
@@ -432,20 +432,20 @@ export function AdminBotNewsSection() {
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-semibold text-[#E2C58D]">{item.title}</span>
+                    <span className="font-semibold text-[#E6C785]">{item.title}</span>
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                         item.isPublished
-                          ? 'bg-[#1D6B4C]/35 text-emerald-300'
-                          : 'bg-[#8C2424]/35 text-[#FCA5A5]'
+                          ? 'bg-[#2B3B5C]/35 text-emerald-300'
+                          : 'bg-[#B52B35]/35 text-[#FCA5A5]'
                       }`}
                     >
                       {item.isPublished ? 'Faol' : 'Qoralama'}
                     </span>
                   </div>
-                  <p className="text-[#E9E0CE]/85 whitespace-pre-line break-words">{item.body}</p>
+                  <p className="text-[#F3F4F6]/85 whitespace-pre-line break-words">{item.body}</p>
                   {item.channelUrl && (
-                    <p className="text-[11px] font-mono-num text-[#C7A66A] truncate">
+                    <p className="text-[11px] font-mono-num text-[#D5AF65] truncate">
                       {item.channelUrl}
                     </p>
                   )}
@@ -462,7 +462,7 @@ export function AdminBotNewsSection() {
                       setEditChannelUrl(item.channelUrl || '');
                       setEditPublished(item.isPublished);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/40 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/40 text-[#E6C785] hover:bg-[#D5AF65]/15"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     Tahrirlash
@@ -472,7 +472,7 @@ export function AdminBotNewsSection() {
                     aria-label={`O‘chirish: ${item.title}`}
                     disabled={busyId === `news-del-${item.id}`}
                     onClick={() => void handleDeleteNews(item.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35 disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35 disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     O‘chirish
@@ -493,7 +493,7 @@ export function AdminBotNewsSection() {
         {editItem && (
           <form onSubmit={handleUpdateNews} className="space-y-3 text-xs">
             <div>
-              <label className="block text-[#E2C58D] mb-1">Sarlavha</label>
+              <label className="block text-[#E6C785] mb-1">Sarlavha</label>
               <input
                 type="text"
                 required
@@ -501,11 +501,11 @@ export function AdminBotNewsSection() {
                 maxLength={120}
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Matn</label>
+              <label className="block text-[#E6C785] mb-1">Matn</label>
               <textarea
                 rows={4}
                 required
@@ -513,25 +513,25 @@ export function AdminBotNewsSection() {
                 maxLength={2000}
                 value={editBody}
                 onChange={(e) => setEditBody(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Kanal havolasi (ixtiyoriy)</label>
+              <label className="block text-[#E6C785] mb-1">Kanal havolasi (ixtiyoriy)</label>
               <input
                 type="text"
                 value={editChannelUrl}
                 onChange={(e) => setEditChannelUrl(e.target.value)}
                 placeholder="https://t.me/..."
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
-            <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={editPublished}
                 onChange={(e) => setEditPublished(e.target.checked)}
-                className="accent-[#C7A66A]"
+                className="accent-[#D5AF65]"
               />
               Botda ko‘rinsin
             </label>
@@ -539,7 +539,7 @@ export function AdminBotNewsSection() {
               <button
                 type="button"
                 onClick={() => setEditItem(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>

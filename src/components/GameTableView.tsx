@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PhaseGuide } from './PhaseGuide';
 import { Award, Check, Eye, EyeOff, Flag, Info, LogOut, Play, Send, Shield, ShoppingBag, Trophy, UserPlus, Volume2, VolumeX } from 'lucide-react';
 import { api, type SocketVoiceEvent } from '../api/client';
 import { getRoleName, hasNightAction, isMafiaRole, ROLE_DEFINITIONS } from '../game/roles';
@@ -669,7 +670,7 @@ export function GameTableView({
         onClick={() => setWallOfFameOpen(true)}
         aria-label="Faxr devori"
         title="Faxr devori"
-        className="p-1.5 rounded-lg border border-[#C7A66A]/35 bg-[#0B100E]/80 text-[#E2C58D] hover:border-[#E2C58D]"
+        className="p-1.5 rounded-lg border border-[#D5AF65]/35 bg-[#090B10]/80 text-[#E6C785] hover:border-[#E6C785]"
       >
         <Award className="w-3.5 h-3.5" />
       </button>
@@ -678,7 +679,7 @@ export function GameTableView({
         onClick={() => setShopOpen(true)}
         aria-label="Klub do‘koni"
         title="Klub do‘koni"
-        className="p-1.5 rounded-lg border border-[#C7A66A]/35 bg-[#0B100E]/80 text-[#E2C58D] hover:border-[#E2C58D]"
+        className="p-1.5 rounded-lg border border-[#D5AF65]/35 bg-[#090B10]/80 text-[#E6C785] hover:border-[#E6C785]"
       >
         <ShoppingBag className="w-3.5 h-3.5" />
       </button>
@@ -688,7 +689,7 @@ export function GameTableView({
           onClick={() => setInviteOpen(true)}
           aria-label="Do‘stni taklif qilish"
           title="Do‘stni taklif qilish"
-          className="p-1.5 rounded-lg border border-[#C7A66A]/35 bg-[#0B100E]/80 text-[#E2C58D] hover:border-[#E2C58D]"
+          className="p-1.5 rounded-lg border border-[#D5AF65]/35 bg-[#090B10]/80 text-[#E6C785] hover:border-[#E6C785]"
         >
           <UserPlus className="w-3.5 h-3.5" />
         </button>
@@ -702,7 +703,7 @@ export function GameTableView({
           }}
           aria-label="Shikoyat yuborish"
           title="Shikoyat"
-          className="p-1.5 rounded-lg border border-[#C7A66A]/35 bg-[#0B100E]/80 text-[#C7A66A] hover:border-[#E2C58D]"
+          className="p-1.5 rounded-lg border border-[#D5AF65]/35 bg-[#090B10]/80 text-[#D5AF65] hover:border-[#E6C785]"
         >
           <Flag className="w-3.5 h-3.5" />
         </button>
@@ -712,7 +713,7 @@ export function GameTableView({
         onClick={toggleMute}
         aria-label={muted ? 'Ovozni yoqish' : 'Ovozni o‘chirish'}
         title={muted ? 'Effektlarni yoqish' : 'Effektlarni o‘chirish'}
-        className="p-1.5 rounded-lg border border-[#C7A66A]/35 bg-[#0B100E]/80 text-[#E2C58D] hover:border-[#E2C58D]"
+        className="p-1.5 rounded-lg border border-[#D5AF65]/35 bg-[#090B10]/80 text-[#E6C785] hover:border-[#E6C785]"
       >
         {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
       </button>
@@ -722,7 +723,7 @@ export function GameTableView({
         disabled={busy}
         aria-label="Chiqish"
         title="Xonadan chiqish"
-        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#B93838]/55 bg-[#2A1010]/75 text-[#FCA5A5] hover:bg-[#8C2424]/50 text-[11px] font-semibold"
+        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#B93838]/55 bg-[#2A1010]/75 text-[#FCA5A5] hover:bg-[#B52B35]/50 text-[11px] font-semibold"
       >
         <LogOut className="w-3.5 h-3.5" />
         <span className="hidden sm:inline">Chiqish</span>
@@ -731,8 +732,16 @@ export function GameTableView({
   );
 
   return (
-    <main className="game-shell text-[#E9E0CE]">
+    <main className="game-shell text-[#F3F4F6]">
       <div className="max-w-7xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-1.5 sm:gap-2.5">
+        <PhaseGuide
+          phase={room.phase}
+          isAlive={isAlive}
+          isSpectator={Boolean(isSpectator)}
+          canActNight={Boolean(canActNight)}
+          hasVoted={room.myVoteTarget != null}
+        />
+
         {/* Main Adaptive Stage: Single-Screen Stacked on Mobile, Side-by-Side on Desktop (Top header card removed!) */}
         <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 gap-1.5 sm:gap-2.5 lg:gap-3">
           {/* Left / Top: Felt Table + Compact Walnut Control & Voice Rail */}
@@ -757,13 +766,13 @@ export function GameTableView({
                     className="parchment-card animate-phase-fade w-full shrink-0 rounded-md px-2 py-1 sm:px-2.5 sm:py-1.5 flex items-center justify-between gap-1.5"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-[#8C2424] leading-none">
+                      <p className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-[#B52B35] leading-none">
                         {phaseMeta.kicker}
                       </p>
-                      <p className="font-display text-xs sm:text-base font-bold leading-tight text-[#1C1712] truncate">
+                      <p className="font-display text-xs sm:text-base font-bold leading-tight text-[#101318] truncate">
                         {phaseMeta.title}
                       </p>
-                      <p className="text-[8px] sm:text-[10px] italic text-[#8C2424] leading-tight line-clamp-1">
+                      <p className="text-[8px] sm:text-[10px] italic text-[#B52B35] leading-tight line-clamp-1">
                         {phaseMeta.subtitle}
                       </p>
                     </div>
@@ -811,15 +820,15 @@ export function GameTableView({
                       room.phase === 'morning' ? 'animate-dawn-in' : 'animate-card-deal'
                     }`}
                   >
-                    <div className="polaroid-scene animate-polaroid-sway w-full flex-1 min-h-0 flex flex-col bg-[#F4ECDA] p-1 sm:p-1.5 pb-1.5 sm:pb-2 rounded-[4px] border border-[#C7A66A]/45">
-                      <div className="w-full flex-1 min-h-0 overflow-hidden rounded-[2px] bg-[#121A16]">
+                    <div className="polaroid-scene animate-polaroid-sway w-full flex-1 min-h-0 flex flex-col bg-[#F4ECDA] p-1 sm:p-1.5 pb-1.5 sm:pb-2 rounded-[4px] border border-[#D5AF65]/45">
+                      <div className="w-full flex-1 min-h-0 overflow-hidden rounded-[2px] bg-[#101827]">
                         <img
                           src={phaseMeta.image}
                           alt={phaseMeta.title}
                           className="w-full h-full object-cover object-center"
                         />
                       </div>
-                      <p className="font-display italic text-[10px] sm:text-xs lg:text-sm font-bold text-[#1C1712] text-center leading-tight pt-1 truncate shrink-0">
+                      <p className="font-display italic text-[10px] sm:text-xs lg:text-sm font-bold text-[#101318] text-center leading-tight pt-1 truncate shrink-0">
                         {phaseMeta.title}
                       </p>
                     </div>
@@ -833,10 +842,10 @@ export function GameTableView({
               <div className="flex items-center justify-between gap-2">
                 {isSpectator ? (
                   <div className="min-w-0">
-                    <p className="text-[11px] sm:text-xs font-semibold text-[#E2C58D] truncate">
+                    <p className="text-[11px] sm:text-xs font-semibold text-[#E6C785] truncate">
                       Sen tomoshabinsan
                     </p>
-                    <p className="text-[9px] sm:text-[10px] text-[#9A9F96] truncate">
+                    <p className="text-[9px] sm:text-[10px] text-[#9299A6] truncate">
                       Stolni jim kuzatasan
                     </p>
                   </div>
@@ -846,17 +855,17 @@ export function GameTableView({
                       type="button"
                       onClick={() => setHideRole((v) => !v)}
                       aria-label={hideRole ? 'Rolni ko‘rsatish' : 'Rolni yashirish'}
-                      className="p-1.5 rounded-lg border border-[#C7A66A]/35 bg-[#0B100E]/80 text-[#E2C58D] hover:border-[#E2C58D] transition-all active:scale-90 shrink-0"
+                      className="p-1.5 rounded-lg border border-[#D5AF65]/35 bg-[#090B10]/80 text-[#E6C785] hover:border-[#E6C785] transition-all active:scale-90 shrink-0"
                     >
                       {hideRole ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                     </button>
                     <div className="min-w-0">
-                      <p className="text-[8px] sm:text-[9px] uppercase tracking-wider text-[#C7A66A] leading-none">
+                      <p className="text-[8px] sm:text-[9px] uppercase tracking-wider text-[#D5AF65] leading-none">
                         Rolingiz
                       </p>
                       <p
                         key={`${hideRole ? 'hidden' : 'shown'}-${myRole ?? 'none'}`}
-                        className="animate-role-reveal font-display text-sm sm:text-lg font-bold text-[#E2C58D] truncate leading-tight"
+                        className="animate-role-reveal font-display text-sm sm:text-lg font-bold text-[#E6C785] truncate leading-tight"
                       >
                         {hideRole ? 'Yashirin' : myRole ? getRoleName(myRole) : 'Kuzatuvchi'}
                       </p>
@@ -866,7 +875,7 @@ export function GameTableView({
                         type="button"
                         onClick={() => setShowRoleInfo(true)}
                         aria-label="Rol qoidasi"
-                        className="p-1 rounded-full text-[#C7A66A]/80 hover:text-[#E2C58D] transition-transform hover:scale-110 active:scale-95 shrink-0"
+                        className="p-1 rounded-full text-[#D5AF65]/80 hover:text-[#E6C785] transition-transform hover:scale-110 active:scale-95 shrink-0"
                       >
                         <Info className="w-3.5 h-3.5" />
                       </button>
@@ -894,7 +903,7 @@ export function GameTableView({
                   {!isSpectator && isAlive && room.phase !== 'ended' && (room.myProtectionActive ? (
                     <span
                       title="Himoya ushbu tunda faol"
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#1D6B4C]/80 border border-[#2EA878]/60 text-[10px] font-semibold text-[#E9E0CE]"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#2B3B5C]/80 border border-[#2EA878]/60 text-[10px] font-semibold text-[#F3F4F6]"
                     >
                       <Shield className="w-3 h-3" />
                       <span className="hidden sm:inline">Faol</span>
@@ -905,7 +914,7 @@ export function GameTableView({
                       disabled={busy}
                       onClick={handleActivateProtection}
                       title="Himoyani ishlatish (1 tungi hujumdan saqlaydi)"
-                      className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#2EA878]/60 bg-[#132920] text-[#7FE6B8] hover:bg-[#1D6B4C]/50 text-[10px] sm:text-[11px] font-semibold disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#2EA878]/60 bg-[#132920] text-[#7FE6B8] hover:bg-[#2B3B5C]/50 text-[10px] sm:text-[11px] font-semibold disabled:opacity-50"
                     >
                       <Shield className="w-3 h-3" />
                       <span className="hidden min-[400px]:inline">Himoya</span>
@@ -914,7 +923,7 @@ export function GameTableView({
                   ) : room.myProtectionUsedThisMatch ? (
                     <span
                       title="Bu o‘yinda Himoya ishlatilgan"
-                      className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-[#C7A66A]/20 text-[10px] text-[#9A9F96]"
+                      className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-[#D5AF65]/20 text-[10px] text-[#9299A6]"
                     >
                       <Shield className="w-3 h-3 opacity-50" />
                     </span>
@@ -946,7 +955,7 @@ export function GameTableView({
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${
                           room.myActionTarget === 'none'
                             ? 'brass-btn'
-                            : 'border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15'
+                            : 'border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15'
                         }`}
                       >
                         Hech kim
@@ -956,7 +965,7 @@ export function GameTableView({
 
                   {!isSpectator && room.phase === 'voting' && isAlive && (
                     room.myVoteTarget ? (
-                      <span className="text-[10px] sm:text-xs font-medium text-[#E2C58D] truncate max-w-[110px]">
+                      <span className="text-[10px] sm:text-xs font-medium text-[#E6C785] truncate max-w-[110px]">
                         Ovoz:{' '}
                         {room.myVoteTarget === 'none'
                           ? 'Hech kim'
@@ -967,7 +976,7 @@ export function GameTableView({
                         type="button"
                         disabled={busy}
                         onClick={() => runAction(() => api.submitDayVote(room.id, 'none'))}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] font-semibold"
+                        className="px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] font-semibold"
                       >
                         Hech kim
                       </button>
@@ -976,7 +985,7 @@ export function GameTableView({
 
                   {!isSpectator && room.phase === 'confirm' && confirmCandidate && (
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] text-[#E2C58D] font-mono-num hidden sm:inline">
+                      <span className="text-[10px] text-[#E6C785] font-mono-num hidden sm:inline">
                         {confirmYesCount}/{confirmNoCount}
                       </span>
                       {isAlive && room.myConfirmVote === null ? (
@@ -985,7 +994,7 @@ export function GameTableView({
                             type="button"
                             disabled={busy}
                             onClick={() => runAction(() => api.submitConfirmVote(room.id, 'yes'))}
-                            className="px-2.5 py-1.5 rounded-lg bg-[#8C2424] hover:bg-[#B93838] text-[#E9E0CE] text-[11px] font-semibold"
+                            className="px-2.5 py-1.5 rounded-lg bg-[#B52B35] hover:bg-[#B93838] text-[#F3F4F6] text-[11px] font-semibold"
                           >
                             Ha
                           </button>
@@ -993,13 +1002,13 @@ export function GameTableView({
                             type="button"
                             disabled={busy}
                             onClick={() => runAction(() => api.submitConfirmVote(room.id, 'no'))}
-                            className="px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] font-semibold"
+                            className="px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] font-semibold"
                           >
                             Yo‘q
                           </button>
                         </>
                       ) : (
-                        <span className="text-[10px] text-[#9A9F96]">
+                        <span className="text-[10px] text-[#9299A6]">
                           {room.myConfirmVote === 'yes' ? 'Ha' : 'Yo‘q'}
                         </span>
                       )}
@@ -1018,7 +1027,7 @@ export function GameTableView({
                   )}
 
                   {isSpectator && (
-                    <span className="text-[10px] text-[#C7A66A] font-medium">
+                    <span className="text-[10px] text-[#D5AF65] font-medium">
                       {aliveCount} tirik
                     </span>
                   )}
@@ -1028,7 +1037,7 @@ export function GameTableView({
               {privateNote && (
                 <p
                   key={privateNote}
-                  className="animate-feedback-in text-[10px] font-semibold text-[#E2C58D] border-t border-[#C7A66A]/15 pt-1 truncate"
+                  className="animate-feedback-in text-[10px] font-semibold text-[#E6C785] border-t border-[#D5AF65]/15 pt-1 truncate"
                 >
                   {privateNote}
                 </p>
@@ -1037,7 +1046,7 @@ export function GameTableView({
               {me && !me.isAlive && !me.hasForfeited && me.lastWords === null && room.phase !== 'ended' && (
                 <form
                   onSubmit={handleLastWords}
-                  className="flex items-center gap-1.5 border-t border-[#C7A66A]/15 pt-1"
+                  className="flex items-center gap-1.5 border-t border-[#D5AF65]/15 pt-1"
                 >
                   <input
                     type="text"
@@ -1047,7 +1056,7 @@ export function GameTableView({
                     value={lastWordsInput}
                     onChange={(e) => setLastWordsInput(e.target.value)}
                     placeholder="Oxirgi so‘zingiz..."
-                    className="flex-1 min-w-0 px-2.5 py-1 rounded-md bg-[#0B100E] border border-[#C7A66A]/30 text-[16px] lg:text-xs text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+                    className="flex-1 min-w-0 px-2.5 py-1 rounded-md bg-[#090B10] border border-[#D5AF65]/30 text-[16px] lg:text-xs text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
                   />
                   <button
                     type="submit"
@@ -1063,15 +1072,15 @@ export function GameTableView({
 
           {/* Right / Bottom: Compact Fixed-Height Internal-Scroll Chat & Chronicle */}
           <section className="flex-[0.72] min-h-[126px] max-h-[38dvh] sm:flex-[0.82] sm:min-h-[148px] sm:max-h-[42dvh] lg:max-h-none lg:flex-none lg:col-span-4 lg:h-full luxury-card rounded-2xl flex flex-col overflow-hidden">
-            <div className="px-2.5 sm:px-3 py-1.5 border-b border-[#C7A66A]/15 flex items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-1 bg-[#0B100E] p-0.5 rounded-lg">
+            <div className="px-2.5 sm:px-3 py-1.5 border-b border-[#D5AF65]/15 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-1 bg-[#090B10] p-0.5 rounded-lg">
                 <button
                   type="button"
                   onClick={() => setChatTab('day')}
                   className={`px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors ${
                     chatTab === 'day'
                       ? 'brass-btn'
-                      : 'text-[#9A9F96] hover:text-[#E9E0CE]'
+                      : 'text-[#9299A6] hover:text-[#F3F4F6]'
                   }`}
                 >
                   Stol ovozi
@@ -1083,7 +1092,7 @@ export function GameTableView({
                     className={`px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors ${
                       chatTab === 'dead'
                         ? 'brass-btn'
-                        : 'text-[#9A9F96] hover:text-[#E9E0CE]'
+                        : 'text-[#9299A6] hover:text-[#F3F4F6]'
                     }`}
                   >
                     Arvohlar
@@ -1095,14 +1104,14 @@ export function GameTableView({
                   className={`px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors ${
                     chatTab === 'events'
                       ? 'brass-btn'
-                      : 'text-[#9A9F96] hover:text-[#E9E0CE]'
+                      : 'text-[#9299A6] hover:text-[#F3F4F6]'
                   }`}
                 >
                   Hodisalar
                 </button>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 text-[10px] text-[#9A9F96] shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-[10px] text-[#9299A6] shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2EA878]" aria-hidden="true" />
                 Jonli
               </span>
@@ -1114,19 +1123,19 @@ export function GameTableView({
             >
               {chatTab === 'events' ? (
                 room.eventLog.length === 0 ? (
-                  <p className="text-[11px] text-[#9A9F96] text-center py-4">
+                  <p className="text-[11px] text-[#9299A6] text-center py-4">
                     Hali hodisalar qayd etilmagan.
                   </p>
                 ) : (
                   room.eventLog.map((ev) => (
                     <div
                       key={ev.id}
-                      className="animate-chat-in text-[11px] py-1 border-b border-[#C7A66A]/10 flex items-start gap-1.5"
+                      className="animate-chat-in text-[11px] py-1 border-b border-[#D5AF65]/10 flex items-start gap-1.5"
                     >
-                      <span className="font-mono-num text-[9px] text-[#C7A66A] shrink-0 mt-0.5">
+                      <span className="font-mono-num text-[9px] text-[#D5AF65] shrink-0 mt-0.5">
                         R{ev.round}
                       </span>
-                      <span className="text-[#E9E0CE]/90 leading-snug">{ev.text}</span>
+                      <span className="text-[#F3F4F6]/90 leading-snug">{ev.text}</span>
                     </div>
                   ))
                 )
@@ -1134,7 +1143,7 @@ export function GameTableView({
                 filteredMessages.map((m) => (
                   <div key={m.id} className="animate-chat-in text-[11px] sm:text-xs leading-snug">
                     {m.channel === 'system' ? (
-                      <p className="text-center font-display text-[13px] sm:text-sm font-semibold text-[#E2C58D] py-0.5 border-y border-[#C7A66A]/12">
+                      <p className="text-center font-display text-[13px] sm:text-sm font-semibold text-[#E6C785] py-0.5 border-y border-[#D5AF65]/12">
                         {m.text}
                       </p>
                     ) : (
@@ -1143,12 +1152,12 @@ export function GameTableView({
                           className={
                             m.channel === 'dead'
                               ? 'font-semibold text-indigo-300'
-                              : 'font-semibold text-[#E2C58D]'
+                              : 'font-semibold text-[#E6C785]'
                           }
                         >
                           {m.username}:
                         </span>{' '}
-                        <span className="text-[#E9E0CE]/90">{m.text}</span>
+                        <span className="text-[#F3F4F6]/90">{m.text}</span>
                       </>
                     )}
                   </div>
@@ -1159,7 +1168,7 @@ export function GameTableView({
             {chatTab !== 'events' && (
               <form
                 onSubmit={handleSendChat}
-                className="px-2.5 py-2 border-t border-[#C7A66A]/15 flex items-center gap-1.5 shrink-0 bg-[#101713]"
+                className="px-2.5 py-2 border-t border-[#D5AF65]/15 flex items-center gap-1.5 shrink-0 bg-[#101713]"
               >
                 <input
                   type="text"
@@ -1170,7 +1179,7 @@ export function GameTableView({
                   disabled={chatDisabled}
                   maxLength={240}
                   placeholder={chatPlaceholder}
-                  className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/35 text-[16px] lg:text-xs text-[#E9E0CE] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E2C58D] disabled:opacity-55"
+                  className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/35 text-[16px] lg:text-xs text-[#F3F4F6] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E6C785] disabled:opacity-55"
                 />
                 <button
                   type="submit"
@@ -1193,9 +1202,9 @@ export function GameTableView({
         onClose={() => setShowRoleInfo(false)}
       >
         {myRole && (
-          <div className="space-y-2 text-xs sm:text-sm text-[#E9E0CE]/90 leading-relaxed">
+          <div className="space-y-2 text-xs sm:text-sm text-[#F3F4F6]/90 leading-relaxed">
             <p>{ROLE_DEFINITIONS[myRole].summary}</p>
-            <p className="text-[#E2C58D] border-t border-[#C7A66A]/15 pt-2">
+            <p className="text-[#E6C785] border-t border-[#D5AF65]/15 pt-2">
               {ROLE_DEFINITIONS[myRole].nightRule}
             </p>
           </div>
@@ -1220,10 +1229,10 @@ export function GameTableView({
                   : 'Durang natija';
           const bannerTone =
             myRow?.isWinner
-              ? 'bg-[#1D6B4C]/35 border-[#2EA878]/55 text-[#E2C58D]'
+              ? 'bg-[#2B3B5C]/35 border-[#2EA878]/55 text-[#E6C785]'
               : room.winnerTeam === 'draw'
-                ? 'bg-[#C7A66A]/18 border-[#C7A66A]/45 text-[#E2C58D]'
-                : 'bg-[#8C2424]/28 border-[#B93838]/55 text-[#FCA5A5]';
+                ? 'bg-[#D5AF65]/18 border-[#D5AF65]/45 text-[#E6C785]'
+                : 'bg-[#B52B35]/28 border-[#B93838]/55 text-[#FCA5A5]';
 
           return (
             <div className="space-y-3">
@@ -1246,7 +1255,7 @@ export function GameTableView({
                 </div>
                 {myRow && (
                   <div className="text-right shrink-0">
-                    <p className="font-mono-num text-sm font-bold text-[#E9E0CE]">
+                    <p className="font-mono-num text-sm font-bold text-[#F3F4F6]">
                       {myRow.heartsDelta > 0 ? `+${myRow.heartsDelta} 🚬` : '0 🚬'}
                     </p>
                     {typeof myRow.expDelta === 'number' && myRow.expDelta > 0 && (
@@ -1262,22 +1271,22 @@ export function GameTableView({
               <div className="max-h-[46vh] overflow-y-auto noir-scrollbar">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#C7A66A]/20 text-[#C7A66A]">
+                    <tr className="border-b border-[#D5AF65]/20 text-[#D5AF65]">
                       <th className="py-1.5 pr-2">O‘yinchi</th>
                       <th className="py-1.5 pr-2">Roli</th>
                       <th className="py-1.5 text-right">Yurak</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#C7A66A]/10">
+                  <tbody className="divide-y divide-[#D5AF65]/10">
                     {room.matchSummary.map((row, idx) => (
                       <tr
                         key={row.userId}
                         style={{ animationDelay: `${Math.min(idx * 45, 320)}ms` }}
                         className="animate-card-rise"
                       >
-                        <td className="py-1.5 pr-2 font-semibold text-[#E9E0CE]">
+                        <td className="py-1.5 pr-2 font-semibold text-[#F3F4F6]">
                           {row.username}
-                          <span className="block text-[10px] font-normal text-[#9A9F96]">
+                          <span className="block text-[10px] font-normal text-[#9299A6]">
                             {row.forfeited
                               ? 'Chiqib ketgan'
                               : row.isWinner
@@ -1287,8 +1296,8 @@ export function GameTableView({
                                   : 'Mag‘lub'}
                           </span>
                         </td>
-                        <td className="py-1.5 pr-2 text-[#E2C58D]">{getRoleName(row.role)}</td>
-                        <td className="py-1.5 text-right font-mono-num text-[#E9E0CE]">
+                        <td className="py-1.5 pr-2 text-[#E6C785]">{getRoleName(row.role)}</td>
+                        <td className="py-1.5 text-right font-mono-num text-[#F3F4F6]">
                           <span className="block">
                             {row.heartsDelta > 0 ? `+${row.heartsDelta}` : '0'}
                           </span>
@@ -1314,14 +1323,14 @@ export function GameTableView({
         title="O‘yindan chiqish"
         onClose={() => setShowForfeitModal(false)}
       >
-        <p className="text-xs sm:text-sm text-[#E9E0CE]/85 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F3F4F6]/85 leading-relaxed">
           O‘yin hali davom etmoqda. Hozir chiqib ketsangiz, siz mag‘lub deb hisoblanasiz va kirish uchun sarflangan yuraklar qaytarilmaydi.
         </p>
         <div className="flex items-center justify-end gap-2.5 pt-2">
           <button
             type="button"
             onClick={() => setShowForfeitModal(false)}
-            className="px-4 py-2 rounded-lg border border-[#C7A66A]/35 text-xs text-[#E9E0CE] hover:bg-[#18231D]"
+            className="px-4 py-2 rounded-lg border border-[#D5AF65]/35 text-xs text-[#F3F4F6] hover:bg-[#1B202B]"
           >
             O‘yinda qolish
           </button>
@@ -1329,7 +1338,7 @@ export function GameTableView({
             type="button"
             disabled={busy}
             onClick={() => executeLeave(true)}
-            className="px-4 py-2 rounded-lg bg-[#8C2424] hover:bg-[#B93838] text-xs font-semibold text-[#E9E0CE]"
+            className="px-4 py-2 rounded-lg bg-[#B52B35] hover:bg-[#B93838] text-xs font-semibold text-[#F3F4F6]"
           >
             Chiqish va tark etish
           </button>
@@ -1344,14 +1353,14 @@ export function GameTableView({
       >
         <form onSubmit={handleSubmitReport} className="space-y-3.5">
           <div>
-            <label htmlFor="report-player" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="report-player" className="block text-xs text-[#E6C785] mb-1">
               O‘yinchi
             </label>
             <select
               id="report-player"
               value={reportTargetId}
               onChange={(e) => setReportTargetId(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
             >
               {reportablePlayers.map((p) => (
                 <option key={p.userId} value={p.userId}>
@@ -1361,14 +1370,14 @@ export function GameTableView({
             </select>
           </div>
           <div>
-            <label htmlFor="report-reason" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="report-reason" className="block text-xs text-[#E6C785] mb-1">
               Sabab
             </label>
             <select
               id="report-reason"
               value={reportReason}
               onChange={(e) => setReportReason(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
             >
               <option value="Haqorat yoki spam">Haqorat yoki spam</option>
               <option value="Rolni oshkor qilish / Kelishuv">Rolni oshkor qilish / Kelishuv</option>
@@ -1377,7 +1386,7 @@ export function GameTableView({
             </select>
           </div>
           <div>
-            <label htmlFor="report-details" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="report-details" className="block text-xs text-[#E6C785] mb-1">
               Qo‘shimcha izoh
             </label>
             <textarea
@@ -1387,14 +1396,14 @@ export function GameTableView({
               value={reportDetails}
               onChange={(e) => setReportDetails(e.target.value)}
               placeholder="Holatni qisqacha yozing..."
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-xs text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-xs text-[#F3F4F6]"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowReportModal(false)}
-              className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-xs text-[#9A9F96]"
+              className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-xs text-[#9299A6]"
             >
               Bekor
             </button>

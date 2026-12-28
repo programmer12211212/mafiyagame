@@ -136,10 +136,10 @@ export function SettingsView({
   return (
     <main className="animate-page-enter max-w-5xl mx-auto px-4 sm:px-8 py-8 space-y-6">
       <section className="space-y-1">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#E2C58D]">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#E6C785]">
           Sozlamalar
         </h1>
-        <p className="text-sm text-[#9A9F96]">
+        <p className="text-sm text-[#9299A6]">
           Hisob xavfsizligi, shaxsiy ma’lumotlar va o‘yin muhiti sozlamalari.
         </p>
       </section>
@@ -151,12 +151,12 @@ export function SettingsView({
           style={{ animationDelay: '40ms' }}
           className="luxury-card animate-card-rise rounded-2xl p-6 space-y-4"
         >
-          <h2 className="font-display text-2xl font-bold text-[#E2C58D]">
+          <h2 className="font-display text-2xl font-bold text-[#E6C785]">
             Shaxsiy ma’lumotlar
           </h2>
 
           <div>
-            <label htmlFor="set-display-name" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="set-display-name" className="block text-xs text-[#E6C785] mb-1">
               Ko‘rinadigan ism
             </label>
             <input
@@ -167,12 +167,12 @@ export function SettingsView({
               maxLength={36}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
             />
           </div>
 
           <div>
-            <label htmlFor="set-email" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="set-email" className="block text-xs text-[#E6C785] mb-1">
               Tiklash email manzili (ixtiyoriy)
             </label>
             <input
@@ -181,16 +181,16 @@ export function SettingsView({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/35 text-sm text-[#E9E0CE] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E2C58D]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/35 text-sm text-[#F3F4F6] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E6C785]"
             />
           </div>
 
           <div>
-            <label htmlFor="set-username" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="set-username" className="block text-xs text-[#E6C785] mb-1">
               O‘yin ichidagi username
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#9A9F96] font-mono-num">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#9299A6] font-mono-num">
                 @
               </span>
               <input
@@ -208,7 +208,7 @@ export function SettingsView({
                 placeholder="user_583921"
                 autoComplete="username"
                 spellCheck={false}
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm font-mono-num text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm font-mono-num text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
               />
             </div>
             <p className={`mt-1 text-[11px] ${usernameError ? 'text-[#FCA5A5]' : 'text-[#B4BAB0]'}`}>
@@ -232,14 +232,14 @@ export function SettingsView({
           className="luxury-card animate-card-rise rounded-2xl p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-[#C7A66A]" />
-            <h2 className="font-display text-2xl font-bold text-[#E2C58D]">
+            <KeyRound className="w-5 h-5 text-[#D5AF65]" />
+            <h2 className="font-display text-2xl font-bold text-[#E6C785]">
               Parolni o‘zgartirish
             </h2>
           </div>
 
           <div>
-            <label htmlFor="set-cur-pass" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="set-cur-pass" className="block text-xs text-[#E6C785] mb-1">
               Amaldagi parol
             </label>
             <input
@@ -248,12 +248,12 @@ export function SettingsView({
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Telegram-only hisob bo‘lsa bo‘sh qoldiring"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/35 text-sm text-[#E9E0CE] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E2C58D]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/35 text-sm text-[#F3F4F6] placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-[#E6C785]"
             />
           </div>
 
           <div>
-            <label htmlFor="set-new-pass" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="set-new-pass" className="block text-xs text-[#E6C785] mb-1">
               Yangi parol
             </label>
             <input
@@ -263,12 +263,12 @@ export function SettingsView({
               minLength={6}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
             />
           </div>
 
           <div>
-            <label htmlFor="set-confirm-pass" className="block text-xs text-[#E2C58D] mb-1">
+            <label htmlFor="set-confirm-pass" className="block text-xs text-[#E6C785] mb-1">
               Yangi parolni tasdiqlang
             </label>
             <input
@@ -278,14 +278,14 @@ export function SettingsView({
               minLength={6}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
             />
           </div>
 
           <button
             type="submit"
             disabled={busySection === 'password'}
-            className="px-5 py-2.5 rounded-lg border border-[#C7A66A]/55 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-xs font-semibold disabled:opacity-55"
+            className="px-5 py-2.5 rounded-lg border border-[#D5AF65]/55 text-[#E6C785] hover:bg-[#D5AF65]/15 text-xs font-semibold disabled:opacity-55"
           >
             {busySection === 'password' ? 'Yangilanmoqda...' : 'Parolni yangilash'}
           </button>
@@ -295,23 +295,23 @@ export function SettingsView({
       {/* Sound, Telegram Linking & Security */}
       <section style={{ animationDelay: '150ms' }} className="luxury-card animate-card-rise rounded-2xl p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="space-y-2">
-          <h3 className="font-display text-lg font-bold text-[#E2C58D]">O‘yin tovushlari</h3>
-          <p className="text-xs text-[#9A9F96]">
+          <h3 className="font-display text-lg font-bold text-[#E6C785]">O‘yin tovushlari</h3>
+          <p className="text-xs text-[#9299A6]">
             Tun, tong va ovoz berish signallari holatini boshqarish.
           </p>
           <button
             type="button"
             onClick={handleToggleSound}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#C7A66A]/40 bg-[#0B100E] text-xs font-semibold text-[#E9E0CE] hover:border-[#E2C58D]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#D5AF65]/40 bg-[#090B10] text-xs font-semibold text-[#F3F4F6] hover:border-[#E6C785]"
           >
-            {soundMuted ? <VolumeX className="w-4 h-4 text-[#9A9F96]" /> : <Volume2 className="w-4 h-4 text-[#E2C58D]" />}
+            {soundMuted ? <VolumeX className="w-4 h-4 text-[#9299A6]" /> : <Volume2 className="w-4 h-4 text-[#E6C785]" />}
             {soundMuted ? 'Tovushlar o‘chirilgan' : 'Tovushlar yoqilgan'}
           </button>
         </div>
 
         <div className="space-y-2">
-          <h3 className="font-display text-lg font-bold text-[#E2C58D]">Telegram integratsiyasi</h3>
-          <p className="text-xs text-[#9A9F96]">
+          <h3 className="font-display text-lg font-bold text-[#E6C785]">Telegram integratsiyasi</h3>
+          <p className="text-xs text-[#9299A6]">
             {user.telegramLinked || user.telegramId
               ? 'Telegram hisobi ulangan (boshqa o‘yinchilarga ko‘rinmaydi).'
               : telegramInitData
@@ -332,15 +332,15 @@ export function SettingsView({
         </div>
 
         <div className="space-y-2">
-          <h3 className="font-display text-lg font-bold text-[#E2C58D]">Faol sessiyalar</h3>
-          <p className="text-xs text-[#9A9F96]">
+          <h3 className="font-display text-lg font-bold text-[#E6C785]">Faol sessiyalar</h3>
+          <p className="text-xs text-[#9299A6]">
             Boshqa qurilmalardagi barcha ochiq sessiyalarni xavfsiz yakunlash.
           </p>
           <button
             type="button"
             disabled={busySection === 'sessions'}
             onClick={handleRevokeSessions}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#B93838]/50 text-[#F8B4B4] hover:bg-[#8C2424]/25 text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#B93838]/50 text-[#F8B4B4] hover:bg-[#B52B35]/25 text-xs font-semibold"
           >
             <LogOut className="w-4 h-4" />
             Boshqa sessiyalarni yopish

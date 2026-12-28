@@ -123,22 +123,22 @@ function MiniBarChart({
     <div className="luxury-card rounded-2xl p-5 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
         <div>
-          <h3 className="font-display text-xl font-bold text-[#E2C58D]">{title}</h3>
-          <p className="text-[11px] text-[#9A9F96]">{subtitle}</p>
+          <h3 className="font-display text-xl font-bold text-[#E6C785]">{title}</h3>
+          <p className="text-[11px] text-[#9299A6]">{subtitle}</p>
         </div>
-        <div className="flex items-center gap-3 text-[10px] text-[#9A9F96] shrink-0">
+        <div className="flex items-center gap-3 text-[10px] text-[#9299A6] shrink-0">
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#C7A66A]" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#D5AF65]" aria-hidden="true" />
             Partiyalar
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#1D6B4C]" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#2B3B5C]" aria-hidden="true" />
             Yangi o‘yinchilar
           </span>
         </div>
       </div>
 
-      <div className="h-44 flex items-end gap-2 sm:gap-3 pt-4 border-b border-[#C7A66A]/15">
+      <div className="h-44 flex items-end gap-2 sm:gap-3 pt-4 border-b border-[#D5AF65]/15">
         {points.map((pt) => {
           const mHeight = Math.max(pt.matches > 0 ? 10 : 2, Math.round((pt.matches / maxVal) * 100));
           const uHeight = Math.max(pt.users > 0 ? 10 : 2, Math.round((pt.users / maxVal) * 100));
@@ -148,7 +148,7 @@ function MiniBarChart({
                 <div
                   title={`${pt.label}: ${pt.matches} partiya`}
                   style={{ height: `${mHeight}%` }}
-                  className="w-3 sm:w-4 rounded-t bg-gradient-to-t from-[#9F7C3F] to-[#E2C58D] transition-all"
+                  className="w-3 sm:w-4 rounded-t bg-gradient-to-t from-[#9F7C3F] to-[#E6C785] transition-all"
                 />
                 <div
                   title={`${pt.label}: ${pt.users} yangi foydalanuvchi`}
@@ -156,7 +156,7 @@ function MiniBarChart({
                   className="w-3 sm:w-4 rounded-t bg-gradient-to-t from-[#124531] to-[#2EA878] transition-all"
                 />
               </div>
-              <span className="text-[10px] font-mono-num text-[#9A9F96] truncate max-w-full pb-1">
+              <span className="text-[10px] font-mono-num text-[#9299A6] truncate max-w-full pb-1">
                 {pt.label}
               </span>
             </div>
@@ -1118,10 +1118,10 @@ export function AdminView({
 
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full">
-      <div className="px-4 py-5 border-b border-[#C7A66A]/20 flex items-center justify-between">
+      <div className="px-4 py-5 border-b border-[#D5AF65]/20 flex items-center justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#C7A66A]">Boshqaruv</p>
-          <h2 className="font-display text-2xl font-bold text-[#E2C58D] leading-tight">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#D5AF65]">Boshqaruv</p>
+          <h2 className="font-display text-2xl font-bold text-[#E6C785] leading-tight">
             Admin Panel
           </h2>
         </div>
@@ -1129,7 +1129,7 @@ export function AdminView({
           type="button"
           onClick={() => setMobileMenuOpen(false)}
           aria-label="Menyuni yopish"
-          className="lg:hidden p-1.5 rounded-lg text-[#9A9F96] hover:text-[#E9E0CE]"
+          className="lg:hidden p-1.5 rounded-lg text-[#9299A6] hover:text-[#F3F4F6]"
         >
           <X className="w-5 h-5" />
         </button>
@@ -1146,14 +1146,14 @@ export function AdminView({
               onClick={() => selectSection(item.id)}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-medium transition-colors ${
                 active
-                  ? 'bg-[#C7A66A]/20 text-[#E2C58D] border border-[#C7A66A]/45'
-                  : 'text-[#9A9F96] hover:text-[#E9E0CE] hover:bg-[#18231D]/80 border border-transparent'
+                  ? 'bg-[#D5AF65]/20 text-[#E6C785] border border-[#D5AF65]/45'
+                  : 'text-[#9299A6] hover:text-[#F3F4F6] hover:bg-[#1B202B]/80 border border-transparent'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
               <span className="truncate">{item.label}</span>
               {item.id === 'reports' && dashboard && dashboard.stats.openReports > 0 && (
-                <span className="ml-auto px-1.5 py-0.5 rounded bg-[#8C2424] text-[#E9E0CE] text-[10px] font-mono-num">
+                <span className="ml-auto px-1.5 py-0.5 rounded bg-[#B52B35] text-[#F3F4F6] text-[10px] font-mono-num">
                   {dashboard.stats.openReports}
                 </span>
               )}
@@ -1162,7 +1162,7 @@ export function AdminView({
                   className={`ml-auto px-1.5 py-0.5 rounded text-[10px] font-semibold inline-flex items-center gap-0.5 ${
                     winterTheme.enabled
                       ? 'bg-sky-500/25 text-sky-200 border border-sky-300/40'
-                      : 'bg-[#0B100E]/70 text-[#9A9F96] border border-[#C7A66A]/20'
+                      : 'bg-[#090B10]/70 text-[#9299A6] border border-[#D5AF65]/20'
                   }`}
                   title="Qishki rejim sozlamalari"
                 >
@@ -1178,9 +1178,9 @@ export function AdminView({
   );
 
   return (
-    <div className="admin-winter-shell min-h-[calc(100vh-65px)] bg-[#0B100E] text-[#E9E0CE] flex relative">
+    <div className="admin-winter-shell min-h-[calc(100vh-65px)] bg-[#090B10] text-[#F3F4F6] flex relative">
       {/* Desktop Sidebar */}
-      <aside className="admin-winter-sidebar hidden lg:block w-64 shrink-0 bg-[#121A16] border-r border-[#C7A66A]/20 sticky top-[61px] h-[calc(100vh-61px)]">
+      <aside className="admin-winter-sidebar hidden lg:block w-64 shrink-0 bg-[#101827] border-r border-[#D5AF65]/20 sticky top-[61px] h-[calc(100vh-61px)]">
         {renderSidebarContent()}
       </aside>
 
@@ -1191,7 +1191,7 @@ export function AdminView({
             className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="admin-winter-sidebar relative z-10 w-72 max-w-[85vw] bg-[#121A16] border-r border-[#C7A66A]/30 h-full shadow-2xl">
+          <aside className="admin-winter-sidebar relative z-10 w-72 max-w-[85vw] bg-[#101827] border-r border-[#D5AF65]/30 h-full shadow-2xl">
             {renderSidebarContent()}
           </aside>
         </div>
@@ -1206,15 +1206,15 @@ export function AdminView({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Bo‘limlar menyusi"
-              className="lg:hidden p-2 rounded-lg border border-[#C7A66A]/35 bg-[#121A16] text-[#E2C58D]"
+              className="lg:hidden p-2 rounded-lg border border-[#D5AF65]/35 bg-[#101827] text-[#E6C785]"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#E2C58D] truncate">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#E6C785] truncate">
                 {activeNavMeta.label}
               </h1>
-              <p className="text-xs text-[#9A9F96]">
+              <p className="text-xs text-[#9299A6]">
                 Qora Shahar · Haqiqiy server va SQLite ma’lumotlari
               </p>
             </div>
@@ -1227,7 +1227,7 @@ export function AdminView({
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-colors ${
                 winterTheme.enabled
                   ? 'border-sky-300/60 bg-sky-500/20 text-sky-100 hover:bg-sky-500/30'
-                  : 'border-[#C7A66A]/35 bg-[#121A16] text-[#9A9F96] hover:text-[#E2C58D]'
+                  : 'border-[#D5AF65]/35 bg-[#101827] text-[#9299A6] hover:text-[#E6C785]'
               }`}
               title="Qishki rejim sozlamalariga o‘tish"
             >
@@ -1238,7 +1238,7 @@ export function AdminView({
               type="button"
               onClick={() => void loadSection(section)}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#C7A66A]/40 bg-[#121A16] text-xs font-semibold text-[#E2C58D] hover:bg-[#C7A66A]/15 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D5AF65]/40 bg-[#101827] text-xs font-semibold text-[#E6C785] hover:bg-[#D5AF65]/15 disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Yangilash
@@ -1253,7 +1253,7 @@ export function AdminView({
             <button
               type="button"
               onClick={() => void loadSection(section)}
-              className="px-3 py-1 rounded border border-[#FCA5A5]/40 hover:bg-[#8C2424]/40 shrink-0"
+              className="px-3 py-1 rounded border border-[#FCA5A5]/40 hover:bg-[#B52B35]/40 shrink-0"
             >
               Qayta urinish
             </button>
@@ -1281,17 +1281,17 @@ export function AdminView({
           <div className="space-y-6">
             <section className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
               {[
-                { label: 'Jami foydalanuvchilar', value: dashboard.stats.totalUsers, accent: 'text-[#E2C58D]' },
+                { label: 'Jami foydalanuvchilar', value: dashboard.stats.totalUsers, accent: 'text-[#E6C785]' },
                 { label: 'Hozir onlayn', value: dashboard.stats.onlineUsers, accent: 'text-emerald-300' },
-                { label: 'Faol xonalar', value: dashboard.stats.activeRooms, accent: 'text-[#E9E0CE]' },
-                { label: 'Davom etayotgan o‘yinlar', value: dashboard.stats.activeGames, accent: 'text-[#E2C58D]' },
-                { label: 'Bugungi partiyalar', value: dashboard.stats.todayMatches, accent: 'text-[#E9E0CE]' },
-                { label: 'Balans aylanmasi', value: `${dashboard.stats.totalHeartsVolume} 🚬`, accent: 'text-[#C7A66A]' },
+                { label: 'Faol xonalar', value: dashboard.stats.activeRooms, accent: 'text-[#F3F4F6]' },
+                { label: 'Davom etayotgan o‘yinlar', value: dashboard.stats.activeGames, accent: 'text-[#E6C785]' },
+                { label: 'Bugungi partiyalar', value: dashboard.stats.todayMatches, accent: 'text-[#F3F4F6]' },
+                { label: 'Balans aylanmasi', value: `${dashboard.stats.totalHeartsVolume} 🚬`, accent: 'text-[#D5AF65]' },
                 { label: 'Bugungi yangi a’zolar', value: dashboard.stats.newUsersToday, accent: 'text-emerald-300' },
                 { label: 'Ochiq shikoyatlar', value: dashboard.stats.openReports, accent: 'text-[#FCA5A5]' },
               ].map((kpi) => (
                 <div key={kpi.label} className="luxury-card rounded-2xl p-4 space-y-1">
-                  <p className="text-[11px] text-[#9A9F96]">{kpi.label}</p>
+                  <p className="text-[11px] text-[#9299A6]">{kpi.label}</p>
                   <p className={`font-mono-num text-2xl font-bold ${kpi.accent}`}>{kpi.value}</p>
                 </div>
               ))}
@@ -1319,11 +1319,11 @@ export function AdminView({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span aria-hidden="true">🚬</span>
-                    <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+                    <h3 className="font-display text-xl font-bold text-[#E6C785]">
                       Tezkor 🚬 yuborish
                     </h3>
                   </div>
-                  <span className="text-[11px] text-[#9A9F96]">
+                  <span className="text-[11px] text-[#9299A6]">
                     Username yoki Telegram ID bo‘yicha (+ qo‘shish / - ayirish)
                   </span>
                 </div>
@@ -1335,7 +1335,7 @@ export function AdminView({
                     onChange={(e) => setQuickHeartQuery(e.target.value)}
                     placeholder="@username yoki Telegram ID"
                     aria-label="Foydalanuvchi username yoki Telegram ID"
-                    className="sm:col-span-2 px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="sm:col-span-2 px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   />
                   <input
                     type="number"
@@ -1344,7 +1344,7 @@ export function AdminView({
                     onChange={(e) => setQuickHeartAmount(e.target.value)}
                     placeholder="+50"
                     aria-label="Yuraklar miqdori"
-                    className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                   />
                   <input
                     type="text"
@@ -1354,7 +1354,7 @@ export function AdminView({
                     onChange={(e) => setQuickHeartReason(e.target.value)}
                     placeholder="Sabab..."
                     aria-label="Yuborish sababi"
-                    className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   />
                 </div>
                 <div className="flex justify-end">
@@ -1372,19 +1372,19 @@ export function AdminView({
               <div className="luxury-card rounded-2xl p-5 flex flex-col justify-between gap-3 text-xs">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <Bot className="w-4 h-4 text-[#E2C58D]" />
-                    <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+                    <Bot className="w-4 h-4 text-[#E6C785]" />
+                    <h3 className="font-display text-xl font-bold text-[#E6C785]">
                       Bot va Yangiliklar
                     </h3>
                   </div>
-                  <p className="text-[#9A9F96] leading-relaxed">
+                  <p className="text-[#9299A6] leading-relaxed">
                     Bot tugmalari, yangiliklar kanali havolasi, admin Telegram IDlari va barcha foydalanuvchilarga xabar yuborishni boshqaring.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => selectSection('bot')}
-                  className="px-4 py-2 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 font-semibold text-center"
+                  className="px-4 py-2 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 font-semibold text-center"
                 >
                   Bot boshqaruvini ochish →
                 </button>
@@ -1394,26 +1394,26 @@ export function AdminView({
             <section className="grid grid-cols-1 xl:grid-cols-2 gap-5">
               <div className="luxury-card rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl font-bold text-[#E2C58D]">Faol xonalar</h3>
+                  <h3 className="font-display text-xl font-bold text-[#E6C785]">Faol xonalar</h3>
                   <button
                     type="button"
                     onClick={() => selectSection('rooms')}
-                    className="text-[11px] text-[#C7A66A] hover:underline"
+                    className="text-[11px] text-[#D5AF65] hover:underline"
                   >
                     Barchasi
                   </button>
                 </div>
                 {dashboard.activeRooms.length === 0 ? (
-                  <p className="text-xs text-[#9A9F96] py-4">Hozircha faol xona yo‘q.</p>
+                  <p className="text-xs text-[#9299A6] py-4">Hozircha faol xona yo‘q.</p>
                 ) : (
-                  <div className="divide-y divide-[#C7A66A]/10">
+                  <div className="divide-y divide-[#D5AF65]/10">
                     {dashboard.activeRooms.slice(0, 6).map((r) => (
                       <div key={r.id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#E9E0CE] truncate">
+                          <p className="font-semibold text-[#F3F4F6] truncate">
                             {r.name} {r.roomType === 'private' ? '(Shaxsiy)' : '(Random)'}
                           </p>
-                          <p className="text-[11px] text-[#9A9F96]">
+                          <p className="text-[11px] text-[#9299A6]">
                             {r.playerCount}/{r.maxPlayers} o‘yinchi · {phaseLabel(r.phase)}
                           </p>
                         </div>
@@ -1421,7 +1421,7 @@ export function AdminView({
                           <button
                             type="button"
                             onClick={() => onSpectateRoom(r.id)}
-                            className="px-2.5 py-1 rounded border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 text-[11px] shrink-0"
+                            className="px-2.5 py-1 rounded border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 text-[11px] shrink-0"
                           >
                             Kuzatish
                           </button>
@@ -1434,26 +1434,26 @@ export function AdminView({
 
               <div className="luxury-card rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl font-bold text-[#E2C58D]">So‘nggi admin amallari</h3>
+                  <h3 className="font-display text-xl font-bold text-[#E6C785]">So‘nggi admin amallari</h3>
                   <button
                     type="button"
                     onClick={() => selectSection('logs')}
-                    className="text-[11px] text-[#C7A66A] hover:underline"
+                    className="text-[11px] text-[#D5AF65] hover:underline"
                   >
                     Jurnal
                   </button>
                 </div>
                 {dashboard.recentAuditLogs.length === 0 ? (
-                  <p className="text-xs text-[#9A9F96] py-4">Hali audit yozuvlari yo‘q.</p>
+                  <p className="text-xs text-[#9299A6] py-4">Hali audit yozuvlari yo‘q.</p>
                 ) : (
-                  <div className="divide-y divide-[#C7A66A]/10">
+                  <div className="divide-y divide-[#D5AF65]/10">
                     {dashboard.recentAuditLogs.slice(0, 6).map((log) => (
                       <div key={log.id} className="py-2 text-xs space-y-0.5">
-                        <p className="text-[#E2C58D] font-semibold">
+                        <p className="text-[#E6C785] font-semibold">
                           {log.adminUsername} · {log.action}
                         </p>
-                        <p className="text-[#E9E0CE]/85">{log.details}</p>
-                        <p className="text-[10px] font-mono-num text-[#9A9F96]">
+                        <p className="text-[#F3F4F6]/85">{log.details}</p>
+                        <p className="text-[10px] font-mono-num text-[#9299A6]">
                           {new Date(log.createdAt).toLocaleString('uz-UZ')}
                         </p>
                       </div>
@@ -1492,7 +1492,7 @@ export function AdminView({
           <div className="space-y-4">
             <div className="luxury-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#9A9F96] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#9299A6] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={userSearch}
@@ -1505,7 +1505,7 @@ export function AdminView({
                       ? 'Username, ism, email yoki Telegram ID...'
                       : 'Username, ism yoki email...'
                   }
-                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-xs text-[#E9E0CE] focus:outline-none focus:border-[#E2C58D]"
+                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-xs text-[#F3F4F6] focus:outline-none focus:border-[#E6C785]"
                 />
               </div>
               <select
@@ -1514,7 +1514,7 @@ export function AdminView({
                   setUserStatus(e.target.value as typeof userStatus);
                   setUserPage(1);
                 }}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-xs text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-xs text-[#F3F4F6]"
               >
                 <option value="all">Barchasi ({usersData.total})</option>
                 <option value="active">Faol</option>
@@ -1534,11 +1534,11 @@ export function AdminView({
 
             <div className="luxury-card rounded-2xl p-4 overflow-x-auto">
               {usersData.items.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-8 text-center">Foydalanuvchi topilmadi.</p>
+                <p className="text-xs text-[#9299A6] py-8 text-center">Foydalanuvchi topilmadi.</p>
               ) : (
                 <table className="w-full text-left text-xs min-w-[760px]">
                   <thead>
-                    <tr className="border-b border-[#C7A66A]/20 text-[#C7A66A]">
+                    <tr className="border-b border-[#D5AF65]/20 text-[#D5AF65]">
                       <th className="py-2.5 pr-4">O‘yinchi</th>
                       {usersData.canViewTelegramPii && (
                         <th className="py-2.5 pr-4">Telegram ID</th>
@@ -1549,7 +1549,7 @@ export function AdminView({
                       <th className="py-2.5">Amallar</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#C7A66A]/10">
+                  <tbody className="divide-y divide-[#D5AF65]/10">
                     {usersData.items.map((u) => {
                       const isMuted = Boolean(u.mutedUntil && u.mutedUntil > Date.now());
                       return (
@@ -1563,11 +1563,11 @@ export function AdminView({
                                 size="sm"
                               />
                               <div className="min-w-0">
-                                <p className="font-semibold text-[#E9E0CE] truncate">
+                                <p className="font-semibold text-[#F3F4F6] truncate">
                                   {u.displayName}{' '}
-                                  <span className="text-[#9A9F96] font-normal">@{u.username}</span>
+                                  <span className="text-[#9299A6] font-normal">@{u.username}</span>
                                 </p>
-                                <p className="text-[10px] text-[#9A9F96] truncate">
+                                <p className="text-[10px] text-[#9299A6] truncate">
                                   {u.role === 'admin' ? 'Admin · ' : ''}
                                   {u.email || 'Email yo‘q'}
                                 </p>
@@ -1575,12 +1575,12 @@ export function AdminView({
                             </div>
                           </td>
                           {usersData.canViewTelegramPii && (
-                            <td className="py-3 pr-4 font-mono-num text-[11px] text-[#9A9F96]">
+                            <td className="py-3 pr-4 font-mono-num text-[11px] text-[#9299A6]">
                               {u.telegramId ? (
                                 <div>
-                                  <p className="text-[#E9E0CE]">{u.telegramId}</p>
+                                  <p className="text-[#F3F4F6]">{u.telegramId}</p>
                                   {u.telegramUsername && (
-                                    <p className="text-[10px] text-[#C7A66A]">@{u.telegramUsername}</p>
+                                    <p className="text-[10px] text-[#D5AF65]">@{u.telegramUsername}</p>
                                   )}
                                 </div>
                               ) : (
@@ -1588,8 +1588,8 @@ export function AdminView({
                               )}
                             </td>
                           )}
-                          <td className="py-3 pr-4 font-mono-num text-[#E2C58D]">{u.hearts} 🚬</td>
-                          <td className="py-3 pr-4 font-mono-num text-[11px] text-[#9A9F96]">
+                          <td className="py-3 pr-4 font-mono-num text-[#E6C785]">{u.hearts} 🚬</td>
+                          <td className="py-3 pr-4 font-mono-num text-[11px] text-[#9299A6]">
                             {u.wins} / {u.gamesPlayed}
                           </td>
                           <td className="py-3 pr-4 text-[11px]">
@@ -1617,7 +1617,7 @@ export function AdminView({
                                   setEditUserTgId(u.telegramId ?? '');
                                 }}
                                 aria-label={`Tahrirlash: ${u.username}`}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15"
                               >
                                 <Pencil className="w-3 h-3" />
                                 Tahrirlash
@@ -1630,7 +1630,7 @@ export function AdminView({
                                   setHeartsAmount('50');
                                   setHeartsReason('');
                                 }}
-                                className="px-2 py-1 rounded border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                                className="px-2 py-1 rounded border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15"
                               >
                                 Yuraklar
                               </button>
@@ -1661,7 +1661,7 @@ export function AdminView({
                                 type="button"
                                 disabled={busyId === u.id}
                                 onClick={() => handleIssueResetCode(u.id)}
-                                className="px-2 py-1 rounded border border-[#1D6B4C]/70 text-[#6EE7B7] hover:bg-[#1D6B4C]/25"
+                                className="px-2 py-1 rounded border border-[#2B3B5C]/70 text-[#6EE7B7] hover:bg-[#2B3B5C]/25"
                               >
                                 Kod
                               </button>
@@ -1683,7 +1683,7 @@ export function AdminView({
                                     setBanDuration('0');
                                     setBanReason('');
                                   }}
-                                  className="px-2 py-1 rounded border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35"
+                                  className="px-2 py-1 rounded border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35"
                                 >
                                   Bloklash
                                 </button>
@@ -1693,7 +1693,7 @@ export function AdminView({
                                 disabled={busyId === u.id}
                                 onClick={() => setDeleteUserTarget(u)}
                                 aria-label={`O‘chirish: ${u.username}`}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
@@ -1708,7 +1708,7 @@ export function AdminView({
             </div>
 
             {usersData.totalPages > 1 && (
-              <div className="flex items-center justify-between text-xs text-[#9A9F96]">
+              <div className="flex items-center justify-between text-xs text-[#9299A6]">
                 <span>
                   Sahifa {usersData.page} / {usersData.totalPages} (jami {usersData.total})
                 </span>
@@ -1717,7 +1717,7 @@ export function AdminView({
                     type="button"
                     disabled={usersData.page <= 1}
                     onClick={() => setUserPage((p) => Math.max(1, p - 1))}
-                    className="p-1.5 rounded-lg border border-[#C7A66A]/30 disabled:opacity-40"
+                    className="p-1.5 rounded-lg border border-[#D5AF65]/30 disabled:opacity-40"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1725,7 +1725,7 @@ export function AdminView({
                     type="button"
                     disabled={usersData.page >= usersData.totalPages}
                     onClick={() => setUserPage((p) => p + 1)}
-                    className="p-1.5 rounded-lg border border-[#C7A66A]/30 disabled:opacity-40"
+                    className="p-1.5 rounded-lg border border-[#D5AF65]/30 disabled:opacity-40"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1739,21 +1739,21 @@ export function AdminView({
         {section === 'games' && (
           <section className="luxury-card rounded-2xl p-5 space-y-3">
             {games.length === 0 ? (
-              <p className="text-xs text-[#9A9F96] py-8 text-center">
+              <p className="text-xs text-[#9299A6] py-8 text-center">
                 Hozirda davom etayotgan faol o‘yinlar yo‘q.
               </p>
             ) : (
-              <div className="divide-y divide-[#C7A66A]/10">
+              <div className="divide-y divide-[#D5AF65]/10">
                 {games.map((g) => (
                   <div key={g.roomId} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="space-y-0.5">
-                      <p className="font-semibold text-[#E9E0CE]">
+                      <p className="font-semibold text-[#F3F4F6]">
                         {g.roomName} · {g.round}-raund ({phaseLabel(g.phase)})
                         {g.code ? ` · Kod: ${g.code}` : ''}
                       </p>
-                      <p className="text-[11px] text-[#9A9F96]">
+                      <p className="text-[11px] text-[#9299A6]">
                         {g.playerCount}/{g.maxPlayers} o‘yinchi · {g.spectatorCount} tomoshabin ·{' '}
-                        <span className={g.nightFastFinishing ? 'text-[#E2C58D] font-semibold' : ''}>
+                        <span className={g.nightFastFinishing ? 'text-[#E6C785] font-semibold' : ''}>
                           {g.status}
                         </span>
                       </p>
@@ -1763,7 +1763,7 @@ export function AdminView({
                         <button
                           type="button"
                           onClick={() => onSpectateRoom(g.roomId)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15 font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15 font-semibold"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           Kuzatish
@@ -1773,7 +1773,7 @@ export function AdminView({
                         type="button"
                         disabled={busyId === g.roomId}
                         onClick={() => handleCloseRoom(g.roomId)}
-                        className="px-3 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35"
+                        className="px-3 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35"
                       >
                         Yopish
                       </button>
@@ -1792,7 +1792,7 @@ export function AdminView({
               onSubmit={handleCreateRoom}
               className="luxury-card rounded-2xl p-4 sm:p-5 space-y-3 text-xs"
             >
-              <h3 className="font-display text-lg font-bold text-[#E2C58D]">
+              <h3 className="font-display text-lg font-bold text-[#E6C785]">
                 Yangi xona ochish
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
@@ -1804,7 +1804,7 @@ export function AdminView({
                   value={newRoomName}
                   onChange={(e) => setNewRoomName(e.target.value)}
                   placeholder="Xona nomi (masalan: Turnir stoli)"
-                  className="sm:col-span-2 px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="sm:col-span-2 px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 />
                 <input
                   type="number"
@@ -1813,24 +1813,24 @@ export function AdminView({
                   value={newRoomMaxPlayers}
                   onChange={(e) => setNewRoomMaxPlayers(e.target.value)}
                   aria-label="Maksimal o‘yinchilar soni"
-                  className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
                 <select
                   value={newRoomType}
                   onChange={(e) => setNewRoomType(e.target.value === 'private' ? 'private' : 'random')}
-                  className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 >
                   <option value="random">Ommaviy (Random)</option>
                   <option value="private">Shaxsiy (Private)</option>
                 </select>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+                <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={newRoomPermanent}
                     onChange={(e) => setNewRoomPermanent(e.target.checked)}
-                    className="accent-[#C7A66A]"
+                    className="accent-[#D5AF65]"
                   />
                   Doimiy zal (o‘yin tugasa ham saqlansin)
                 </label>
@@ -1847,17 +1847,17 @@ export function AdminView({
 
             <section className="luxury-card rounded-2xl p-5 space-y-3">
               {rooms.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-8 text-center">Faol xonalar yo‘q.</p>
+                <p className="text-xs text-[#9299A6] py-8 text-center">Faol xonalar yo‘q.</p>
               ) : (
-                <div className="divide-y divide-[#C7A66A]/10">
+                <div className="divide-y divide-[#D5AF65]/10">
                   {rooms.map((r) => (
                     <div key={r.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                       <div className="space-y-0.5">
-                        <p className="font-semibold text-[#E9E0CE]">
+                        <p className="font-semibold text-[#F3F4F6]">
                           {r.name} · {r.roomType === 'private' ? 'Shaxsiy' : 'Random'}
                           {r.code ? ` · Kod: ${r.code}` : ''}
                         </p>
-                        <p className="text-[11px] text-[#9A9F96]">
+                        <p className="text-[11px] text-[#9299A6]">
                           {r.playerCount}/{r.maxPlayers} o‘yinchi · {r.spectatorCount} tomoshabin ·{' '}
                           Bosqich: {phaseLabel(r.phase)} · Egasi: {r.hostUsername}
                         </p>
@@ -1871,7 +1871,7 @@ export function AdminView({
                             setEditRoomMaxPlayers(String(r.maxPlayers));
                             setEditRoomPrivate(r.roomType === 'private');
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           Tahrirlash
@@ -1880,7 +1880,7 @@ export function AdminView({
                           <button
                             type="button"
                             onClick={() => onSpectateRoom(r.id)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#C7A66A]/45 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#D5AF65]/45 text-[#E6C785] hover:bg-[#D5AF65]/15"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             Kuzatish
@@ -1890,7 +1890,7 @@ export function AdminView({
                           type="button"
                           disabled={busyId === r.id}
                           onClick={() => handleCloseRoom(r.id)}
-                          className="px-3 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35"
+                          className="px-3 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35"
                         >
                           Yopish / Tozalash
                         </button>
@@ -1908,7 +1908,7 @@ export function AdminView({
           <div className="space-y-4">
             <div className="luxury-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#9A9F96] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#9299A6] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={txSearch}
@@ -1917,7 +1917,7 @@ export function AdminView({
                     setTxPage(1);
                   }}
                   placeholder="Foydalanuvchi yoki sabab bo‘yicha qidirish..."
-                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-xs text-[#E9E0CE]"
+                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-xs text-[#F3F4F6]"
                 />
               </div>
               <select
@@ -1926,7 +1926,7 @@ export function AdminView({
                   setTxType(e.target.value as typeof txType);
                   setTxPage(1);
                 }}
-                className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-xs text-[#E9E0CE]"
+                className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-xs text-[#F3F4F6]"
               >
                 <option value="all">Barchasi ({txData.total})</option>
                 <option value="in">Kirim (+)</option>
@@ -1936,37 +1936,37 @@ export function AdminView({
 
             <div className="luxury-card rounded-2xl p-4 overflow-x-auto">
               {txData.items.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-8 text-center">Tranzaksiyalar topilmadi.</p>
+                <p className="text-xs text-[#9299A6] py-8 text-center">Tranzaksiyalar topilmadi.</p>
               ) : (
                 <table className="w-full text-left text-xs min-w-[600px]">
                   <thead>
-                    <tr className="border-b border-[#C7A66A]/20 text-[#C7A66A]">
+                    <tr className="border-b border-[#D5AF65]/20 text-[#D5AF65]">
                       <th className="py-2.5 pr-4">O‘yinchi</th>
                       <th className="py-2.5 pr-4">Sabab</th>
                       <th className="py-2.5 pr-4">Miqdor</th>
                       <th className="py-2.5">Vaqt</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#C7A66A]/10">
+                  <tbody className="divide-y divide-[#D5AF65]/10">
                     {txData.items.map((tx) => (
                       <tr key={tx.id}>
-                        <td className="py-2.5 pr-4 font-semibold text-[#E9E0CE]">
+                        <td className="py-2.5 pr-4 font-semibold text-[#F3F4F6]">
                           {tx.displayName}{' '}
-                          <span className="text-[#9A9F96] font-normal">@{tx.username}</span>
+                          <span className="text-[#9299A6] font-normal">@{tx.username}</span>
                         </td>
-                        <td className="py-2.5 pr-4 text-[#E9E0CE]/85">{tx.reason}</td>
+                        <td className="py-2.5 pr-4 text-[#F3F4F6]/85">{tx.reason}</td>
                         <td
                           className={`py-2.5 pr-4 font-mono-num font-bold ${
                             tx.amount > 0
                               ? 'text-emerald-300'
                               : tx.amount < 0
                                 ? 'text-[#FCA5A5]'
-                                : 'text-[#9A9F96]'
+                                : 'text-[#9299A6]'
                           }`}
                         >
                           {tx.amount > 0 ? `+${tx.amount}` : tx.amount} 🚬
                         </td>
-                        <td className="py-2.5 font-mono-num text-[11px] text-[#9A9F96]">
+                        <td className="py-2.5 font-mono-num text-[11px] text-[#9299A6]">
                           {new Date(tx.createdAt).toLocaleString('uz-UZ')}
                         </td>
                       </tr>
@@ -1977,7 +1977,7 @@ export function AdminView({
             </div>
 
             {txData.totalPages > 1 && (
-              <div className="flex items-center justify-between text-xs text-[#9A9F96]">
+              <div className="flex items-center justify-between text-xs text-[#9299A6]">
                 <span>
                   Sahifa {txData.page} / {txData.totalPages}
                 </span>
@@ -1986,7 +1986,7 @@ export function AdminView({
                     type="button"
                     disabled={txData.page <= 1}
                     onClick={() => setTxPage((p) => Math.max(1, p - 1))}
-                    className="p-1.5 rounded-lg border border-[#C7A66A]/30 disabled:opacity-40"
+                    className="p-1.5 rounded-lg border border-[#D5AF65]/30 disabled:opacity-40"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1994,7 +1994,7 @@ export function AdminView({
                     type="button"
                     disabled={txData.page >= txData.totalPages}
                     onClick={() => setTxPage((p) => p + 1)}
-                    className="p-1.5 rounded-lg border border-[#C7A66A]/30 disabled:opacity-40"
+                    className="p-1.5 rounded-lg border border-[#D5AF65]/30 disabled:opacity-40"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -2008,22 +2008,22 @@ export function AdminView({
         {section === 'reports' && (
           <section className="luxury-card rounded-2xl p-5 space-y-3">
             {reports.length === 0 ? (
-              <p className="text-xs text-[#9A9F96] py-8 text-center">Shikoyatlar kelib tushmagan.</p>
+              <p className="text-xs text-[#9299A6] py-8 text-center">Shikoyatlar kelib tushmagan.</p>
             ) : (
               reports.map((rep) => (
                 <div
                   key={rep.id}
-                  className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E] p-4 flex flex-wrap items-start justify-between gap-3 text-xs"
+                  className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10] p-4 flex flex-wrap items-start justify-between gap-3 text-xs"
                 >
                   <div className="space-y-1 min-w-0">
-                    <p className="font-semibold text-[#E2C58D]">
+                    <p className="font-semibold text-[#E6C785]">
                       {rep.reporterUsername} → {rep.targetUsername} · {rep.reason}
                     </p>
-                    {rep.details && <p className="text-[#E9E0CE]/85">{rep.details}</p>}
+                    {rep.details && <p className="text-[#F3F4F6]/85">{rep.details}</p>}
                     {rep.adminNote && (
                       <p className="text-[11px] text-emerald-300">Admin javobi: {rep.adminNote}</p>
                     )}
-                    <p className="text-[10px] font-mono-num text-[#9A9F96]">
+                    <p className="text-[10px] font-mono-num text-[#9299A6]">
                       Holat: {rep.status} · {new Date(rep.createdAt).toLocaleString('uz-UZ')}
                     </p>
                   </div>
@@ -2037,7 +2037,7 @@ export function AdminView({
                             setReportStatusChoice('resolved');
                             setReportNote('');
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-[#1D6B4C] text-[#E9E0CE] font-semibold"
+                          className="px-3 py-1.5 rounded-lg bg-[#2B3B5C] text-[#F3F4F6] font-semibold"
                         >
                           Hal qilish
                         </button>
@@ -2048,7 +2048,7 @@ export function AdminView({
                             setReportStatusChoice('dismissed');
                             setReportNote('');
                           }}
-                          className="px-3 py-1.5 rounded-lg border border-[#C7A66A]/35 text-[#9A9F96]"
+                          className="px-3 py-1.5 rounded-lg border border-[#D5AF65]/35 text-[#9299A6]"
                         >
                           Rad etish
                         </button>
@@ -2059,7 +2059,7 @@ export function AdminView({
                       disabled={busyId === `rep-del-${rep.id}`}
                       onClick={() => void handleDeleteReport(rep.id)}
                       aria-label={`Shikoyatni o‘chirish: ${rep.targetUsername}`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35 disabled:opacity-50"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       O‘chirish
@@ -2080,19 +2080,19 @@ export function AdminView({
                 Bloklanganlar ({moderation.banned.length})
               </h3>
               {moderation.banned.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-4">Faol bloklar yo‘q.</p>
+                <p className="text-xs text-[#9299A6] py-4">Faol bloklar yo‘q.</p>
               ) : (
-                <div className="divide-y divide-[#C7A66A]/10">
+                <div className="divide-y divide-[#D5AF65]/10">
                   {moderation.banned.map((u) => (
                     <div key={u.id} className="py-3 flex items-center justify-between gap-3 text-xs">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#E9E0CE] truncate">
+                        <p className="font-semibold text-[#F3F4F6] truncate">
                           {u.displayName} (@{u.username})
                         </p>
                         <p className="text-[11px] text-[#FCA5A5]">
                           {u.banReason || 'Sabab ko‘rsatilmagan'}
                         </p>
-                        <p className="text-[10px] font-mono-num text-[#9A9F96]">
+                        <p className="text-[10px] font-mono-num text-[#9299A6]">
                           {u.bannedUntil
                             ? `${new Date(u.bannedUntil).toLocaleString('uz-UZ')} gacha`
                             : 'Doimiy blok'}
@@ -2118,19 +2118,19 @@ export function AdminView({
                 Mute faol ({moderation.muted.length})
               </h3>
               {moderation.muted.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-4">Faol mute cheklovlari yo‘q.</p>
+                <p className="text-xs text-[#9299A6] py-4">Faol mute cheklovlari yo‘q.</p>
               ) : (
-                <div className="divide-y divide-[#C7A66A]/10">
+                <div className="divide-y divide-[#D5AF65]/10">
                   {moderation.muted.map((u) => (
                     <div key={u.id} className="py-3 flex items-center justify-between gap-3 text-xs">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#E9E0CE] truncate">
+                        <p className="font-semibold text-[#F3F4F6] truncate">
                           {u.displayName} (@{u.username})
                         </p>
                         <p className="text-[11px] text-amber-200">
                           {u.muteReason || 'Suhbat qoidabuzarligi'}
                         </p>
-                        <p className="text-[10px] font-mono-num text-[#9A9F96]">
+                        <p className="text-[10px] font-mono-num text-[#9299A6]">
                           {u.mutedUntil
                             ? `${new Date(u.mutedUntil).toLocaleString('uz-UZ')} gacha`
                             : ''}
@@ -2156,25 +2156,25 @@ export function AdminView({
         {section === 'logs' && (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <section className="luxury-card rounded-2xl p-5 space-y-3">
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">
                 O‘yinlar tarixi ({logs.matches.total})
               </h3>
               {logs.matches.items.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-4">Hali yakunlangan partiyalar yo‘q.</p>
+                <p className="text-xs text-[#9299A6] py-4">Hali yakunlangan partiyalar yo‘q.</p>
               ) : (
-                <div className="divide-y divide-[#C7A66A]/10">
+                <div className="divide-y divide-[#D5AF65]/10">
                   {logs.matches.items.map((m) => (
                     <div key={m.id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#E9E0CE] truncate">
+                        <p className="font-semibold text-[#F3F4F6] truncate">
                           {m.roomName} ({m.playerCount} kishi)
                         </p>
-                        <p className="text-[10px] font-mono-num text-[#9A9F96]">
+                        <p className="text-[10px] font-mono-num text-[#9299A6]">
                           {new Date(m.endedAt).toLocaleString('uz-UZ')}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="font-mono-num text-[#E2C58D]">
+                        <span className="font-mono-num text-[#E6C785]">
                           {m.winnerTeam.toUpperCase()}
                         </span>
                         <button
@@ -2182,7 +2182,7 @@ export function AdminView({
                           disabled={busyId === `match-del-${m.id}`}
                           onClick={() => void handleDeleteMatchLog(m.id)}
                           aria-label={`Tarixdan o‘chirish: ${m.roomName}`}
-                          className="p-1.5 rounded border border-[#B93838]/45 text-[#FCA5A5] hover:bg-[#8C2424]/35 disabled:opacity-50"
+                          className="p-1.5 rounded border border-[#B93838]/45 text-[#FCA5A5] hover:bg-[#B52B35]/35 disabled:opacity-50"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -2197,18 +2197,18 @@ export function AdminView({
                     type="button"
                     disabled={logs.matches.page <= 1}
                     onClick={() => setLogsPage((p) => Math.max(1, p - 1))}
-                    className="p-1 rounded border border-[#C7A66A]/30 disabled:opacity-40"
+                    className="p-1 rounded border border-[#D5AF65]/30 disabled:opacity-40"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-[11px] font-mono-num text-[#9A9F96]">
+                  <span className="text-[11px] font-mono-num text-[#9299A6]">
                     {logs.matches.page}/{logs.matches.totalPages}
                   </span>
                   <button
                     type="button"
                     disabled={logs.matches.page >= logs.matches.totalPages}
                     onClick={() => setLogsPage((p) => p + 1)}
-                    className="p-1 rounded border border-[#C7A66A]/30 disabled:opacity-40"
+                    className="p-1 rounded border border-[#D5AF65]/30 disabled:opacity-40"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -2217,18 +2217,18 @@ export function AdminView({
             </section>
 
             <section className="luxury-card rounded-2xl p-5 space-y-3">
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">Admin audit jurnali</h3>
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">Admin audit jurnali</h3>
               {logs.auditLogs.length === 0 ? (
-                <p className="text-xs text-[#9A9F96] py-4">Audit yozuvlari yo‘q.</p>
+                <p className="text-xs text-[#9299A6] py-4">Audit yozuvlari yo‘q.</p>
               ) : (
-                <div className="divide-y divide-[#C7A66A]/10 max-h-[520px] overflow-y-auto noir-scrollbar pr-1">
+                <div className="divide-y divide-[#D5AF65]/10 max-h-[520px] overflow-y-auto noir-scrollbar pr-1">
                   {logs.auditLogs.map((log) => (
                     <div key={log.id} className="py-2.5 text-xs space-y-0.5">
-                      <p className="text-[#E2C58D] font-semibold">
+                      <p className="text-[#E6C785] font-semibold">
                         {log.adminUsername} · {log.action}
                       </p>
-                      <p className="text-[#E9E0CE]/85">{log.details}</p>
-                      <p className="text-[10px] font-mono-num text-[#9A9F96]">
+                      <p className="text-[#F3F4F6]/85">{log.details}</p>
+                      <p className="text-[10px] font-mono-num text-[#9299A6]">
                         {new Date(log.createdAt).toLocaleString('uz-UZ')}
                       </p>
                     </div>
@@ -2244,32 +2244,32 @@ export function AdminView({
           <div className="space-y-5">
             <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+                <h3 className="font-display text-xl font-bold text-[#E6C785]">
                   Balans to‘ldirish so‘rovlari (🚬)
                 </h3>
                 {(shopData.heartOrders ?? []).filter((o) => o.status === 'pending').length > 0 && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8C2424] text-[#F5EBD4]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B52B35] text-[#F5EBD4]">
                     {(shopData.heartOrders ?? []).filter((o) => o.status === 'pending').length} kutilmoqda
                   </span>
                 )}
               </div>
               {(shopData.heartOrders?.length ?? 0) === 0 ? (
-                <p className="text-xs text-[#9A9F96]">Hozircha balans to‘ldirish buyurtmalari yo‘q.</p>
+                <p className="text-xs text-[#9299A6]">Hozircha balans to‘ldirish buyurtmalari yo‘q.</p>
               ) : (
-                <div className="divide-y divide-[#C7A66A]/10 max-h-72 overflow-y-auto noir-scrollbar text-xs">
+                <div className="divide-y divide-[#D5AF65]/10 max-h-72 overflow-y-auto noir-scrollbar text-xs">
                   {shopData.heartOrders!.map((ord) => (
                     <div
                       key={ord.id}
                       className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-0.5 min-w-0">
-                        <p className="text-[#E9E0CE] font-semibold">
+                        <p className="text-[#F3F4F6] font-semibold">
                           @{ord.username || ord.userId} · {ord.packageTitle}{' '}
-                          <span className="font-mono-num text-[#E2C58D]">
+                          <span className="font-mono-num text-[#E6C785]">
                             (+{ord.heartsAmount} 🚬)
                           </span>
                         </p>
-                        <p className="text-[11px] text-[#9A9F96]">
+                        <p className="text-[11px] text-[#9299A6]">
                           {ord.paymentMethod === 'telegram_stars' ? 'Telegram Stars' : 'Admin orqali'} ·{' '}
                           {new Date(ord.createdAt).toLocaleString('uz-UZ')}
                           {ord.note ? ` · Izoh: ${ord.note}` : ''}
@@ -2283,7 +2283,7 @@ export function AdminView({
                               type="button"
                               disabled={busyId === `order-${ord.id}`}
                               onClick={() => handleReviewHeartOrder(ord.id, 'approve')}
-                              className="px-3 py-1.5 rounded-lg bg-[#1D6B4C] hover:bg-[#237E5A] text-[#E9E0CE] font-semibold disabled:opacity-50"
+                              className="px-3 py-1.5 rounded-lg bg-[#2B3B5C] hover:bg-[#237E5A] text-[#F3F4F6] font-semibold disabled:opacity-50"
                             >
                               Tasdiqlash
                             </button>
@@ -2291,7 +2291,7 @@ export function AdminView({
                               type="button"
                               disabled={busyId === `order-${ord.id}`}
                               onClick={() => handleReviewHeartOrder(ord.id, 'reject')}
-                              className="px-3 py-1.5 rounded-lg bg-[#8C2424] hover:bg-[#A62D2D] text-[#E9E0CE] font-semibold disabled:opacity-50"
+                              className="px-3 py-1.5 rounded-lg bg-[#B52B35] hover:bg-[#A62D2D] text-[#F3F4F6] font-semibold disabled:opacity-50"
                             >
                               Rad etish
                             </button>
@@ -2300,8 +2300,8 @@ export function AdminView({
                           <span
                             className={`px-2.5 py-1 rounded text-[11px] font-semibold ${
                               ord.status === 'paid'
-                                ? 'bg-[#1D6B4C]/30 text-emerald-300'
-                                : 'bg-[#8C2424]/30 text-[#FCA5A5]'
+                                ? 'bg-[#2B3B5C]/30 text-emerald-300'
+                                : 'bg-[#B52B35]/30 text-[#FCA5A5]'
                             }`}
                           >
                             {ord.status === 'paid' ? 'To‘langan' : 'Rad etilgan'}
@@ -2315,35 +2315,35 @@ export function AdminView({
             </section>
 
             <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
-              <h3 className="font-display text-2xl font-bold text-[#E2C58D]">Mahsulotlar</h3>
+              <h3 className="font-display text-2xl font-bold text-[#E6C785]">Mahsulotlar</h3>
               <div className="space-y-3">
                 {shopData.products.map((prod) => (
                   <div
                     key={prod.id}
-                    className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/75 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                    className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/75 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-display text-lg font-bold text-[#E2C58D]">
+                        <span className="font-display text-lg font-bold text-[#E6C785]">
                           {prod.name}
                         </span>
-                        <span className="text-[10px] font-mono-num text-[#9A9F96]">
+                        <span className="text-[10px] font-mono-num text-[#9299A6]">
                           ({prod.slug} · {prod.itemType})
                         </span>
                         <span
                           className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
                             prod.isActive
-                              ? 'bg-[#1D6B4C]/40 text-emerald-300'
-                              : 'bg-[#8C2424]/40 text-[#FCA5A5]'
+                              ? 'bg-[#2B3B5C]/40 text-emerald-300'
+                              : 'bg-[#B52B35]/40 text-[#FCA5A5]'
                           }`}
                         >
                           {prod.isActive ? 'Faol' : 'Nofaol'}
                         </span>
                       </div>
-                      <p className="text-xs text-[#9A9F96]">{prod.description}</p>
-                      <p className="text-[11px] font-mono-num text-[#E9E0CE]/80">
+                      <p className="text-xs text-[#9299A6]">{prod.description}</p>
+                      <p className="text-[11px] font-mono-num text-[#F3F4F6]/80">
                         Sotilgan: <strong>{prod.totalSold}</strong> dona · Jami tushum:{' '}
-                        <strong className="text-[#E2C58D]">{prod.totalRevenueHearts} 🚬</strong>
+                        <strong className="text-[#E6C785]">{prod.totalRevenueHearts} 🚬</strong>
                       </p>
                     </div>
 
@@ -2357,7 +2357,7 @@ export function AdminView({
                           setPriceDrafts((prev) => ({ ...prev, [prod.id]: e.target.value }))
                         }
                         aria-label={`${prod.name} narxi`}
-                        className="w-24 px-2.5 py-1.5 rounded-lg bg-[#121A16] border border-[#C7A66A]/35 text-xs font-mono-num text-[#E9E0CE]"
+                        className="w-24 px-2.5 py-1.5 rounded-lg bg-[#101827] border border-[#D5AF65]/35 text-xs font-mono-num text-[#F3F4F6]"
                       />
                       <button
                         type="button"
@@ -2373,7 +2373,7 @@ export function AdminView({
                         onClick={() =>
                           handleUpdateProduct(prod.id, { isActive: !prod.isActive })
                         }
-                        className="px-3 py-1.5 rounded-lg border border-[#C7A66A]/40 text-xs text-[#E2C58D] hover:bg-[#C7A66A]/15 disabled:opacity-50"
+                        className="px-3 py-1.5 rounded-lg border border-[#D5AF65]/40 text-xs text-[#E6C785] hover:bg-[#D5AF65]/15 disabled:opacity-50"
                       >
                         {prod.isActive ? 'Faolsizlantirish' : 'Faollashtirish'}
                       </button>
@@ -2387,7 +2387,7 @@ export function AdminView({
                           setEditProdActive(prod.isActive);
                         }}
                         aria-label={`Mahsulotni tahrirlash: ${prod.name}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/40 text-xs text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/40 text-xs text-[#E6C785] hover:bg-[#D5AF65]/15"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -2396,7 +2396,7 @@ export function AdminView({
                         disabled={busyId === `prod-del-${prod.id}`}
                         onClick={() => void handleDeleteProduct(prod.id)}
                         aria-label={`Mahsulotni o‘chirish: ${prod.name}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-xs text-[#FCA5A5] hover:bg-[#8C2424]/35 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-xs text-[#FCA5A5] hover:bg-[#B52B35]/35 disabled:opacity-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2408,35 +2408,35 @@ export function AdminView({
 
             {/* Yurak to'plamlari CRUD */}
             <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
-              <h3 className="font-display text-2xl font-bold text-[#E2C58D]">
+              <h3 className="font-display text-2xl font-bold text-[#E6C785]">
                 🚬 to‘plamlari (Sotuv paketlari)
               </h3>
               <div className="space-y-2.5">
                 {(shopData.heartPackages ?? []).map((pkg) => (
                   <div
                     key={pkg.id}
-                    className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/75 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                    className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/75 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                   >
                     <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-[#E2C58D]">{pkg.title}</span>
-                        <span className="font-mono-num text-[#E9E0CE]">+{pkg.heartsAmount} 🚬</span>
+                        <span className="font-semibold text-[#E6C785]">{pkg.title}</span>
+                        <span className="font-mono-num text-[#F3F4F6]">+{pkg.heartsAmount} 🚬</span>
                         {pkg.bonusLabel && (
-                          <span className="px-2 py-0.5 rounded bg-[#C7A66A]/20 text-[#E2C58D] text-[10px]">
+                          <span className="px-2 py-0.5 rounded bg-[#D5AF65]/20 text-[#E6C785] text-[10px]">
                             {pkg.bonusLabel}
                           </span>
                         )}
                         <span
                           className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
                             pkg.isActive
-                              ? 'bg-[#1D6B4C]/40 text-emerald-300'
-                              : 'bg-[#8C2424]/40 text-[#FCA5A5]'
+                              ? 'bg-[#2B3B5C]/40 text-emerald-300'
+                              : 'bg-[#B52B35]/40 text-[#FCA5A5]'
                           }`}
                         >
                           {pkg.isActive ? 'Faol' : 'Nofaol'}
                         </span>
                       </div>
-                      <p className="text-[11px] font-mono-num text-[#9A9F96]">
+                      <p className="text-[11px] font-mono-num text-[#9299A6]">
                         {pkg.uzsPrice.toLocaleString('uz-UZ')} so‘m · {pkg.starsPrice} Stars
                       </p>
                     </div>
@@ -2452,7 +2452,7 @@ export function AdminView({
                           setEditPkgBonus(pkg.bonusLabel ?? '');
                           setEditPkgActive(pkg.isActive);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/40 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/40 text-[#E6C785] hover:bg-[#D5AF65]/15"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         Tahrirlash
@@ -2461,7 +2461,7 @@ export function AdminView({
                         type="button"
                         disabled={busyId === `pkg-tog-${pkg.id}`}
                         onClick={() => void handleToggleHeartPackage(pkg)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#C7A66A]/40 text-[#E2C58D] hover:bg-[#C7A66A]/15 disabled:opacity-50"
+                        className="px-2.5 py-1.5 rounded-lg border border-[#D5AF65]/40 text-[#E6C785] hover:bg-[#D5AF65]/15 disabled:opacity-50"
                       >
                         {pkg.isActive ? 'Yashirish' : 'Yoqish'}
                       </button>
@@ -2470,7 +2470,7 @@ export function AdminView({
                         disabled={busyId === `pkg-del-${pkg.id}`}
                         onClick={() => void handleDeleteHeartPackage(pkg.id)}
                         aria-label={`Paketni o‘chirish: ${pkg.title}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#8C2424]/35 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#B93838]/55 text-[#FCA5A5] hover:bg-[#B52B35]/35 disabled:opacity-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2481,9 +2481,9 @@ export function AdminView({
 
               <form
                 onSubmit={handleCreateHeartPackage}
-                className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E] p-4 space-y-3 text-xs"
+                className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10] p-4 space-y-3 text-xs"
               >
-                <p className="font-semibold text-[#E2C58D]">Yangi yurak to‘plami qo‘shish</p>
+                <p className="font-semibold text-[#E6C785]">Yangi yurak to‘plami qo‘shish</p>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                   <input
                     type="text"
@@ -2492,7 +2492,7 @@ export function AdminView({
                     placeholder="Nomi (masalan: VIP 500)"
                     value={newPkgTitle}
                     onChange={(e) => setNewPkgTitle(e.target.value)}
-                    className="col-span-2 sm:col-span-1 px-3 py-2 rounded-lg bg-[#121A16] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="col-span-2 sm:col-span-1 px-3 py-2 rounded-lg bg-[#101827] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   />
                   <input
                     type="number"
@@ -2503,7 +2503,7 @@ export function AdminView({
                     value={newPkgHearts}
                     onChange={(e) => setNewPkgHearts(e.target.value)}
                     aria-label="Yurak miqdori"
-                    className="px-3 py-2 rounded-lg bg-[#121A16] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#101827] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                   />
                   <input
                     type="number"
@@ -2513,7 +2513,7 @@ export function AdminView({
                     value={newPkgUzs}
                     onChange={(e) => setNewPkgUzs(e.target.value)}
                     aria-label="So‘m narxi"
-                    className="px-3 py-2 rounded-lg bg-[#121A16] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#101827] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                   />
                   <input
                     type="number"
@@ -2523,14 +2523,14 @@ export function AdminView({
                     value={newPkgStars}
                     onChange={(e) => setNewPkgStars(e.target.value)}
                     aria-label="Telegram Stars narxi"
-                    className="px-3 py-2 rounded-lg bg-[#121A16] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#101827] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                   />
                   <input
                     type="text"
                     placeholder="Bonus yorliq (ixtiyoriy)"
                     value={newPkgBonus}
                     onChange={(e) => setNewPkgBonus(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#121A16] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#101827] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   />
                 </div>
                 <button
@@ -2547,14 +2547,14 @@ export function AdminView({
             {/* Stol fonlari narxlari */}
             {(shopData.tableThemes?.length ?? 0) > 0 && (
               <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
-                <h3 className="font-display text-2xl font-bold text-[#E2C58D]">
+                <h3 className="font-display text-2xl font-bold text-[#E6C785]">
                   Stol fonlari narxlari
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   {shopData.tableThemes!.map((theme) => (
                     <div
                       key={theme.id}
-                      className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/75 p-3.5 flex items-center justify-between gap-3"
+                      className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/75 p-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
@@ -2565,8 +2565,8 @@ export function AdminView({
                           }}
                         />
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#E2C58D] truncate">{theme.name}</p>
-                          <p className="text-[11px] text-[#9A9F96] truncate">{theme.description}</p>
+                          <p className="font-semibold text-[#E6C785] truncate">{theme.name}</p>
+                          <p className="text-[11px] text-[#9299A6] truncate">{theme.description}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -2579,7 +2579,7 @@ export function AdminView({
                             setThemePriceDrafts((prev) => ({ ...prev, [theme.id]: e.target.value }))
                           }
                           aria-label={`${theme.name} narxi`}
-                          className="w-20 px-2 py-1.5 rounded-lg bg-[#121A16] border border-[#C7A66A]/35 font-mono-num text-[#E9E0CE]"
+                          className="w-20 px-2 py-1.5 rounded-lg bg-[#101827] border border-[#D5AF65]/35 font-mono-num text-[#F3F4F6]"
                         />
                         <button
                           type="button"
@@ -2598,7 +2598,7 @@ export function AdminView({
                             setEditThemePrice(String(theme.priceHearts));
                           }}
                           aria-label={`Stol fonini tahrirlash: ${theme.name}`}
-                          className="p-1.5 rounded-lg border border-[#C7A66A]/40 text-[#E2C58D] hover:bg-[#C7A66A]/15"
+                          className="p-1.5 rounded-lg border border-[#D5AF65]/40 text-[#E6C785] hover:bg-[#D5AF65]/15"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
@@ -2611,7 +2611,7 @@ export function AdminView({
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <form onSubmit={handleCreateProduct} className="luxury-card rounded-2xl p-5 space-y-3 text-xs">
-                <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+                <h3 className="font-display text-xl font-bold text-[#E6C785]">
                   Yangi mahsulot qo‘shish
                 </h3>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -2621,7 +2621,7 @@ export function AdminView({
                     placeholder="slug (masalan: himoya_2)"
                     value={newProdSlug}
                     onChange={(e) => setNewProdSlug(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   />
                   <input
                     type="text"
@@ -2629,7 +2629,7 @@ export function AdminView({
                     placeholder="Nomi"
                     value={newProdName}
                     onChange={(e) => setNewProdName(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   />
                 </div>
                 <textarea
@@ -2637,7 +2637,7 @@ export function AdminView({
                   placeholder="Tavsif..."
                   value={newProdDesc}
                   onChange={(e) => setNewProdDesc(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 />
                 <div className="grid grid-cols-2 gap-2.5">
                   <select
@@ -2650,7 +2650,7 @@ export function AdminView({
                           : 'other'
                       );
                     }}
-                    className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                   >
                     <option value="protection">Himoya (protection)</option>
                     <option value="documents">Hujjatlar (documents)</option>
@@ -2665,7 +2665,7 @@ export function AdminView({
                     placeholder="Narxi (🚬)"
                     value={newProdPrice}
                     onChange={(e) => setNewProdPrice(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                    className="px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                   />
                 </div>
                 <button
@@ -2678,24 +2678,24 @@ export function AdminView({
               </form>
 
               <section className="luxury-card rounded-2xl p-5 space-y-3">
-                <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+                <h3 className="font-display text-xl font-bold text-[#E6C785]">
                   So‘nggi xaridlar
                 </h3>
                 {shopData.recentPurchases.length === 0 ? (
-                  <p className="text-xs text-[#9A9F96]">Hali xaridlar yo‘q.</p>
+                  <p className="text-xs text-[#9299A6]">Hali xaridlar yo‘q.</p>
                 ) : (
-                  <div className="divide-y divide-[#C7A66A]/10 max-h-64 overflow-y-auto noir-scrollbar text-xs">
+                  <div className="divide-y divide-[#D5AF65]/10 max-h-64 overflow-y-auto noir-scrollbar text-xs">
                     {shopData.recentPurchases.map((p) => (
                       <div key={p.id} className="py-2 flex items-center justify-between gap-2">
                         <div>
-                          <p className="text-[#E9E0CE] font-medium">
+                          <p className="text-[#F3F4F6] font-medium">
                             @{p.username} · {p.productName} × {p.quantity}
                           </p>
-                          <p className="text-[10px] text-[#9A9F96]">
+                          <p className="text-[10px] text-[#9299A6]">
                             {new Date(p.createdAt).toLocaleString('uz-UZ')}
                           </p>
                         </div>
-                        <span className="font-mono-num font-semibold text-[#E2C58D]">
+                        <span className="font-mono-num font-semibold text-[#E6C785]">
                           {p.totalPrice} 🚬
                         </span>
                       </div>
@@ -2712,26 +2712,26 @@ export function AdminView({
           <div className="space-y-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div className="luxury-card rounded-2xl p-4">
-                <p className="text-[11px] text-[#9A9F96]">Jami takliflar</p>
-                <p className="font-mono-num text-2xl font-bold text-[#E9E0CE]">
+                <p className="text-[11px] text-[#9299A6]">Jami takliflar</p>
+                <p className="font-mono-num text-2xl font-bold text-[#F3F4F6]">
                   {refData.stats.totalReferrals}
                 </p>
               </div>
               <div className="luxury-card rounded-2xl p-4">
-                <p className="text-[11px] text-[#9A9F96]">Mukofot berilgan</p>
+                <p className="text-[11px] text-[#9299A6]">Mukofot berilgan</p>
                 <p className="font-mono-num text-2xl font-bold text-emerald-300">
                   {refData.stats.grantedReferrals}
                 </p>
               </div>
               <div className="luxury-card rounded-2xl p-4">
-                <p className="text-[11px] text-[#9A9F96]">Shubhali</p>
+                <p className="text-[11px] text-[#9299A6]">Shubhali</p>
                 <p className="font-mono-num text-2xl font-bold text-[#FCA5A5]">
                   {refData.stats.suspiciousReferrals}
                 </p>
               </div>
               <div className="luxury-card rounded-2xl p-4">
-                <p className="text-[11px] text-[#9A9F96]">To‘langan 🚬</p>
-                <p className="font-mono-num text-2xl font-bold text-[#E2C58D]">
+                <p className="text-[11px] text-[#9299A6]">To‘langan 🚬</p>
+                <p className="font-mono-num text-2xl font-bold text-[#E6C785]">
                   {refData.stats.totalRewardsPaid} 🚬
                 </p>
               </div>
@@ -2742,7 +2742,7 @@ export function AdminView({
               className="luxury-card rounded-2xl p-5 flex flex-wrap items-end gap-3 text-xs"
             >
               <div>
-                <label htmlFor="ref-reward-cfg" className="block text-[#E2C58D] mb-1">
+                <label htmlFor="ref-reward-cfg" className="block text-[#E6C785] mb-1">
                   Har bir yangi do‘st uchun mukofot (🚬)
                 </label>
                 <input
@@ -2752,7 +2752,7 @@ export function AdminView({
                   max={1000}
                   value={refRewardInput}
                   onChange={(e) => setRefRewardInput(e.target.value)}
-                  className="w-40 px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/35 font-mono-num text-[#E9E0CE]"
+                  className="w-40 px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/35 font-mono-num text-[#F3F4F6]"
                 />
               </div>
               <button
@@ -2765,16 +2765,16 @@ export function AdminView({
             </form>
 
             <section className="luxury-card rounded-2xl p-5 space-y-3">
-              <h3 className="font-display text-xl font-bold text-[#E2C58D]">
+              <h3 className="font-display text-xl font-bold text-[#E6C785]">
                 Takliflar ro‘yxati
               </h3>
               {refData.items.length === 0 ? (
-                <p className="text-xs text-[#9A9F96]">Hali taklif yozuvlari yo‘q.</p>
+                <p className="text-xs text-[#9299A6]">Hali taklif yozuvlari yo‘q.</p>
               ) : (
                 <div className="overflow-x-auto noir-scrollbar">
                   <table className="w-full text-left text-xs min-w-[540px]">
                     <thead>
-                      <tr className="border-b border-[#C7A66A]/20 text-[#C7A66A]">
+                      <tr className="border-b border-[#D5AF65]/20 text-[#D5AF65]">
                         <th className="py-2 pr-3">Taklif qilgan</th>
                         <th className="py-2 pr-3">Yangi o‘yinchi</th>
                         <th className="py-2 pr-3">Kod</th>
@@ -2782,13 +2782,13 @@ export function AdminView({
                         <th className="py-2">Holat</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#C7A66A]/10">
+                    <tbody className="divide-y divide-[#D5AF65]/10">
                       {refData.items.map((item) => (
                         <tr key={item.id}>
-                          <td className="py-2 pr-3 text-[#E9E0CE]">@{item.referrerUsername}</td>
-                          <td className="py-2 pr-3 text-[#E9E0CE]">@{item.referredUsername}</td>
-                          <td className="py-2 pr-3 font-mono-num text-[#C7A66A]">{item.codeUsed}</td>
-                          <td className="py-2 pr-3 font-mono-num text-[#E2C58D]">
+                          <td className="py-2 pr-3 text-[#F3F4F6]">@{item.referrerUsername}</td>
+                          <td className="py-2 pr-3 text-[#F3F4F6]">@{item.referredUsername}</td>
+                          <td className="py-2 pr-3 font-mono-num text-[#D5AF65]">{item.codeUsed}</td>
+                          <td className="py-2 pr-3 font-mono-num text-[#E6C785]">
                             {item.rewardGranted ? `+${item.rewardHearts} 🚬` : '0 🚬'}
                           </td>
                           <td className="py-2">
@@ -2814,11 +2814,11 @@ export function AdminView({
         {section === 'settings' && settings && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <form onSubmit={handleSaveSettings} className="luxury-card rounded-2xl p-6 space-y-4">
-              <h3 className="font-display text-2xl font-bold text-[#E2C58D]">
+              <h3 className="font-display text-2xl font-bold text-[#E6C785]">
                 Platforma parametrlari
               </h3>
               <div>
-                <label htmlFor="cfg-entry-fee" className="block text-xs text-[#E2C58D] mb-1">
+                <label htmlFor="cfg-entry-fee" className="block text-xs text-[#E6C785] mb-1">
                   O‘yinga kirish narxi (yuraklar)
                 </label>
                 <input
@@ -2828,11 +2828,11 @@ export function AdminView({
                   max={500}
                   value={entryFeeInput}
                   onChange={(e) => setEntryFeeInput(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                  className="w-full px-3.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label htmlFor="cfg-night-sec" className="block text-xs text-[#E2C58D] mb-1">
+                <label htmlFor="cfg-night-sec" className="block text-xs text-[#E6C785] mb-1">
                   Tun bosqichi davomiyligi (soniya)
                 </label>
                 <input
@@ -2842,11 +2842,11 @@ export function AdminView({
                   max={180}
                   value={nightSecInput}
                   onChange={(e) => setNightSecInput(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                  className="w-full px-3.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label htmlFor="cfg-admin-tg" className="block text-xs text-[#E2C58D] mb-1">
+                <label htmlFor="cfg-admin-tg" className="block text-xs text-[#E6C785] mb-1">
                   Admin Telegram username (yurak sotish uchun)
                 </label>
                 <input
@@ -2856,16 +2856,16 @@ export function AdminView({
                   placeholder="@admin_username"
                   value={adminTgInput}
                   onChange={(e) => setAdminTgInput(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/35 text-sm text-[#E9E0CE] placeholder:text-[var(--text-placeholder)]"
+                  className="w-full px-3.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/35 text-sm text-[#F3F4F6] placeholder:text-[var(--text-placeholder)]"
                 />
-                <p className="text-[11px] text-[#9A9F96] mt-1">
+                <p className="text-[11px] text-[#9299A6] mt-1">
                   O‘yinchilar «Admin orqali» yurak sotib olishda tayyor xabar bilan shu manzilga yozadi.
                 </p>
               </div>
-              <div className="text-[11px] text-[#9A9F96] space-y-1 border-t border-[#C7A66A]/15 pt-3">
-                <p>Minimal o‘yinchilar: <span className="text-[#E9E0CE] font-mono-num">{settings.minPlayers}</span></p>
-                <p>Maksimal stol sig‘imi: <span className="text-[#E9E0CE] font-mono-num">{settings.maxPlayersCap}</span></p>
-                <p>Barcha tungi yurishlardan keyingi sanash: <span className="text-[#E2C58D] font-mono-num">{settings.nightFastFinishSec} soniya</span></p>
+              <div className="text-[11px] text-[#9299A6] space-y-1 border-t border-[#D5AF65]/15 pt-3">
+                <p>Minimal o‘yinchilar: <span className="text-[#F3F4F6] font-mono-num">{settings.minPlayers}</span></p>
+                <p>Maksimal stol sig‘imi: <span className="text-[#F3F4F6] font-mono-num">{settings.maxPlayersCap}</span></p>
+                <p>Barcha tungi yurishlardan keyingi sanash: <span className="text-[#E6C785] font-mono-num">{settings.nightFastFinishSec} soniya</span></p>
               </div>
               <button
                 type="submit"
@@ -2883,10 +2883,10 @@ export function AdminView({
                     <Snowflake className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-display text-2xl font-bold text-[#E2C58D] leading-tight">
+                    <h3 className="font-display text-2xl font-bold text-[#E6C785] leading-tight">
                       Qishki rejim
                     </h3>
-                    <p className="text-xs text-[#9A9F96]">
+                    <p className="text-xs text-[#9299A6]">
                       Barcha foydalanuvchilar uchun sahifani yangilamasdan real vaqtda qo‘llanadi.
                     </p>
                   </div>
@@ -2900,18 +2900,18 @@ export function AdminView({
                   className={`px-4 py-2 rounded-lg text-xs font-bold border transition-all disabled:opacity-50 ${
                     winterTheme.enabled
                       ? 'bg-sky-500/25 border-sky-300/70 text-sky-100 shadow-[0_0_16px_rgba(56,189,248,0.28)]'
-                      : 'bg-[#0B100E] border-[#C7A66A]/35 text-[#9A9F96] hover:text-[#E9E0CE]'
+                      : 'bg-[#090B10] border-[#D5AF65]/35 text-[#9299A6] hover:text-[#F3F4F6]'
                   }`}
                 >
                   {winterTheme.enabled ? 'YOQILGAN (ON)' : 'O‘CHIRILGAN (OFF)'}
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#C7A66A]/15">
-                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#0B100E]/55 border border-[#C7A66A]/20 px-4 py-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#D5AF65]/15">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#090B10]/55 border border-[#D5AF65]/20 px-4 py-3">
                   <div>
-                    <p className="text-sm font-semibold text-[#E9E0CE]">Qor yog‘ishi</p>
-                    <p className="text-[11px] text-[#9A9F96]">
+                    <p className="text-sm font-semibold text-[#F3F4F6]">Qor yog‘ishi</p>
+                    <p className="text-[11px] text-[#9299A6]">
                       Tunda kuchayadi, kunduzi sekinlashadi
                     </p>
                   </div>
@@ -2926,15 +2926,15 @@ export function AdminView({
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all disabled:opacity-50 ${
                       winterTheme.snowEnabled
                         ? 'bg-sky-500/25 border-sky-300/60 text-sky-100'
-                        : 'bg-[#121A16] border-[#C7A66A]/30 text-[#9A9F96]'
+                        : 'bg-[#101827] border-[#D5AF65]/30 text-[#9299A6]'
                     }`}
                   >
                     {winterTheme.snowEnabled ? 'ON' : 'OFF'}
                   </button>
                 </div>
 
-                <div className="rounded-xl bg-[#0B100E]/55 border border-[#C7A66A]/20 px-4 py-3 space-y-2">
-                  <p className="text-sm font-semibold text-[#E9E0CE]">Qor miqdori</p>
+                <div className="rounded-xl bg-[#090B10]/55 border border-[#D5AF65]/20 px-4 py-3 space-y-2">
+                  <p className="text-sm font-semibold text-[#F3F4F6]">Qor miqdori</p>
                   <div className="grid grid-cols-3 gap-2">
                     {(
                       [
@@ -2955,7 +2955,7 @@ export function AdminView({
                           className={`py-1.5 rounded-lg text-xs font-semibold border transition-all disabled:opacity-50 ${
                             active
                               ? 'bg-sky-500/30 border-sky-300/75 text-white'
-                              : 'bg-[#121A16] border-[#C7A66A]/25 text-[#9A9F96] hover:text-[#E9E0CE]'
+                              : 'bg-[#101827] border-[#D5AF65]/25 text-[#9299A6] hover:text-[#F3F4F6]'
                           }`}
                         >
                           {opt.label}
@@ -2968,28 +2968,28 @@ export function AdminView({
             </section>
 
             <section className="luxury-card rounded-2xl p-6 space-y-4">
-              <h3 className="font-display text-2xl font-bold text-[#E2C58D]">
+              <h3 className="font-display text-2xl font-bold text-[#E6C785]">
                 Telegram Bot holati
               </h3>
               <div className="space-y-2.5 text-xs">
-                <div className="flex items-center justify-between py-2 border-b border-[#C7A66A]/10">
-                  <span className="text-[#9A9F96]">Token ulanganligi</span>
+                <div className="flex items-center justify-between py-2 border-b border-[#D5AF65]/10">
+                  <span className="text-[#9299A6]">Token ulanganligi</span>
                   <span className={settings.telegramBotConfigured ? 'text-emerald-300 font-semibold' : 'text-[#FCA5A5]'}>
                     {settings.telegramBotConfigured ? 'Sozlangan' : 'Sozlanmagan'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#C7A66A]/10">
-                  <span className="text-[#9A9F96]">Ishlash rejimi</span>
-                  <span className="font-mono-num text-[#E2C58D]">{settings.telegramBotMode}</span>
+                <div className="flex items-center justify-between py-2 border-b border-[#D5AF65]/10">
+                  <span className="text-[#9299A6]">Ishlash rejimi</span>
+                  <span className="font-mono-num text-[#E6C785]">{settings.telegramBotMode}</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#C7A66A]/10">
-                  <span className="text-[#9A9F96]">Bot username</span>
-                  <span className="font-mono-num text-[#E9E0CE]">
+                <div className="flex items-center justify-between py-2 border-b border-[#D5AF65]/10">
+                  <span className="text-[#9299A6]">Bot username</span>
+                  <span className="font-mono-num text-[#F3F4F6]">
                     {settings.telegramBotUsername ? `@${settings.telegramBotUsername}` : '—'}
                   </span>
                 </div>
               </div>
-              <p className="text-[11px] text-[#9A9F96] leading-relaxed">
+              <p className="text-[11px] text-[#9299A6] leading-relaxed">
                 Xavfsizlik sababli bot tokeni va webhook sirlari faqat server muhitida (.env) saqlanadi va bu yerda ko‘rsatilmaydi.
               </p>
             </section>
@@ -3005,20 +3005,20 @@ export function AdminView({
       >
         {heartsTarget && (
           <form onSubmit={handleHeartsSubmit} className="space-y-3.5 text-xs">
-            <p className="text-[#E9E0CE]">
-              O‘yinchi: <span className="font-semibold text-[#E2C58D]">{heartsTarget.displayName}</span> (hozir: {heartsTarget.hearts} 🚬)
+            <p className="text-[#F3F4F6]">
+              O‘yinchi: <span className="font-semibold text-[#E6C785]">{heartsTarget.displayName}</span> (hozir: {heartsTarget.hearts} 🚬)
             </p>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Miqdor (+ qo‘shish, - ayirish)</label>
+              <label className="block text-[#E6C785] mb-1">Miqdor (+ qo‘shish, - ayirish)</label>
               <input
                 type="number"
                 value={heartsAmount}
                 onChange={(e) => setHeartsAmount(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Sabab (majburiy)</label>
+              <label className="block text-[#E6C785] mb-1">Sabab (majburiy)</label>
               <input
                 type="text"
                 required
@@ -3027,14 +3027,14 @@ export function AdminView({
                 value={heartsReason}
                 onChange={(e) => setHeartsReason(e.target.value)}
                 placeholder="Masalan: Turnir mukofoti yoki jarima"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setHeartsTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3058,15 +3058,15 @@ export function AdminView({
       >
         {banTarget && (
           <form onSubmit={handleBanSubmit} className="space-y-3.5 text-xs">
-            <p className="text-[#E9E0CE]">
+            <p className="text-[#F3F4F6]">
               <span className="font-semibold text-[#FCA5A5]">{banTarget.displayName}</span> (@{banTarget.username}) bloklanadi va barcha faol sessiyalari yopiladi.
             </p>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Muddat</label>
+              <label className="block text-[#E6C785] mb-1">Muddat</label>
               <select
                 value={banDuration}
                 onChange={(e) => setBanDuration(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               >
                 <option value="0">Doimiy blok</option>
                 <option value="60">1 soat</option>
@@ -3076,28 +3076,28 @@ export function AdminView({
               </select>
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Sabab</label>
+              <label className="block text-[#E6C785] mb-1">Sabab</label>
               <input
                 type="text"
                 maxLength={200}
                 value={banReason}
                 onChange={(e) => setBanReason(e.target.value)}
                 placeholder="Bloklash sababini yozing..."
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setBanTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
               <button
                 type="submit"
                 disabled={busyId === banTarget.id}
-                className="px-4 py-2 rounded-lg bg-[#8C2424] hover:bg-[#B93838] text-[#E9E0CE] font-semibold disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-[#B52B35] hover:bg-[#B93838] text-[#F3F4F6] font-semibold disabled:opacity-50"
               >
                 Bloklash
               </button>
@@ -3114,15 +3114,15 @@ export function AdminView({
       >
         {muteTarget && (
           <form onSubmit={handleMuteSubmit} className="space-y-3.5 text-xs">
-            <p className="text-[#E9E0CE]">
-              O‘yinchi: <span className="font-semibold text-[#E2C58D]">{muteTarget.displayName}</span>
+            <p className="text-[#F3F4F6]">
+              O‘yinchi: <span className="font-semibold text-[#E6C785]">{muteTarget.displayName}</span>
             </p>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Muddat (daqiqa)</label>
+              <label className="block text-[#E6C785] mb-1">Muddat (daqiqa)</label>
               <select
                 value={muteDuration}
                 onChange={(e) => setMuteDuration(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               >
                 <option value="15">15 daqiqa</option>
                 <option value="30">30 daqiqa</option>
@@ -3132,21 +3132,21 @@ export function AdminView({
               </select>
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Sabab</label>
+              <label className="block text-[#E6C785] mb-1">Sabab</label>
               <input
                 type="text"
                 maxLength={200}
                 value={muteReason}
                 onChange={(e) => setMuteReason(e.target.value)}
                 placeholder="Masalan: Haqorat yoki spam"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setMuteTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3170,25 +3170,25 @@ export function AdminView({
       >
         {reportTarget && (
           <form onSubmit={handleReportSubmit} className="space-y-3.5 text-xs">
-            <p className="text-[#E9E0CE]">
-              {reportTarget.reporterUsername} → <span className="text-[#E2C58D] font-semibold">{reportTarget.targetUsername}</span> ({reportTarget.reason})
+            <p className="text-[#F3F4F6]">
+              {reportTarget.reporterUsername} → <span className="text-[#E6C785] font-semibold">{reportTarget.targetUsername}</span> ({reportTarget.reason})
             </p>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Admin javobi / izoh</label>
+              <label className="block text-[#E6C785] mb-1">Admin javobi / izoh</label>
               <textarea
                 rows={3}
                 maxLength={240}
                 value={reportNote}
                 onChange={(e) => setReportNote(e.target.value)}
                 placeholder="Qabul qilingan chora haqida qisqa izoh..."
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-sm text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-sm text-[#F3F4F6]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setReportTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3212,13 +3212,13 @@ export function AdminView({
       >
         {issuedReset && (
           <div className="space-y-3 text-xs">
-            <p className="text-[#E9E0CE]">
-              <span className="font-semibold text-[#E2C58D]">{issuedReset.username}</span> uchun parolni tiklash kodi ({issuedReset.expiresMinutes} daqiqa amal qiladi):
+            <p className="text-[#F3F4F6]">
+              <span className="font-semibold text-[#E6C785]">{issuedReset.username}</span> uchun parolni tiklash kodi ({issuedReset.expiresMinutes} daqiqa amal qiladi):
             </p>
-            <div className="rounded-xl border border-[#C7A66A]/45 bg-[#0B100E] p-4 text-center font-mono-num text-2xl font-bold tracking-widest text-[#E2C58D]">
+            <div className="rounded-xl border border-[#D5AF65]/45 bg-[#090B10] p-4 text-center font-mono-num text-2xl font-bold tracking-widest text-[#E6C785]">
               {issuedReset.code}
             </div>
-            <p className="text-[#9A9F96]">
+            <p className="text-[#9299A6]">
               Foydalanuvchi kirish sahifasidagi «Parol tiklash» bo‘limida ushbu kodni kiritib parolini yangilashi mumkin.
             </p>
           </div>
@@ -3233,7 +3233,7 @@ export function AdminView({
       >
         <form onSubmit={handleCreateUser} className="space-y-3 text-xs">
           <div>
-            <label className="block text-[#E2C58D] mb-1">Telegram ID (majburiy)</label>
+            <label className="block text-[#E6C785] mb-1">Telegram ID (majburiy)</label>
             <input
               type="text"
               required
@@ -3241,68 +3241,68 @@ export function AdminView({
               value={newUserTgId}
               onChange={(e) => setNewUserTgId(e.target.value)}
               placeholder="Masalan: 123456789"
-              className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+              className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[#E2C58D] mb-1">Ism</label>
+              <label className="block text-[#E6C785] mb-1">Ism</label>
               <input
                 type="text"
                 value={newUserName}
                 onChange={(e) => setNewUserName(e.target.value)}
                 placeholder="Sardorbek"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Username</label>
+              <label className="block text-[#E6C785] mb-1">Username</label>
               <input
                 type="text"
                 value={newUserUsername}
                 onChange={(e) => setNewUserUsername(e.target.value)}
                 placeholder="sardor_uz"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div>
-              <label className="block text-[#E2C58D] mb-1">Rol</label>
+              <label className="block text-[#E6C785] mb-1">Rol</label>
               <select
                 value={newUserRole}
                 onChange={(e) => setNewUserRole(e.target.value === 'admin' ? 'admin' : 'user')}
-                className="w-full px-2.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               >
                 <option value="user">O‘yinchi</option>
                 <option value="admin">Admin</option>
               </select>
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Balans (🚬)</label>
+              <label className="block text-[#E6C785] mb-1">Balans (🚬)</label>
               <input
                 type="number"
                 value={newUserHearts}
                 onChange={(e) => setNewUserHearts(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Bepul o‘yin</label>
+              <label className="block text-[#E6C785] mb-1">Bepul o‘yin</label>
               <input
                 type="number"
                 value={newUserFreeGames}
                 onChange={(e) => setNewUserFreeGames(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Reyting</label>
+              <label className="block text-[#E6C785] mb-1">Reyting</label>
               <input
                 type="number"
                 value={newUserRating}
                 onChange={(e) => setNewUserRating(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
               />
             </div>
           </div>
@@ -3310,7 +3310,7 @@ export function AdminView({
             <button
               type="button"
               onClick={() => setCreateUserOpen(false)}
-              className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+              className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
             >
               Bekor
             </button>
@@ -3335,7 +3335,7 @@ export function AdminView({
           <form onSubmit={handleUpdateUser} className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[#E2C58D] mb-1">Ism</label>
+                <label className="block text-[#E6C785] mb-1">Ism</label>
                 <input
                   type="text"
                   required
@@ -3343,11 +3343,11 @@ export function AdminView({
                   maxLength={32}
                   value={editUserName}
                   onChange={(e) => setEditUserName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label className="block text-[#E2C58D] mb-1">Username</label>
+                <label className="block text-[#E6C785] mb-1">Username</label>
                 <input
                   type="text"
                   required
@@ -3355,29 +3355,29 @@ export function AdminView({
                   maxLength={20}
                   value={editUserUsername}
                   onChange={(e) => setEditUserUsername(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 />
               </div>
             </div>
             <div className={usersData.canViewTelegramPii ? 'grid grid-cols-2 gap-2.5' : ''}>
               {usersData.canViewTelegramPii && (
                 <div>
-                  <label className="block text-[#E2C58D] mb-1">Telegram ID</label>
+                  <label className="block text-[#E6C785] mb-1">Telegram ID</label>
                   <input
                     type="text"
                     value={editUserTgId}
                     onChange={(e) => setEditUserTgId(e.target.value)}
                     placeholder="Bo‘sh = bog‘lanmagan"
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                    className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                   />
                 </div>
               )}
               <div>
-                <label className="block text-[#E2C58D] mb-1">Rol</label>
+                <label className="block text-[#E6C785] mb-1">Rol</label>
                 <select
                   value={editUserRole}
                   onChange={(e) => setEditUserRole(e.target.value === 'admin' ? 'admin' : 'user')}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
                 >
                   <option value="user">O‘yinchi</option>
                   <option value="admin">Admin</option>
@@ -3386,33 +3386,33 @@ export function AdminView({
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-[#E2C58D] mb-1">Balans (🚬)</label>
+                <label className="block text-[#E6C785] mb-1">Balans (🚬)</label>
                 <input
                   type="number"
                   min={0}
                   value={editUserHearts}
                   onChange={(e) => setEditUserHearts(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label className="block text-[#E2C58D] mb-1">Bepul o‘yin</label>
+                <label className="block text-[#E6C785] mb-1">Bepul o‘yin</label>
                 <input
                   type="number"
                   min={0}
                   value={editUserFreeGames}
                   onChange={(e) => setEditUserFreeGames(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label className="block text-[#E2C58D] mb-1">Reyting</label>
+                <label className="block text-[#E6C785] mb-1">Reyting</label>
                 <input
                   type="number"
                   min={0}
                   value={editUserRating}
                   onChange={(e) => setEditUserRating(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
               </div>
             </div>
@@ -3420,7 +3420,7 @@ export function AdminView({
               <button
                 type="button"
                 onClick={() => setEditUserTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3444,14 +3444,14 @@ export function AdminView({
       >
         {deleteUserTarget && (
           <div className="space-y-4 text-xs">
-            <p className="text-[#E9E0CE] leading-relaxed">
+            <p className="text-[#F3F4F6] leading-relaxed">
               <span className="font-semibold text-[#FCA5A5]">{deleteUserTarget.displayName}</span> (@{deleteUserTarget.username}) hisobi va unga tegishli barcha sessiyalar butunlay o‘chiriladi. Davom etasizmi?
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDeleteUserTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3459,7 +3459,7 @@ export function AdminView({
                 type="button"
                 disabled={busyId === `user-del-${deleteUserTarget.id}`}
                 onClick={() => void handleConfirmDeleteUser()}
-                className="px-4 py-2 rounded-lg bg-[#8C2424] hover:bg-[#B93838] text-[#E9E0CE] font-semibold disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-[#B52B35] hover:bg-[#B93838] text-[#F3F4F6] font-semibold disabled:opacity-50"
               >
                 Ha, o‘chirish
               </button>
@@ -3477,7 +3477,7 @@ export function AdminView({
         {editRoomTarget && (
           <form onSubmit={handleUpdateRoom} className="space-y-3 text-xs">
             <div>
-              <label className="block text-[#E2C58D] mb-1">Xona nomi</label>
+              <label className="block text-[#E6C785] mb-1">Xona nomi</label>
               <input
                 type="text"
                 required
@@ -3485,26 +3485,26 @@ export function AdminView({
                 maxLength={36}
                 value={editRoomName}
                 onChange={(e) => setEditRoomName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Maksimal o‘yinchilar (6–15)</label>
+              <label className="block text-[#E6C785] mb-1">Maksimal o‘yinchilar (6–15)</label>
               <input
                 type="number"
                 min={6}
                 max={15}
                 value={editRoomMaxPlayers}
                 onChange={(e) => setEditRoomMaxPlayers(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
               />
             </div>
-            <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={editRoomPrivate}
                 onChange={(e) => setEditRoomPrivate(e.target.checked)}
-                className="accent-[#C7A66A]"
+                className="accent-[#D5AF65]"
               />
               Shaxsiy (Private) xona
             </label>
@@ -3512,7 +3512,7 @@ export function AdminView({
               <button
                 type="button"
                 onClick={() => setEditRoomTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3553,42 +3553,42 @@ export function AdminView({
             className="space-y-3 text-xs"
           >
             <div>
-              <label className="block text-[#E2C58D] mb-1">Nomi</label>
+              <label className="block text-[#E6C785] mb-1">Nomi</label>
               <input
                 type="text"
                 required
                 minLength={2}
                 value={editProdName}
                 onChange={(e) => setEditProdName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Tavsif</label>
+              <label className="block text-[#E6C785] mb-1">Tavsif</label>
               <textarea
                 rows={2}
                 value={editProdDesc}
                 onChange={(e) => setEditProdDesc(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Narxi (🚬)</label>
+              <label className="block text-[#E6C785] mb-1">Narxi (🚬)</label>
               <input
                 type="number"
                 min={0}
                 max={100000}
                 value={editProdPrice}
                 onChange={(e) => setEditProdPrice(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
               />
             </div>
-            <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={editProdActive}
                 onChange={(e) => setEditProdActive(e.target.checked)}
-                className="accent-[#C7A66A]"
+                className="accent-[#D5AF65]"
               />
               Do‘konda faol
             </label>
@@ -3596,7 +3596,7 @@ export function AdminView({
               <button
                 type="button"
                 onClick={() => setEditProductTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3621,67 +3621,67 @@ export function AdminView({
         {editPackageTarget && (
           <form onSubmit={handleUpdateHeartPackage} className="space-y-3 text-xs">
             <div>
-              <label className="block text-[#E2C58D] mb-1">To‘plam nomi</label>
+              <label className="block text-[#E6C785] mb-1">To‘plam nomi</label>
               <input
                 type="text"
                 required
                 minLength={2}
                 value={editPkgTitle}
                 onChange={(e) => setEditPkgTitle(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-[#E2C58D] mb-1">Miqdor (🚬)</label>
+                <label className="block text-[#E6C785] mb-1">Miqdor (🚬)</label>
                 <input
                   type="number"
                   required
                   min={1}
                   value={editPkgHearts}
                   onChange={(e) => setEditPkgHearts(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label className="block text-[#E2C58D] mb-1">So‘m narxi</label>
+                <label className="block text-[#E6C785] mb-1">So‘m narxi</label>
                 <input
                   type="number"
                   required
                   min={1000}
                   value={editPkgUzs}
                   onChange={(e) => setEditPkgUzs(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
               </div>
               <div>
-                <label className="block text-[#E2C58D] mb-1">Stars narxi</label>
+                <label className="block text-[#E6C785] mb-1">Stars narxi</label>
                 <input
                   type="number"
                   required
                   min={1}
                   value={editPkgStars}
                   onChange={(e) => setEditPkgStars(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Bonus yorliq</label>
+              <label className="block text-[#E6C785] mb-1">Bonus yorliq</label>
               <input
                 type="text"
                 value={editPkgBonus}
                 onChange={(e) => setEditPkgBonus(e.target.value)}
                 placeholder="Masalan: +20% bonus"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
-            <label className="flex items-center gap-2 text-[#E9E0CE] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#F3F4F6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={editPkgActive}
                 onChange={(e) => setEditPkgActive(e.target.checked)}
-                className="accent-[#C7A66A]"
+                className="accent-[#D5AF65]"
               />
               Sotuvda faol
             </label>
@@ -3689,7 +3689,7 @@ export function AdminView({
               <button
                 type="button"
                 onClick={() => setEditPackageTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>
@@ -3714,41 +3714,41 @@ export function AdminView({
         {editThemeTarget && (
           <form onSubmit={handleUpdateThemeModal} className="space-y-3 text-xs">
             <div>
-              <label className="block text-[#E2C58D] mb-1">Nomi</label>
+              <label className="block text-[#E6C785] mb-1">Nomi</label>
               <input
                 type="text"
                 required
                 minLength={2}
                 value={editThemeName}
                 onChange={(e) => setEditThemeName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Tavsifi</label>
+              <label className="block text-[#E6C785] mb-1">Tavsifi</label>
               <textarea
                 rows={2}
                 value={editThemeDesc}
                 onChange={(e) => setEditThemeDesc(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 text-[#F3F4F6]"
               />
             </div>
             <div>
-              <label className="block text-[#E2C58D] mb-1">Narxi (🚬)</label>
+              <label className="block text-[#E6C785] mb-1">Narxi (🚬)</label>
               <input
                 type="number"
                 min={0}
                 max={100000}
                 value={editThemePrice}
                 onChange={(e) => setEditThemePrice(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#0B100E] border border-[#C7A66A]/30 font-mono-num text-[#E9E0CE]"
+                className="w-full px-3 py-2 rounded-lg bg-[#090B10] border border-[#D5AF65]/30 font-mono-num text-[#F3F4F6]"
               />
             </div>
             <div className="flex justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setEditThemeTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C7A66A]/30 text-[#9A9F96]"
+                className="px-4 py-2 rounded-lg border border-[#D5AF65]/30 text-[#9299A6]"
               >
                 Bekor
               </button>

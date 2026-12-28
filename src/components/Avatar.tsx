@@ -93,8 +93,8 @@ export function Avatar({
           ? 'rounded-none border-0'
           : frameClass
             ? 'rounded-full border border-black/40'
-            : 'rounded-full border border-[#C7A66A]/65 shadow-sm'
-      } bg-[#0B100E] flex items-center justify-center transition-opacity duration-200 ${
+            : 'rounded-full border border-[#D5AF65]/65 shadow-sm'
+      } bg-[#090B10] flex items-center justify-center transition-opacity duration-200 ${
         dimmed ? 'grayscale opacity-50' : ''
       }`}
     >
@@ -110,29 +110,29 @@ export function Avatar({
         <svg viewBox="0 0 48 48" className="w-full h-full" aria-hidden="true">
           <defs>
             <radialGradient id={`g-${avatarId}`} cx="50%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#1D6B4C" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#0B100E" />
+              <stop offset="0%" stopColor="#2B3B5C" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#090B10" />
             </radialGradient>
           </defs>
           <rect width="48" height="48" fill={`url(#g-${avatarId})`} />
           {avatarId === 'lady' ? (
             <>
-              <circle cx="24" cy="18" r="7.5" fill="#C7A66A" fillOpacity="0.88" />
-              <path d="M11 43 C11 31, 37 31, 37 43" fill="#C7A66A" fillOpacity="0.72" />
-              <path d="M17 14 Q24 9 31 14" stroke="#E2C58D" strokeWidth="1.5" fill="none" />
+              <circle cx="24" cy="18" r="7.5" fill="#D5AF65" fillOpacity="0.88" />
+              <path d="M11 43 C11 31, 37 31, 37 43" fill="#D5AF65" fillOpacity="0.72" />
+              <path d="M17 14 Q24 9 31 14" stroke="#E6C785" strokeWidth="1.5" fill="none" />
             </>
           ) : avatarId === 'detective' ? (
             <>
-              <path d="M12 16 L36 16 L31 10 L17 10 Z" fill="#C7A66A" />
-              <rect x="9" y="15.5" width="30" height="2.2" rx="1" fill="#E2C58D" />
-              <circle cx="24" cy="23" r="6" fill="#E9E0CE" fillOpacity="0.85" />
-              <path d="M11 44 L16 32 L32 32 L37 44 Z" fill="#C7A66A" fillOpacity="0.7" />
+              <path d="M12 16 L36 16 L31 10 L17 10 Z" fill="#D5AF65" />
+              <rect x="9" y="15.5" width="30" height="2.2" rx="1" fill="#E6C785" />
+              <circle cx="24" cy="23" r="6" fill="#F3F4F6" fillOpacity="0.85" />
+              <path d="M11 44 L16 32 L32 32 L37 44 Z" fill="#D5AF65" fillOpacity="0.7" />
             </>
           ) : (
             <>
-              <circle cx="24" cy="18" r="7" fill="#E2C58D" fillOpacity="0.85" />
-              <path d="M11 44 C12 31, 36 31, 37 44 Z" fill="#C7A66A" fillOpacity="0.75" />
-              <path d="M21 31 L24 36 L27 31" stroke="#0B100E" strokeWidth="1.8" fill="none" />
+              <circle cx="24" cy="18" r="7" fill="#E6C785" fillOpacity="0.85" />
+              <path d="M11 44 C12 31, 36 31, 37 44 Z" fill="#D5AF65" fillOpacity="0.75" />
+              <path d="M21 31 L24 36 L27 31" stroke="#090B10" strokeWidth="1.8" fill="none" />
             </>
           )}
         </svg>

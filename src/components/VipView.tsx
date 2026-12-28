@@ -18,25 +18,25 @@ const VIP_TIER_STYLE: Record<
   silver: {
     border: 'border-[#38BDF8]/40 hover:border-[#38BDF8]/75',
     badge: 'text-[#7DD3FC]',
-    glow: 'from-[#0D1E33] via-[#0B100E] to-[#111B2E]',
+    glow: 'from-[#0D1E33] via-[#090B10] to-[#111B2E]',
     cta: 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white',
   },
   gold: {
-    border: 'border-[#E2C58D]/55 hover:border-[#FDE68A]',
-    badge: 'text-[#E2C58D]',
-    glow: 'from-[#22190D] via-[#0B100E] to-[#1C140A]',
+    border: 'border-[#E6C785]/55 hover:border-[#FDE68A]',
+    badge: 'text-[#E6C785]',
+    glow: 'from-[#22190D] via-[#090B10] to-[#1C140A]',
     cta: 'brass-btn',
   },
   emerald: {
     border: 'border-[#2EA878]/50 hover:border-[#4ADE80]',
     badge: 'text-[#6EE7B7]',
-    glow: 'from-[#0C2119] via-[#0B100E] to-[#0E1E17]',
-    cta: 'bg-[#1D6B4C] hover:bg-[#17573D] text-[#E9E0CE]',
+    glow: 'from-[#0C2119] via-[#090B10] to-[#0E1E17]',
+    cta: 'bg-[#2B3B5C] hover:bg-[#17573D] text-[#F3F4F6]',
   },
   obsidian: {
     border: 'border-[#9333EA]/60 hover:border-[#C084FC]',
     badge: 'text-[#D8B4FE]',
-    glow: 'from-[#1B0F30] via-[#0B100E] to-[#0E152B]',
+    glow: 'from-[#1B0F30] via-[#090B10] to-[#0E152B]',
     cta: 'bg-gradient-to-r from-[#2563EB] to-[#9333EA] hover:brightness-110 text-white',
   },
 };
@@ -165,10 +165,10 @@ export function VipView({
     <main className="profile-dark-shell animate-page-enter min-h-[calc(100vh-64px)] px-4 sm:px-8 py-6 sm:py-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Hero Status Banner */}
-        <section className="relative overflow-hidden rounded-3xl border border-[#E2C58D]/40 bg-gradient-to-br from-[#1B122C] via-[#0B100E] to-[#0D1E33] p-6 sm:p-8 shadow-[0_20px_54px_rgba(0,0,0,0.6)]">
+        <section className="relative overflow-hidden rounded-3xl border border-[#E6C785]/40 bg-gradient-to-br from-[#1B122C] via-[#090B10] to-[#0D1E33] p-6 sm:p-8 shadow-[0_20px_54px_rgba(0,0,0,0.6)]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E2C58D]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E6C785]">
                 <Crown className="w-4 h-4" />
                 VIP Premium A’zolik
               </div>
@@ -187,14 +187,14 @@ export function VipView({
                   Adolatli o‘yin kafolati
                 </span>
                 <span className="text-white/25">·</span>
-                <span className="font-mono-num text-[#E2C58D]">
+                <span className="font-mono-num text-[#E6C785]">
                   Balans: {user.hearts} 🚬
                 </span>
                 {user.hearts < 250 && (
                   <button
                     type="button"
                     onClick={onGoToShop}
-                    className="underline decoration-[#E2C58D]/60 text-[#E2C58D] hover:text-[#FEF08A]"
+                    className="underline decoration-[#E6C785]/60 text-[#E6C785] hover:text-[#FEF08A]"
                   >
                     Balans to‘ldirish
                   </button>
@@ -207,7 +207,7 @@ export function VipView({
                 <Timer className="w-4 h-4 text-[#38BDF8]" />
                 <span>Holat</span>
               </div>
-              <p className={`font-display text-2xl font-bold ${user.isVip ? 'text-[#E2C58D]' : 'text-[#94A3B8]'}`}>
+              <p className={`font-display text-2xl font-bold ${user.isVip ? 'text-[#E6C785]' : 'text-[#94A3B8]'}`}>
                 {user.isVip ? 'VIP Faol' : 'Oddiy profil'}
               </p>
               {user.isVip && remaining ? (
@@ -232,7 +232,7 @@ export function VipView({
 
         {/* Plans Grid */}
         <section className="space-y-3">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#E2C58D]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#E6C785]">
             VIP Tariflar
           </h2>
           {loading ? (
@@ -267,7 +267,7 @@ export function VipView({
                         </span>
                       </div>
 
-                      <p className="font-mono-num text-2xl font-bold text-[#E2C58D]">
+                      <p className="font-mono-num text-2xl font-bold text-[#E6C785]">
                         {plan.priceHearts.toLocaleString('uz-UZ')} 🚬
                       </p>
 
@@ -413,7 +413,7 @@ export function VipView({
 
             {recentGifts.length > 0 && (
               <div className="pt-3 border-t border-white/10 space-y-2">
-                <p className="text-xs font-semibold text-[#E2C58D]">Sizga kelgan VIP sovg‘alar</p>
+                <p className="text-xs font-semibold text-[#E6C785]">Sizga kelgan VIP sovg‘alar</p>
                 <div className="space-y-1.5 max-h-40 overflow-y-auto noir-scrollbar">
                   {recentGifts.map((rg) => (
                     <div

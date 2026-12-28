@@ -306,7 +306,7 @@ export function ProfileView({
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-[11px]">
                   {user.isVip ? (
-                    <span className="inline-flex items-center gap-1 font-bold uppercase tracking-wider text-[#E2C58D]">
+                    <span className="inline-flex items-center gap-1 font-bold uppercase tracking-wider text-[#E6C785]">
                       <Crown className="w-3.5 h-3.5" />
                       {user.vipPlanName || 'VIP'}
                       {vipRemaining ? ` · ${vipRemaining}` : ''}
@@ -373,7 +373,7 @@ export function ProfileView({
                       }}
                       aria-label="Ismni tahrirlash"
                       title="Ismni tahrirlash"
-                      className="p-1.5 rounded-lg border border-white/15 bg-black/40 text-[#E2C58D] hover:border-[#38BDF8] transition-colors shrink-0"
+                      className="p-1.5 rounded-lg border border-white/15 bg-black/40 text-[#E6C785] hover:border-[#38BDF8] transition-colors shrink-0"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -417,9 +417,9 @@ export function ProfileView({
 
             <div className="flex flex-col gap-3 w-full lg:w-auto lg:min-w-[360px]">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="rounded-xl border border-[#E2C58D]/25 bg-black/45 px-3 py-2.5">
+                <div className="rounded-xl border border-[#E6C785]/25 bg-black/45 px-3 py-2.5">
                   <span className="text-[10px] text-[#94A3B8] block">Balans</span>
-                  <span className="font-mono-num text-base sm:text-lg font-bold text-[#E2C58D]">
+                  <span className="font-mono-num text-base sm:text-lg font-bold text-[#E6C785]">
                     {user.hearts}{' '}
                     <span aria-hidden="true">🚬</span>
                   </span>
@@ -457,7 +457,7 @@ export function ProfileView({
                     {user.protectionCount ?? 0}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <FileText className="w-3.5 h-3.5 text-[#C7A66A]" />
+                    <FileText className="w-3.5 h-3.5 text-[#D5AF65]" />
                     {user.documentsCount ?? 0}
                   </span>
                   <span className="inline-flex items-center gap-1">
@@ -472,7 +472,7 @@ export function ProfileView({
                     onClick={onOpenVip}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-all active:scale-95 ${
                       user.isVip
-                        ? 'border border-[#E2C58D]/55 bg-[#E2C58D]/15 text-[#E2C58D] hover:bg-[#E2C58D]/25'
+                        ? 'border border-[#E6C785]/55 bg-[#E6C785]/15 text-[#E6C785] hover:bg-[#E6C785]/25'
                         : 'bg-gradient-to-r from-[#2563EB] to-[#9333EA] text-white hover:brightness-110'
                     }`}
                   >
@@ -494,17 +494,17 @@ export function ProfileView({
             <div>
               <h2
                 id="profile-collections-heading"
-                className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2"
+                className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2"
               >
-                <Gift className="w-5 h-5 text-[#C7A66A]" />
+                <Gift className="w-5 h-5 text-[#D5AF65]" />
                 Kolleksiyalar
               </h2>
-              <p className="text-xs text-[#9A9F96]">
+              <p className="text-xs text-[#9299A6]">
                 Battle janglarida sizga yuborilgan sovg‘alar — eng qimmatidan boshlab.
               </p>
             </div>
             {battleStats && battleStats.giftCollection.length > 0 && (
-              <span className="text-xs font-mono-num text-[#E2C58D]">
+              <span className="text-xs font-mono-num text-[#E6C785]">
                 Jami:{' '}
                 <strong>
                   {battleStats.giftCollection.reduce((acc, g) => acc + g.count, 0)} ta
@@ -519,11 +519,11 @@ export function ProfileView({
               <SkeletonBlock className="h-14 rounded-xl" />
             </div>
           ) : !battleStats || battleStats.giftCollection.length === 0 ? (
-            <p className="text-xs text-[#9A9F96]">
+            <p className="text-xs text-[#9299A6]">
               Hali battle sovg‘alari olinmagan. Live Battle janglarida muxlislardan sovg‘a yig‘ing.
             </p>
           ) : (
-            <div className="flex flex-col divide-y divide-[#C7A66A]/15 rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/80 overflow-hidden">
+            <div className="flex flex-col divide-y divide-[#D5AF65]/15 rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/80 overflow-hidden">
               {battleStats.giftCollection.map((item) => {
                 const isPremium = item.category === 'premium';
                 return (
@@ -535,8 +535,8 @@ export function ProfileView({
                       <div
                         className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 ${
                           isPremium
-                            ? 'border-[#E2C58D]/45 bg-[#2A1F0D]/70'
-                            : 'border-[#C7A66A]/25 bg-[#121A17]'
+                            ? 'border-[#E6C785]/45 bg-[#2A1F0D]/70'
+                            : 'border-[#D5AF65]/25 bg-[#121A17]'
                         }`}
                       >
                         {item.image ? (
@@ -553,8 +553,8 @@ export function ProfileView({
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-[#F3EBDC] truncate">{item.name}</p>
-                        <p className="text-[11px] font-mono-num text-[#9A9F96]">
-                          <span className={isPremium ? 'text-[#E2C58D] font-semibold' : ''}>
+                        <p className="text-[11px] font-mono-num text-[#9299A6]">
+                          <span className={isPremium ? 'text-[#E6C785] font-semibold' : ''}>
                             {isPremium ? 'Premium' : 'Oddiy'}
                           </span>{' '}
                           · {item.heartPrice.toLocaleString('uz-UZ')} 🚬
@@ -566,8 +566,8 @@ export function ProfileView({
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border font-mono-num text-sm font-bold ${
                           isPremium
-                            ? 'border-[#E2C58D]/45 bg-[#E2C58D]/12 text-[#F5DC9F]'
-                            : 'border-[#C7A66A]/25 bg-[#121A17] text-[#E9E0CE]'
+                            ? 'border-[#E6C785]/45 bg-[#E6C785]/12 text-[#F5DC9F]'
+                            : 'border-[#D5AF65]/25 bg-[#121A17] text-[#F3F4F6]'
                         }`}
                       >
                         <span aria-hidden="true">{item.icon || '🎁'}</span>
@@ -590,25 +590,25 @@ export function ProfileView({
             <div>
               <h2
                 id="profile-friends-heading"
-                className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2"
+                className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2"
               >
-                <Users className="w-5 h-5 text-[#C7A66A]" />
+                <Users className="w-5 h-5 text-[#D5AF65]" />
                 Do‘stlar
               </h2>
-              <p className="text-xs text-[#9A9F96]">
+              <p className="text-xs text-[#9299A6]">
                 Do‘stlaringiz battle’ga chiqqanda bot orqali xabar olasiz.
               </p>
             </div>
             {friendsData && (
-              <span className="text-xs font-mono-num text-[#E2C58D]">
+              <span className="text-xs font-mono-num text-[#E6C785]">
                 <strong>{friendsData.friends.length} ta do‘st</strong>
               </span>
             )}
           </div>
 
           {friendsData && friendsData.incomingRequests.length > 0 && (
-            <div className="rounded-xl border border-[#C7A66A]/30 bg-[#121A17] p-3.5 space-y-2.5">
-              <p className="text-xs font-semibold text-[#E2C58D]">
+            <div className="rounded-xl border border-[#D5AF65]/30 bg-[#121A17] p-3.5 space-y-2.5">
+              <p className="text-xs font-semibold text-[#E6C785]">
                 Kiruvchi takliflar ({friendsData.incomingRequests.length})
               </p>
               <div className="space-y-2">
@@ -626,7 +626,7 @@ export function ProfileView({
                       />
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-[#F3EBDC] truncate">{req.displayName}</p>
-                        <p className="text-[11px] text-[#9A9F96] truncate">@{req.username}</p>
+                        <p className="text-[11px] text-[#9299A6] truncate">@{req.username}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -634,7 +634,7 @@ export function ProfileView({
                         type="button"
                         disabled={busyFriendReqId === req.requestId}
                         onClick={() => void handleFriendResponse(req.requestId, 'accept')}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#1D6B4C] text-[#E9FBF2] text-[11px] font-bold hover:bg-[#18593F] disabled:opacity-50"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#2B3B5C] text-[#E9FBF2] text-[11px] font-bold hover:bg-[#18593F] disabled:opacity-50"
                       >
                         ✅ Qabul qilish
                       </button>
@@ -658,7 +658,7 @@ export function ProfileView({
               <SkeletonBlock className="h-12 rounded-xl" />
             </div>
           ) : friendsData.friends.length === 0 ? (
-            <p className="text-xs text-[#9A9F96]">
+            <p className="text-xs text-[#9299A6]">
               Hozircha do‘stlar yo‘q. Faxr devori yoki xona ichidan boshqa o‘yinchi profilini ochib, «🤝 Do‘stlik taklifi» yuborishingiz mumkin.
             </p>
           ) : (
@@ -666,7 +666,7 @@ export function ProfileView({
               {friendsData.friends.map((fr) => (
                 <div
                   key={fr.userId}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#C7A66A]/20 bg-[#0B100E]/80 px-3.5 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#D5AF65]/20 bg-[#090B10]/80 px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Avatar
@@ -677,7 +677,7 @@ export function ProfileView({
                     />
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-[#F3EBDC] truncate">{fr.displayName}</p>
-                      <p className="text-[11px] text-[#9A9F96] truncate">
+                      <p className="text-[11px] text-[#9299A6] truncate">
                         @{fr.username} · {fr.rating} ochko
                       </p>
                     </div>
@@ -763,7 +763,7 @@ export function ProfileView({
                         <span
                           className={`text-[10px] font-bold shrink-0 ${
                             item.accessType === 'vip'
-                              ? 'text-[#E2C58D]'
+                              ? 'text-[#E6C785]'
                               : item.accessType === 'level'
                                 ? 'text-[#7DD3FC]'
                                 : item.accessType === 'hearts'
@@ -793,7 +793,7 @@ export function ProfileView({
                             {user.displayName}
                           </span>
                         ) : studioTab === 'title' ? (
-                          <span className="text-xs font-bold tracking-wide text-[#E2C58D]">
+                          <span className="text-xs font-bold tracking-wide text-[#E6C785]">
                             {item.previewValue || item.name}
                           </span>
                         ) : (
@@ -808,13 +808,13 @@ export function ProfileView({
                       onClick={() => void handleEquipOrUnlock(item)}
                       className={`w-full py-2 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all disabled:opacity-50 ${
                         equipped
-                          ? 'bg-[#1D6B4C] text-[#E9E0CE]'
+                          ? 'bg-[#2B3B5C] text-[#F3F4F6]'
                           : available
                             ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white'
                             : item.accessType === 'hearts'
                               ? 'bg-[#9333EA] hover:bg-[#7E22CE] text-white'
                               : item.accessType === 'vip'
-                                ? 'border border-[#E2C58D]/50 text-[#E2C58D] hover:bg-[#E2C58D]/15'
+                                ? 'border border-[#E6C785]/50 text-[#E6C785] hover:bg-[#E6C785]/15'
                                 : 'border border-white/15 text-[#94A3B8]'
                       }`}
                     >
@@ -842,14 +842,14 @@ export function ProfileView({
         <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#E2C58D]">
+              <h2 className="font-display text-2xl font-bold text-[#E6C785]">
                 Qiyofani o‘zgartirish
               </h2>
-              <p className="text-xs text-[#9A9F96]">
+              <p className="text-xs text-[#9299A6]">
                 Avatar faqat profil ko‘rinishi uchun — o‘yin rollari har partiyada serverda tasodifiy belgilanadi.
               </p>
             </div>
-            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#C7A66A]/45 text-xs font-semibold text-[#E2C58D] hover:bg-[#C7A66A]/15 transition-all active:scale-95 cursor-pointer">
+            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#D5AF65]/45 text-xs font-semibold text-[#E6C785] hover:bg-[#D5AF65]/15 transition-all active:scale-95 cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               <span>Rasm yuklash (PNG/JPG)</span>
               <input
@@ -871,12 +871,12 @@ export function ProfileView({
                 onClick={() => handleAvatarChange(opt.id)}
                 className={`p-2.5 rounded-xl border flex flex-col items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${
                   user.avatarId === opt.id && !user.avatarUrl
-                    ? 'border-[#E2C58D] bg-[#C7A66A]/15 shadow-[0_0_12px_rgba(226,197,141,0.16)]'
-                    : 'border-[#C7A66A]/20 bg-[#0B100E]/65 hover:border-[#C7A66A]/55'
+                    ? 'border-[#E6C785] bg-[#D5AF65]/15 shadow-[0_0_12px_rgba(226,197,141,0.16)]'
+                    : 'border-[#D5AF65]/20 bg-[#090B10]/65 hover:border-[#D5AF65]/55'
                 }`}
               >
                 <Avatar avatarId={opt.id} username={opt.label} size="sm" />
-                <span className="text-[11px] text-[#E9E0CE]/85 truncate w-full text-center">
+                <span className="text-[11px] text-[#F3F4F6]/85 truncate w-full text-center">
                   {opt.label}
                 </span>
               </button>
@@ -888,13 +888,13 @@ export function ProfileView({
         <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#C7A66A]" />
+              <h2 className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#D5AF65]" />
                 Do‘st taklif qilish
               </h2>
-              <p className="text-xs text-[#9A9F96]">
+              <p className="text-xs text-[#9299A6]">
                 Har bir yangi ro‘yxatdan o‘tgan do‘stingiz uchun{' '}
-                <strong className="text-[#E2C58D] font-mono-num whitespace-nowrap">
+                <strong className="text-[#E6C785] font-mono-num whitespace-nowrap">
                   +{referral?.rewardHeartsPerInvite ?? 20} 🚬
                 </strong>{' '}
                 mukofot olasiz va botdan xabar keladi.
@@ -902,15 +902,15 @@ export function ProfileView({
             </div>
 
             <div className="grid grid-cols-2 gap-3 w-full sm:w-auto">
-              <div className="rounded-xl border border-[#C7A66A]/25 bg-[#0B100E] px-4 py-2.5 text-center">
-                <span className="text-[10px] text-[#9A9F96] block">Taklif qilinganlar</span>
-                <span className="font-mono-num text-lg font-bold text-[#E9E0CE]">
+              <div className="rounded-xl border border-[#D5AF65]/25 bg-[#090B10] px-4 py-2.5 text-center">
+                <span className="text-[10px] text-[#9299A6] block">Taklif qilinganlar</span>
+                <span className="font-mono-num text-lg font-bold text-[#F3F4F6]">
                   {referral?.invitedCount ?? 0}
                 </span>
               </div>
-              <div className="rounded-xl border border-[#C7A66A]/25 bg-[#0B100E] px-4 py-2.5 text-center">
-                <span className="text-[10px] text-[#9A9F96] block">Topilgan 🚬</span>
-                <span className="font-mono-num text-lg font-bold text-[#E2C58D]">
+              <div className="rounded-xl border border-[#D5AF65]/25 bg-[#090B10] px-4 py-2.5 text-center">
+                <span className="text-[10px] text-[#9299A6] block">Topilgan 🚬</span>
+                <span className="font-mono-num text-lg font-bold text-[#E6C785]">
                   +{referral?.totalHeartsEarned ?? 0} 🚬
                 </span>
               </div>
@@ -928,7 +928,7 @@ export function ProfileView({
             return (
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                  <div className="flex-1 min-w-0 rounded-xl border border-[#C7A66A]/30 bg-[#0B100E] px-3.5 py-2.5 text-xs font-mono-num text-[#E9E0CE] break-all">
+                  <div className="flex-1 min-w-0 rounded-xl border border-[#D5AF65]/30 bg-[#090B10] px-3.5 py-2.5 text-xs font-mono-num text-[#F3F4F6] break-all">
                     {inviteFullUrl}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -952,7 +952,7 @@ export function ProfileView({
                           e.preventDefault();
                         }
                       }}
-                      className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg border border-[#C7A66A]/45 bg-[#121A16] text-[#E2C58D] hover:bg-[#C7A66A]/15 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                      className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg border border-[#D5AF65]/45 bg-[#101827] text-[#E6C785] hover:bg-[#D5AF65]/15 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                     >
                       <Send className="w-3.5 h-3.5" />
                       Ulashish
@@ -961,24 +961,24 @@ export function ProfileView({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                  <div className="rounded-xl border border-[#C7A66A]/15 bg-[#0B100E]/60 p-4 space-y-2">
-                    <h3 className="text-xs font-semibold text-[#E2C58D]">
+                  <div className="rounded-xl border border-[#D5AF65]/15 bg-[#090B10]/60 p-4 space-y-2">
+                    <h3 className="text-xs font-semibold text-[#E6C785]">
                       Taklif qilingan do‘stlar
                     </h3>
                     {referral.invitedUsers.length === 0 ? (
-                      <p className="text-[11px] text-[#9A9F96]">
+                      <p className="text-[11px] text-[#9299A6]">
                         Hali hech kim havolangiz orqali qo‘shilmagan.
                       </p>
                     ) : (
-                      <div className="divide-y divide-[#C7A66A]/10 max-h-48 overflow-y-auto noir-scrollbar">
+                      <div className="divide-y divide-[#D5AF65]/10 max-h-48 overflow-y-auto noir-scrollbar">
                         {referral.invitedUsers.map((inv) => (
                           <div key={inv.id} className="py-1.5 flex items-center justify-between gap-2 text-xs">
                             <div className="min-w-0">
-                              <p className="text-[#E9E0CE] font-medium truncate">
+                              <p className="text-[#F3F4F6] font-medium truncate">
                                 {inv.displayName}{' '}
-                                <span className="text-[#9A9F96] font-normal">@{inv.username}</span>
+                                <span className="text-[#9299A6] font-normal">@{inv.username}</span>
                               </p>
-                              <p className="text-[10px] text-[#9A9F96]">
+                              <p className="text-[10px] text-[#9299A6]">
                                 {new Date(inv.createdAt).toLocaleDateString('uz-UZ')}
                               </p>
                             </div>
@@ -988,7 +988,7 @@ export function ProfileView({
                                   ? 'text-[#FCA5A5]'
                                   : inv.rewardGranted
                                     ? 'text-emerald-300'
-                                    : 'text-[#9A9F96]'
+                                    : 'text-[#9299A6]'
                               }`}
                             >
                               {inv.isSuspicious
@@ -1003,25 +1003,25 @@ export function ProfileView({
                     )}
                   </div>
 
-                  <div className="rounded-xl border border-[#C7A66A]/15 bg-[#0B100E]/60 p-4 space-y-2">
-                    <h3 className="text-xs font-semibold text-[#E2C58D]">
+                  <div className="rounded-xl border border-[#D5AF65]/15 bg-[#090B10]/60 p-4 space-y-2">
+                    <h3 className="text-xs font-semibold text-[#E6C785]">
                       Mukofotlar tarixi
                     </h3>
                     {referral.rewardHistory.length === 0 ? (
-                      <p className="text-[11px] text-[#9A9F96]">Hali mukofot yozuvlari yo‘q.</p>
+                      <p className="text-[11px] text-[#9299A6]">Hali mukofot yozuvlari yo‘q.</p>
                     ) : (
-                      <div className="divide-y divide-[#C7A66A]/10 max-h-48 overflow-y-auto noir-scrollbar">
+                      <div className="divide-y divide-[#D5AF65]/10 max-h-48 overflow-y-auto noir-scrollbar">
                         {referral.rewardHistory.map((rh) => (
                           <div key={rh.id} className="py-1.5 flex items-center justify-between gap-2 text-xs">
                             <div>
-                              <p className="text-[#E9E0CE]">@{rh.referredUsername}</p>
-                              <p className="text-[10px] text-[#9A9F96]">
+                              <p className="text-[#F3F4F6]">@{rh.referredUsername}</p>
+                              <p className="text-[10px] text-[#9299A6]">
                                 {new Date(rh.createdAt).toLocaleString('uz-UZ')}
                               </p>
                             </div>
                             <span
                               className={`font-mono-num font-semibold ${
-                                rh.granted ? 'text-emerald-300' : 'text-[#9A9F96]'
+                                rh.granted ? 'text-emerald-300' : 'text-[#9299A6]'
                               }`}
                             >
                               {rh.granted ? `+${rh.amount} 🚬` : rh.isSuspicious ? 'Rad etildi' : '0 🚬'}
@@ -1041,36 +1041,36 @@ export function ProfileView({
         {battleStats && (
           <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2">
+              <h2 className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2">
                 <Swords className="w-5 h-5 text-[#2E9BFF]" />
                 Live Battle statistikasi
               </h2>
-              <span className="text-xs font-mono-num text-[#9A9F96]">
+              <span className="text-xs font-mono-num text-[#9299A6]">
                 G‘alaba foizi: <strong className="text-[#2EA878]">{battleStats.winRate}%</strong>
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E] p-3">
-                <span className="text-[11px] text-[#9A9F96] block">Janglar (G‘ / D / M)</span>
-                <span className="font-mono-num text-base font-bold text-[#E9E0CE]">
+              <div className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10] p-3">
+                <span className="text-[11px] text-[#9299A6] block">Janglar (G‘ / D / M)</span>
+                <span className="font-mono-num text-base font-bold text-[#F3F4F6]">
                   {battleStats.battlesPlayed} ({battleStats.wins}/{battleStats.draws}/{battleStats.losses})
                 </span>
               </div>
-              <div className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E] p-3">
-                <span className="text-[11px] text-[#9A9F96] block">Jami ball</span>
+              <div className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10] p-3">
+                <span className="text-[11px] text-[#9299A6] block">Jami ball</span>
                 <span className="font-mono-num text-base font-bold text-[#7DD3FC]">
                   {battleStats.totalScoreEarned.toLocaleString('uz-UZ')}
                 </span>
               </div>
-              <div className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E] p-3">
-                <span className="text-[11px] text-[#9A9F96] block">Yuborilgan sovg‘a</span>
-                <span className="font-mono-num text-base font-bold text-[#E2C58D]">
+              <div className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10] p-3">
+                <span className="text-[11px] text-[#9299A6] block">Yuborilgan sovg‘a</span>
+                <span className="font-mono-num text-base font-bold text-[#E6C785]">
                   {battleStats.totalGiftsSentHearts} 🚬
                 </span>
               </div>
-              <div className="rounded-xl border border-[#C7A66A]/20 bg-[#0B100E] p-3">
-                <span className="text-[11px] text-[#9A9F96] block">Qabul qilingan sovg‘a</span>
+              <div className="rounded-xl border border-[#D5AF65]/20 bg-[#090B10] p-3">
+                <span className="text-[11px] text-[#9299A6] block">Qabul qilingan sovg‘a</span>
                 <span className="font-mono-num text-base font-bold text-[#D8B4FE]">
                   {battleStats.totalGiftsReceivedHearts} 🚬
                 </span>
@@ -1078,20 +1078,20 @@ export function ProfileView({
             </div>
 
             {battleStats.recentBattles.length > 0 && (
-              <div className="divide-y divide-[#C7A66A]/10 text-xs">
+              <div className="divide-y divide-[#D5AF65]/10 text-xs">
                 {battleStats.recentBattles.slice(0, 6).map((rb) => (
                   <div key={rb.id} className="py-2 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[#E9E0CE] font-medium truncate">
+                      <p className="text-[#F3F4F6] font-medium truncate">
                         vs {rb.opponentName}{' '}
-                        <span className="text-[#9A9F96]">@{rb.opponentUsername}</span>
+                        <span className="text-[#9299A6]">@{rb.opponentUsername}</span>
                       </p>
-                      <p className="text-[11px] text-[#9A9F96]">
+                      <p className="text-[11px] text-[#9299A6]">
                         {new Date(rb.finishedAt).toLocaleString('uz-UZ')}
                       </p>
                     </div>
                     <div className="text-right font-mono-num shrink-0">
-                      <span className="block font-bold text-[#E9E0CE]">
+                      <span className="block font-bold text-[#F3F4F6]">
                         {rb.myScore} : {rb.opponentScore}
                       </span>
                       <span
@@ -1099,7 +1099,7 @@ export function ProfileView({
                           rb.outcome === 'win'
                             ? 'text-emerald-300'
                             : rb.outcome === 'draw'
-                              ? 'text-[#E2C58D]'
+                              ? 'text-[#E6C785]'
                               : 'text-[#FCA5A5]'
                         }`}
                       >
@@ -1122,7 +1122,7 @@ export function ProfileView({
         {/* Transactions + Recent Matches */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 className="font-display text-2xl font-bold text-[#E2C58D]">
+            <h2 className="font-display text-2xl font-bold text-[#E6C785]">
               Balans tarixi (🚬)
             </h2>
             {loading ? (
@@ -1131,17 +1131,17 @@ export function ProfileView({
                 <SkeletonBlock className="h-10" />
               </div>
             ) : transactions.length === 0 ? (
-              <p className="text-xs text-[#9A9F96]">Hali operatsiyalar yo‘q.</p>
+              <p className="text-xs text-[#9299A6]">Hali operatsiyalar yo‘q.</p>
             ) : (
               <div className="space-y-2.5 max-h-80 overflow-y-auto noir-scrollbar pr-1">
                 {transactions.map((tx) => (
                   <div
                     key={tx.id}
-                    className="flex items-center justify-between gap-3 py-2 border-b border-[#C7A66A]/10 text-xs"
+                    className="flex items-center justify-between gap-3 py-2 border-b border-[#D5AF65]/10 text-xs"
                   >
                     <div>
-                      <p className="text-[#E9E0CE] font-medium">{tx.reason}</p>
-                      <p className="text-[11px] text-[#9A9F96]">
+                      <p className="text-[#F3F4F6] font-medium">{tx.reason}</p>
+                      <p className="text-[11px] text-[#9299A6]">
                         {new Date(tx.createdAt).toLocaleString('uz-UZ')}
                       </p>
                     </div>
@@ -1151,7 +1151,7 @@ export function ProfileView({
                           ? 'text-emerald-300'
                           : tx.amount < 0
                             ? 'text-[#FCA5A5]'
-                            : 'text-[#9A9F96]'
+                            : 'text-[#9299A6]'
                       }`}
                     >
                       {tx.amount > 0 ? `+${tx.amount}` : tx.amount} 🚬
@@ -1163,8 +1163,8 @@ export function ProfileView({
           </section>
 
           <section className="luxury-card rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 className="font-display text-2xl font-bold text-[#E2C58D] inline-flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-[#C7A66A]" />
+            <h2 className="font-display text-2xl font-bold text-[#E6C785] inline-flex items-center gap-2">
+              <Trophy className="w-5 h-5 text-[#D5AF65]" />
               O‘yinlar tarixi
             </h2>
             {loading ? (
@@ -1173,28 +1173,28 @@ export function ProfileView({
                 <SkeletonBlock className="h-10" />
               </div>
             ) : matches.length === 0 ? (
-              <p className="text-xs text-[#9A9F96]">Hali yakunlangan o‘yinlar yo‘q.</p>
+              <p className="text-xs text-[#9299A6]">Hali yakunlangan o‘yinlar yo‘q.</p>
             ) : (
               <div className="space-y-2.5 max-h-80 overflow-y-auto noir-scrollbar pr-1">
                 {matches.map((m) => (
                   <div
                     key={m.matchId}
-                    className="flex items-center justify-between gap-3 py-2 border-b border-[#C7A66A]/10 text-xs"
+                    className="flex items-center justify-between gap-3 py-2 border-b border-[#D5AF65]/10 text-xs"
                   >
                     <div>
-                      <p className="text-[#E9E0CE] font-medium">
+                      <p className="text-[#F3F4F6] font-medium">
                         {m.roomName} · {getRoleName(m.role)}
                       </p>
-                      <p className="text-[11px] text-[#9A9F96]">
+                      <p className="text-[11px] text-[#9299A6]">
                         {m.isWinner ? 'G‘alaba' : m.winnerTeam === 'draw' ? 'Durang' : 'Mag‘lubiyat'} ·{' '}
                         {new Date(m.endedAt).toLocaleDateString('uz-UZ')}
                       </p>
                     </div>
                     <div className="text-right font-mono-num shrink-0">
-                      <span className="block text-[#E2C58D]">
+                      <span className="block text-[#E6C785]">
                         {m.heartsDelta > 0 ? `+${m.heartsDelta} 🚬` : '0 🚬'}
                       </span>
-                      <span className="text-[11px] text-[#9A9F96]">
+                      <span className="text-[11px] text-[#9299A6]">
                         {m.survived ? 'Tirik qoldi' : 'Halok bo‘ldi'}
                       </span>
                     </div>
