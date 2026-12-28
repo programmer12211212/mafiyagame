@@ -1,0 +1,12 @@
+{
+  "slug": "rocket",
+  "tier": "epic",
+  "motion": "rocket-launch",
+  "durationMs": 2600,
+  "particleCount": 120,
+  "particleShape": "spark",
+  "colors": ["#A44DFF", "#FFC857", "#FF3B6B", "#38BDF8"],
+  "glowColor": "#A44DFF",
+  "shockwaves": 3,
+  "soundCue": "rocket"
+}

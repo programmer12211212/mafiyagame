@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="rHalo" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#FF3D68" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#070B1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rStem" x1="256" y1="260" x2="256" y2="462" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3FE08D"/>
+      <stop offset="100%" stop-color="#0F6B43"/>
+    </linearGradient>
+    <linearGradient id="rOuter" x1="140" y1="110" x2="370" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B8B"/>
+      <stop offset="50%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#7F0926"/>
+    </linearGradient>
+    <linearGradient id="rInner" x1="200" y1="100" x2="320" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFC2D1"/>
+      <stop offset="45%" stop-color="#FF2E63"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <filter id="rDrop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#E11D48" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <circle cx="256" cy="236" r="210" fill="url(#rHalo)"/>
+  <path d="M256 266C252 330 250 398 258 462" stroke="url(#rStem)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M252 356C205 352 174 328 158 294C202 292 232 312 252 356Z" fill="#22C57A" stroke="#86EFAC" stroke-width="3"/>
+  <path d="M260 336C312 332 346 306 364 268C316 266 282 288 260 336Z" fill="#16A364" stroke="#86EFAC" stroke-width="3"/>
+  <g filter="url(#rDrop)">
+    <path d="M150 184C132 132 182 88 232 104C256 78 298 84 318 112C368 106 392 158 364 206C348 258 302 288 256 288C204 288 164 252 150 184Z" fill="url(#rOuter)" stroke="#FFB3C6" stroke-width="4"/>
+    <path d="M188 166C184 128 220 102 256 114C292 102 328 128 324 166C320 212 292 246 256 246C220 246 192 212 188 166Z" fill="url(#rInner)"/>
+    <path d="M220 156C220 132 242 120 258 130C276 122 294 138 290 158C286 184 268 198 254 198C236 198 220 180 220 156Z" fill="#FFE4EC" fill-opacity="0.35"/>
+    <path d="M238 150C244 138 268 138 272 152C276 164 262 174 250 168" stroke="#FFF0F5" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

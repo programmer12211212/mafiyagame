@@ -1,0 +1,12 @@
+{
+  "slug": "rose",
+  "tier": "common",
+  "motion": "petal-fall",
+  "durationMs": 1400,
+  "particleCount": 32,
+  "particleShape": "petal",
+  "colors": ["#E11D48", "#FB7185", "#FFE4E6", "#22C57A"],
+  "glowColor": "#E11D48",
+  "shockwaves": 1,
+  "soundCue": "chime"
+}

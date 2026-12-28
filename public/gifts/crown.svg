@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="cHalo" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFC857" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#070B1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cGold" x1="80" y1="110" x2="430" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2B2"/>
+      <stop offset="32%" stop-color="#FFC857"/>
+      <stop offset="72%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="cBase" x1="96" y1="320" x2="416" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <filter id="cGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#FFC857" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="url(#cHalo)"/>
+  <g filter="url(#cGlow)">
+    <path d="M96 336L66 168L178 242L256 116L334 242L446 168L416 336H96Z" fill="url(#cGold)" stroke="#FFFBEB" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="92" y="336" width="328" height="58" rx="18" fill="url(#cBase)" stroke="#FEF3C7" stroke-width="4"/>
+    <circle cx="66" cy="156" r="18" fill="#FFE082" stroke="#FFFBEB" stroke-width="4"/>
+    <circle cx="256" cy="104" r="24" fill="#FFE082" stroke="#FFFBEB" stroke-width="4"/>
+    <circle cx="446" cy="156" r="18" fill="#FFE082" stroke="#FFFBEB" stroke-width="4"/>
+    <polygon points="256,228 286,268 256,308 226,268" fill="#2E9BFF" stroke="#E0F2FE" stroke-width="3"/>
+    <circle cx="176" cy="365" r="12" fill="#F43F5E" stroke="#FFE4E6" stroke-width="2.5"/>
+    <circle cx="256" cy="365" r="14" fill="#A44DFF" stroke="#F3E8FF" stroke-width="2.5"/>
+    <circle cx="336" cy="365" r="12" fill="#F43F5E" stroke="#FFE4E6" stroke-width="2.5"/>
+  </g>
+</svg>

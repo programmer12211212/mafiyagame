@@ -1,0 +1,12 @@
+{
+  "slug": "diamond",
+  "tier": "rare",
+  "motion": "diamond-burst",
+  "durationMs": 1700,
+  "particleCount": 55,
+  "particleShape": "shard",
+  "colors": ["#2E9BFF", "#7DD3FC", "#E0F2FE", "#A44DFF"],
+  "glowColor": "#2E9BFF",
+  "shockwaves": 2,
+  "soundCue": "sparkle"
+}

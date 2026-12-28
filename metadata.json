@@ -1,0 +1,6 @@
+{
+  "name": "Qora Shahar — Mafia WebApp",
+  "description": "Real-time multiplayer Noir Mafia Telegram WebApp with server-authoritative game engine, roles, voting, chat, and hearts economy.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

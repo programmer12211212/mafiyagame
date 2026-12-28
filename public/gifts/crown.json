@@ -1,0 +1,12 @@
+{
+  "slug": "crown",
+  "tier": "epic",
+  "motion": "crown-drop",
+  "durationMs": 2400,
+  "particleCount": 95,
+  "particleShape": "star",
+  "colors": ["#FFC857", "#FFFBEB", "#F59E0B", "#2E9BFF"],
+  "glowColor": "#FFC857",
+  "shockwaves": 3,
+  "soundCue": "fanfare"
+}

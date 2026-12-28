@@ -1,0 +1,12 @@
+{
+  "slug": "lion",
+  "tier": "legendary",
+  "motion": "lion-roar",
+  "durationMs": 3200,
+  "particleCount": 150,
+  "particleShape": "star",
+  "colors": ["#FFC857", "#F59E0B", "#FFFBEB", "#FF9F1C"],
+  "glowColor": "#FFC857",
+  "shockwaves": 4,
+  "soundCue": "roar"
+}

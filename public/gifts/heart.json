@@ -1,0 +1,12 @@
+{
+  "slug": "heart",
+  "tier": "common",
+  "motion": "float-up",
+  "durationMs": 950,
+  "particleCount": 20,
+  "particleShape": "heart",
+  "colors": ["#FF2E63", "#FF7AA2", "#FFD1E0"],
+  "glowColor": "#FF2E63",
+  "shockwaves": 1,
+  "soundCue": "pop"
+}
